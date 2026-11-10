@@ -1,0 +1,143 @@
+"""OpenVLA-OFT adapter for the public LIBERO checkpoints.
+
+The calls and settings copy LIBERO-Para's eval_openvla_oft.py, which wraps the utilities of the openvla-oft
+repository: L1-regression action head, two input images, proprioception, center crop and chunks of 8 open-loop actions.
+The openvla-oft checkout is found through the OPENVLA_OFT_ROOT environment variable or the `repo_root` argument.
+
+Not tested off the cluster. scripts/smoke_policy.py is the first thing to run after the environment is built.
+"""
+
+from __future__ import annotations
+
+import os
+import sys
+from typing import Dict, List, Optional
+
+import numpy as np
+
+DEFAULT_CHECKPOINT = "moojink/openvla-7b-oft-finetuned-libero-goal"
+
+
+class _Config:
+    """The fields that the openvla-oft evaluation utilities read."""
+
+    def __init__(self, checkpoint: str, unnorm_key: str, seed: int):
+        self.model_family = "openvla"
+        self.pretrained_checkpoint = checkpoint
+        self.use_l1_regression = True
+        self.use_diffusion = False
+        self.num_diffusion_steps = 50
+        self.use_film = False
+        self.num_images_in_input = 2
+        self.use_proprio = True
+        self.center_crop = True
+        self.num_open_loop_steps = 8
+        self.unnorm_key = unnorm_key
+        self.load_in_8bit = False
+        self.load_in_4bit = False
+        self.task_suite_name = "libero_goal"
+        self.num_steps_wait = 10
+        self.num_trials_per_task = 1
+        self.initial_states_path = "DEFAULT"
+        self.env_img_res = 256
+        self.lora_rank = 32
+        self.run_id_note = None
+        self.local_log_dir = "./experiments/logs"
+        self.use_wandb = False
+        self.wandb_entity = ""
+        self.wandb_project = ""
+        self.seed = seed
+        self.my_output_attentions = False
+
+
+class OpenVLAOFTPolicy:
+    name = "openvla_oft"
+
+    def __init__(
+        self,
+        checkpoint: str = DEFAULT_CHECKPOINT,
+        repo_root: Optional[str] = None,
+        unnorm_key: str = "libero_goal",
+        seed: int = 7,
+    ):
+        repo_root = repo_root or os.environ.get("OPENVLA_OFT_ROOT")
+        if not repo_root or not os.path.isdir(repo_root):
+            raise RuntimeError("set OPENVLA_OFT_ROOT to the openvla-oft checkout (see scripts/carc/env.sh)")
+        if repo_root not in sys.path:
+            sys.path.insert(0, repo_root)
+
+        import torch
+
+        # LIBERO's saved initial states are pickled NumPy arrays, which newer torch.load refuses by default.
+        if not getattr(torch.load, "_vladiag_patched", False):
+            original = torch.load
+
+            def patched(*args, **kwargs):
+                kwargs.setdefault("weights_only", False)
+                return original(*args, **kwargs)
+
+            patched._vladiag_patched = True
+            torch.load = patched
+
+        from experiments.robot import openvla_utils, robot_utils
+        from experiments.robot.libero import libero_utils
+
+        self._openvla_utils, self._robot_utils, self._libero_utils = openvla_utils, robot_utils, libero_utils
+
+        cfg = _Config(checkpoint, unnorm_key, seed)
+        robot_utils.set_seed_everywhere(seed)
+        self.model = robot_utils.get_model(cfg)
+        self.proprio_projector = openvla_utils.get_proprio_projector(cfg, self.model.llm_dim, proprio_dim=8)
+        self.action_head = openvla_utils.get_action_head(cfg, self.model.llm_dim)
+        self.processor = openvla_utils.get_processor(cfg)
+
+        key = cfg.unnorm_key
+        if key not in self.model.norm_stats and (key + "_no_noops") in self.model.norm_stats:
+            key = key + "_no_noops"
+        if key not in self.model.norm_stats:
+            raise RuntimeError("un-normalization key %r not in the checkpoint" % key)
+        cfg.unnorm_key = key
+        self.cfg = cfg
+        self.resize_size = robot_utils.get_image_resize_size(cfg)
+        self.info = {
+            "checkpoint": checkpoint,
+            "unnorm_key": key,
+            "seed": seed,
+            "open_loop_steps": cfg.num_open_loop_steps,
+            "center_crop": cfg.center_crop,
+            "torch": torch.__version__,
+            "cuda_device": torch.cuda.get_device_name(0) if torch.cuda.is_available() else "cpu",
+        }
+
+    def reset(self) -> None:
+        pass
+
+    def prompt_as_sent(self, instruction: str) -> str:
+        """OpenVLA lowercases the instruction inside its prompt template, so letter case never reaches the model."""
+        return instruction.lower()
+
+    def act(self, obs: Dict, instruction: str) -> List[np.ndarray]:
+        lu, ou, ru = self._libero_utils, self._openvla_utils, self._robot_utils
+        image = ou.resize_image_for_policy(lu.get_libero_image(obs), self.resize_size)
+        wrist = ou.resize_image_for_policy(lu.get_libero_wrist_image(obs), self.resize_size)
+        proprio = np.concatenate(
+            (obs["robot0_eef_pos"], lu.quat2axisangle(obs["robot0_eef_quat"].copy()), obs["robot0_gripper_qpos"])
+        )
+        observation = {"full_image": image, "wrist_image": wrist, "state": proprio}
+        chunk = ru.get_action(
+            self.cfg,
+            self.model,
+            observation,
+            instruction,
+            processor=self.processor,
+            action_head=self.action_head,
+            proprio_projector=self.proprio_projector,
+            noisy_action_projector=None,
+            use_film=self.cfg.use_film,
+        )
+        actions = []
+        for action in chunk[: self.cfg.num_open_loop_steps]:
+            action = ru.normalize_gripper_action(action, binarize=True)
+            action = ru.invert_gripper_action(action)
+            actions.append(np.asarray(action, dtype=np.float64))
+        return actions

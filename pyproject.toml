@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vladiag"
+version = "0.1.0"
+description = "Behavior-level diagnosis of paraphrase-induced failures in vision-language-action models on LIBERO-Goal"
+readme = "README.md"
+requires-python = ">=3.8"
+authors = [{ name = "Nima Kelidari" }]
+dependencies = ["numpy"]
+
+[project.optional-dependencies]
+# CPU-only analysis: retrieval baseline and figures.
+analysis = ["sentence-transformers", "matplotlib"]
+dev = ["pytest", "ruff"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+markers = ["sim: needs the LIBERO simulator (run on the cluster)"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py38"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+# Optional[...] and List[...] stay, because the package is kept compatible with Python 3.8.
+ignore = ["E501", "UP006", "UP007", "UP031", "UP032", "UP035", "UP045"]

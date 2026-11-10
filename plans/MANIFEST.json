@@ -1,0 +1,47 @@
+{
+  "metadata_sha256": "c34b49822843189bc325382f6e9a086f801646343022aacc00c6ac7136b0627e",
+  "n_paraphrases": 4092,
+  "plans": {
+    "bddl_wording": {
+      "episodes": 250,
+      "sha256": "9ddc0315b842cf6488101b785c1f0ed340cba37b78a5e7e32eca5b66ece7f407"
+    },
+    "canonical": {
+      "episodes": 500,
+      "sha256": "aa0be2aa36782d02ebbad31450d3749722bd5dd8f65a5b174aaa30f0dde59d61"
+    },
+    "case": {
+      "episodes": 500,
+      "sha256": "b6d49cd66bcfea141187b460a1a21c230817c9dfcd5a161ccaf9078a36c68ef6"
+    },
+    "counterfactual": {
+      "episodes": 500,
+      "sha256": "af6c2f4d886d079a5adf90b3776aad9e9ac03f72dd746737d80eae874abab61e"
+    },
+    "empty": {
+      "episodes": 500,
+      "sha256": "7fb5d5242843d69f12b65de91d92fe554e006cbe13dfd2ebe1f909eed68c1677"
+    },
+    "nonce": {
+      "episodes": 500,
+      "sha256": "286c199c5b608229d5de2ea5c3bc5de8724515383e1ba2e4bce542b61ecc8cf8"
+    },
+    "paraphrase_ext": {
+      "episodes": 429,
+      "sha256": "69712d9aa9163976290b6f31c78641dd621826e892366ab76ba0311492c89e83"
+    },
+    "paraphrase_main": {
+      "episodes": 1288,
+      "sha256": "849df26b3d70705f6f7e4b91b1425f8958b8ab7f498efadfe4ff0d9d6a3020e7"
+    },
+    "paraphrase_pilot": {
+      "episodes": 430,
+      "sha256": "2b7b201636116f92878474bac428c45f1b9238dbb1f67883ebb87717b10ea0c0"
+    },
+    "replication_pilot": {
+      "episodes": 430,
+      "sha256": "090df6dacd6fbe6b3a41c109770d9f56e7007fe8054445815bcf7aa06e4f16e7"
+    }
+  },
+  "seed": 645
+}

@@ -1,0 +1,146 @@
+\documentclass[conference,9pt]{IEEEtran}
+\usepackage{fontspec}
+\setmainfont{texgyretermes}[Extension=.otf, UprightFont=*-regular, BoldFont=*-bold, ItalicFont=*-italic, BoldItalicFont=*-bolditalic]
+\usepackage{cite}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{url}
+
+\begin{document}
+
+\title{Diagnosing Paraphrase-Induced Failures in\\Vision-Language-Action Models}
+
+\author{\IEEEauthorblockN{Nima Kelidari}
+\IEEEauthorblockA{University of Southern California \quad CSCI 645 Final Project, Revised Proposal, November 2026}}
+
+\maketitle
+
+\begin{abstract}
+Vision-language-action (VLA) models often fail when a task instruction is reworded, even though the task stays the same. Two recent papers explain this in opposite ways. One says the model picks the wrong task. The other says the model still knows the task, and the new wording disturbs how it produces actions. Both infer this indirectly. We propose to look at what the robot actually does. On LIBERO-Goal, where ten tasks share one scene, we check the goal of all ten tasks and the objects the gripper touches at every control step, for OpenVLA-OFT and $\pi_{0.5}$ under LIBERO-Para paraphrases. Each failed episode gets a behavior label. We compare these labels with trajectory-based failure classes, test a training-free baseline that maps each paraphrase to the nearest training instruction, and audit LIBERO's automatic success check against blind human labels. As a first result, a plain word-overlap lookup already maps 84.4\% of the 4,092 paraphrases to the right training instruction.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Vision-language-action models, paraphrase robustness, instruction following, failure analysis, robot manipulation.
+\end{IEEEkeywords}
+
+\section{Motivation}
+LIBERO-Goal~\cite{liu2023libero} places ten tasks in one scene, so the instruction is the only cue for the task~\cite{kim2026liberopara}. LIBERO-Para rewrites these instructions in 4,092 ways and reports drops of 22.8 to 51.9 points across seven VLA configurations, for example from 97.9\% to 64.7\% for OpenVLA-OFT and from 97.6\% to 71.4\% for $\pi_{0.5}$~\cite{kim2026liberopara}. Q-DIG finds natural rewordings that cause failures as well~\cite{srikanth2026qdig}.
+
+Why the models fail is disputed. LIBERO-Para finds that 79.5\% to 95.5\% of the failures are far from successful end-effector trajectories and concludes that paraphrasing disrupts task identification~\cite{kim2026liberopara}. Yin and Zhang report that VLAs keep the correct task identity internally, and they trace the failures to feature shifts that the action policy cannot handle~\cite{yin2026gsr}. The two readings call for different fixes, one in language grounding and one in the action pathway.
+
+A far trajectory does not show which task or object the robot acted on. In the CALVIN extension of LIBERO-Para, only 1.75\% and 13.25\% of the failures of two models fall inside the trajectory envelope of another task, and most fit no task at all~\cite{kim2026liberopara}. What the robot does in these episodes has not been reported.
+
+\section{Changes Since the First Proposal}
+Three results appeared after our first proposal. Jang \emph{et al.} evaluate the goal predicates of all ten LIBERO-Goal tasks and gripper contact after every policy step, for prompts that carry no task, such as empty or nonsense strings~\cite{jang2026start}. We adopt this logging and apply it to paraphrase failures, which they do not analyze. Instruction controls of this kind are now reported for both of our models~\cite{xie2026language}, so we use them only as reference classes. Li \emph{et al.} show that LoRA training on paraphrases removes the paraphrase drop of OpenVLA-OFT on their own paraphrase set. They also measure how often a paraphrase can be mapped back to its training instruction, but only as retrieval accuracy and not in rollouts~\cite{li2026consensus}. Watts and Cui rewrite instructions with rules that a language model distills from scored rollouts~\cite{watts2026rephrase}. Our lookup needs no rollouts and no training, and we test it in closed loop on LIBERO-Para.
+
+\section{Research Questions}
+\begin{description}
+\item[RQ1] What does the robot do when a paraphrase makes it fail? Each failed episode receives one label of Table~\ref{tab:labels}. We compare the label shares with two reference classes. Failures under the training instruction cannot come from rewording. Episodes with empty or nonsense prompts show the behavior without usable language. If paraphrases make a model pick a wrong task, its failures should be mostly A and B and should resemble the second class. If it keeps the task and execution breaks, they should be mostly C and D.
+\item[RQ2] Do trajectory-based failure classes agree with these labels on the same episodes?
+\item[RQ3] How much success does a training-free lookup of the nearest training instruction recover in closed loop, and what still fails after it?
+\item[RQ4] How accurate is LIBERO's automatic success check on these episodes?
+\end{description}
+
+\begin{table}[t]
+\caption{Behavior labels. The first matching rule applies.}
+\label{tab:labels}
+\centering
+\begin{tabular}{@{}cp{0.86\columnwidth}@{}}
+\toprule
+S & The instructed goal is reached. \\
+A & The goal of another task is reached and held. \\
+B & The first sustained gripper contact is with an object the task does not manipulate, or the wrong drawer is opened. \\
+C & The first sustained contact is with the instructed object, but no goal is reached. \\
+D & No sustained contact with any object. \\
+U & Two objects share the first contact. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Method}
+We use the public LIBERO checkpoints of OpenVLA-OFT~\cite{kim2025oft} and $\pi_{0.5}$~\cite{pi2025pi05} with their published evaluation settings, on USC CARC GPUs. All conditions are paired through the saved initial state. LIBERO does not store the fixture poses in that state and samples them again at every reset, so we set a seed that depends only on the initial state before each reset.
+
+After every control step, we evaluate the goal predicates of all ten tasks with LIBERO's own code and log gripper contact with the four objects and three fixtures, as in~\cite{jang2026start}. This works in any of the ten environments, because their scene definitions are identical. A contact counts when it lasts five control steps at 20~Hz. We also store the simulator state of every step, so each episode can be replayed and rendered again.
+
+Table~\ref{tab:conditions} lists the conditions. The paraphrase condition takes three paraphrases from each of the 430 combinations of task and paraphrase type in LIBERO-Para, each on its own initial state, and weights them back to the full benchmark. A pilot with one paraphrase per combination runs first, once on our paired initial states and once with LIBERO-Para's protocol to compare with its numbers.
+
+For RQ3, a frozen Sentence-Transformers encoder~\cite{reimers2019sbert} (all-mpnet-base-v2, fixed in the first proposal) maps each paraphrase to the nearest of the ten training instructions, and the unchanged VLA executes that instruction. For RQ2, we apply the DTW rule of LIBERO-Para to our episodes and cross-tabulate its classes with our labels.
+
+For RQ4, we blindly label 100 episodes that the success check accepts and 100 that it rejects, on clips of equal length rendered from the stored states. We oversample the one task whose goal uses the \texttt{In} predicate. In LIBERO's code, \texttt{In} with a region target only tests whether the object position lies inside a box, without a contact term, and LIBERO-X notes that it can fire early~\cite{wang2026liberox}. We report error rates with Wilson intervals and reweighted precision and recall.
+
+The ten tasks are treated as fixed. Shares come with Wilson intervals, and success differences between paired conditions use exact tests.
+
+\begin{table}[t]
+\caption{Conditions and episodes per model.}
+\label{tab:conditions}
+\centering
+\begin{tabular}{@{}lr@{}}
+\toprule
+Instruction & Episodes \\
+\midrule
+Training instruction & 500 \\
+Paraphrase from LIBERO-Para & 1,288 \\
+Nearest training instruction of each paraphrase & 1,288 \\
+Empty prompt & 500 \\
+Nonsense prompt with the same word lengths & 500 \\
+Training instruction of another task & 500 \\
+Capitalized training instruction ($\pi_{0.5}$ only) & 500 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Preliminary Results}
+The code for logging, labeling, planning and analysis is written and unit-tested without the simulator. No model has been run yet. Four checks on the released files already shaped the design.
+
+First, the ten LIBERO-Goal task files define identical scenes, which makes the cross-task goal check possible. Second, the ten tasks share none of their 500 saved initial states, so instructions of another task need their own rollouts. Third, OpenVLA-OFT lowercases the instruction, but the tokenizer of $\pi_{0.5}$ keeps letter case. The training instructions are lowercase, and 64\% of the LIBERO-Para paraphrases contain capital letters. For $\pi_{0.5}$, the reported drop may therefore mix rewording with letter case, which the last condition of Table~\ref{tab:conditions} isolates. Fourth, a bag-of-words lookup maps 84.4\% of the 4,092 paraphrases to the correct training instruction (96.8\% of action-only, 93.1\% of object-only and 80.0\% of combined paraphrases). A large part of the drop may thus be recoverable before any semantic model is used.
+
+\section{Timeline and Risks}
+Until November 13, we set up the cluster environment, reproduce the published success of OpenVLA-OFT under training instructions, and run the pilot with a first label breakdown. All OpenVLA-OFT conditions follow by November 20 and $\pi_{0.5}$ by November 24. The audit and the analysis take the remaining days before the presentation on December 3, and the report is due on December 6. If the $\pi_{0.5}$ server cannot be run on the cluster in time, the claims are limited to OpenVLA-OFT. If the labels show mostly wrong-task behavior and time allows, we will try LoRA training on held-out paraphrases~\cite{li2026consensus} as a fix. Otherwise, fixes are left to future work.
+
+\section{Expected Contribution}
+This project is mainly an analysis of existing models, with one training-free baseline. If it succeeds, the community learns from observed behavior whether the paraphrase failures of two widely used VLAs are wrong-task failures or execution failures, which tells where a fix belongs. It also learns whether trajectory distance is a valid proxy for that question, how far a plain lookup goes as a bar for new methods, and how much LIBERO's success check can be trusted. The logging, labeling and audit code will be released.
+
+\section{Disclosures}
+I am working alone, with no collaborators inside or outside the class. This project is not used for any other class and is not part of my ongoing research.
+
+\begin{thebibliography}{99}
+
+\bibitem{liu2023libero}
+B.~Liu, Y.~Zhu, C.~Gao, Y.~Feng, Q.~Liu, Y.~Zhu, and P.~Stone, ``LIBERO: Benchmarking knowledge transfer for lifelong robot learning,'' in \emph{Proc. NeurIPS Datasets and Benchmarks Track}, 2023.
+
+\bibitem{kim2026liberopara}
+C.~Kim, M.~Kim, M.~Kang, H.~Kim, and D.~Jung, ``LIBERO-Para: A diagnostic benchmark and metrics for paraphrase robustness in VLA models,'' in \emph{Proc. EMNLP}, 2026.
+
+\bibitem{srikanth2026qdig}
+S.~Srikanth \emph{et al.}, ``Red-teaming vision-language-action models via quality diversity prompt generation for robust robot policies,'' in \emph{Proc. IROS}, 2026.
+
+\bibitem{yin2026gsr}
+Z.~Yin and Z.~Zhang, ``Grounded semantic re-binding for robust instruction generalization in vision-language-action models,'' \emph{arXiv preprint arXiv:2608.02497}, 2026.
+
+\bibitem{jang2026start}
+M.~Jang, J.-W.~Choi, Y.~Yoon, and D.~Kim, ``VLA policies do not know when not to act: Unintended task execution and start suppression,'' \emph{arXiv preprint arXiv:2610.41609}, 2026.
+
+\bibitem{xie2026language}
+P.~Xie and A.~Alanwar, ``Where should language sit in a multimodal model? Lessons from what language does to human perception and cognition,'' \emph{arXiv preprint arXiv:2609.07474}, 2026.
+
+\bibitem{li2026consensus}
+H.~Li, S.~Tan, T.~Ashizawa, B.~Yen, and K.~Nakadai, ``Paraphrase consensus is not self-consistency: Instruction reliance and robustness in VLA policies,'' \emph{arXiv preprint arXiv:2610.19438}, 2026.
+
+\bibitem{watts2026rephrase}
+M.~Watts and Y.~Cui, ``Rephrase before you act: Characterizing and mitigating language sensitivity in vision-language-action models,'' \emph{arXiv preprint arXiv:2610.10526}, 2026.
+
+\bibitem{kim2025oft}
+M.~J. Kim, C.~Finn, and P.~Liang, ``Fine-tuning vision-language-action models: Optimizing speed and success,'' in \emph{Proc. RSS}, 2025.
+
+\bibitem{pi2025pi05}
+Physical Intelligence \emph{et al.}, ``$\pi_{0.5}$: A vision-language-action model with open-world generalization,'' \emph{arXiv preprint arXiv:2504.16054}, 2025.
+
+\bibitem{reimers2019sbert}
+N.~Reimers and I.~Gurevych, ``Sentence-BERT: Sentence embeddings using Siamese BERT-networks,'' in \emph{Proc. EMNLP-IJCNLP}, 2019.
+
+\bibitem{wang2026liberox}
+G.~Wang \emph{et al.}, ``LIBERO-X: Robustness litmus for vision-language-action models,'' \emph{arXiv preprint arXiv:2602.06556}, 2026.
+
+\end{thebibliography}
+
+\end{document}

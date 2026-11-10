@@ -1,0 +1,26 @@
+{
+  "n_tasks": 10,
+  "states_per_task": 50,
+  "state_dim": 79,
+  "varying_dims": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    10,
+    11,
+    17,
+    18,
+    24,
+    25,
+    31,
+    32
+  ],
+  "states_shared_between_tasks": 0,
+  "mean_within_task_std_on_varying_dims": 0.014226757768424164,
+  "mean_abs_diff_between_tasks_same_index": 0.01642721265851021,
+  "libero_para_files_equal_libero_goal": true
+}

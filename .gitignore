@@ -1,0 +1,51 @@
+# Private working context (never pushed)
+/CLAUDE.md
+/CLAUDE.local.md
+/context/
+/.claude/
+
+# Paper PDFs and other copyrighted sources
+/sources/
+
+# Third-party checkouts, model weights, caches
+/third_party/
+/store/
+*.ckpt
+*.pt
+*.pth
+*.safetensors
+
+# Run outputs (kept on the cluster, summarized into results/)
+/runs/
+/logs/
+/slurm/
+*.out
+*.err
+*.npz
+*.mp4
+*.gif
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.venv/
+build/
+dist/
+
+# LaTeX build files
+*.aux
+*.log
+*.bbl
+*.blg
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+
+# OS and editors
+.DS_Store
+.idea/
+.vscode/
+*.swp

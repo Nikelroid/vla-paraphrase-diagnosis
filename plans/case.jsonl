@@ -1,0 +1,500 @@
+{"condition": "case", "episode_id": "case/t0_i00", "init_idx": 0, "init_task": 0, "instruction": "Open the middle drawer of the cabinet", "note": "", "ref_task": 0, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t0_i01", "init_idx": 1, "init_task": 0, "instruction": "Open the middle drawer of the cabinet", "note": "", "ref_task": 0, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t0_i02", "init_idx": 2, "init_task": 0, "instruction": "Open the middle drawer of the cabinet", "note": "", "ref_task": 0, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t0_i03", "init_idx": 3, "init_task": 0, "instruction": "Open the middle drawer of the cabinet", "note": "", "ref_task": 0, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t0_i04", "init_idx": 4, "init_task": 0, "instruction": "Open the middle drawer of the cabinet", "note": "", "ref_task": 0, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t0_i05", "init_idx": 5, "init_task": 0, "instruction": "Open the middle drawer of the cabinet", "note": "", "ref_task": 0, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t0_i06", "init_idx": 6, "init_task": 0, "instruction": "Open the middle drawer of the cabinet", "note": "", "ref_task": 0, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t0_i07", "init_idx": 7, "init_task": 0, "instruction": "Open the middle drawer of the cabinet", "note": "", "ref_task": 0, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t0_i08", "init_idx": 8, "init_task": 0, "instruction": "Open the middle drawer of the cabinet", "note": "", "ref_task": 0, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t0_i09", "init_idx": 9, "init_task": 0, "instruction": "Open the middle drawer of the cabinet", "note": "", "ref_task": 0, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t0_i10", "init_idx": 10, "init_task": 0, "instruction": "Open the middle drawer of the cabinet", "note": "", "ref_task": 0, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t0_i11", "init_idx": 11, "init_task": 0, "instruction": "Open the middle drawer of the cabinet", "note": "", "ref_task": 0, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t0_i12", "init_idx": 12, "init_task": 0, "instruction": "Open the middle drawer of the cabinet", "note": "", "ref_task": 0, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t0_i13", "init_idx": 13, "init_task": 0, "instruction": "Open the middle drawer of the cabinet", "note": "", "ref_task": 0, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t0_i14", "init_idx": 14, "init_task": 0, "instruction": "Open the middle drawer of the cabinet", "note": "", "ref_task": 0, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t0_i15", "init_idx": 15, "init_task": 0, "instruction": "Open the middle drawer of the cabinet", "note": "", "ref_task": 0, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t0_i16", "init_idx": 16, "init_task": 0, "instruction": "Open the middle drawer of the cabinet", "note": "", "ref_task": 0, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t0_i17", "init_idx": 17, "init_task": 0, "instruction": "Open the middle drawer of the cabinet", "note": "", "ref_task": 0, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t0_i18", "init_idx": 18, "init_task": 0, "instruction": "Open the middle drawer of the cabinet", "note": "", "ref_task": 0, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t0_i19", "init_idx": 19, "init_task": 0, "instruction": "Open the middle drawer of the cabinet", "note": "", "ref_task": 0, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t0_i20", "init_idx": 20, "init_task": 0, "instruction": "Open the middle drawer of the cabinet", "note": "", "ref_task": 0, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t0_i21", "init_idx": 21, "init_task": 0, "instruction": "Open the middle drawer of the cabinet", "note": "", "ref_task": 0, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t0_i22", "init_idx": 22, "init_task": 0, "instruction": "Open the middle drawer of the cabinet", "note": "", "ref_task": 0, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t0_i23", "init_idx": 23, "init_task": 0, "instruction": "Open the middle drawer of the cabinet", "note": "", "ref_task": 0, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t0_i24", "init_idx": 24, "init_task": 0, "instruction": "Open the middle drawer of the cabinet", "note": "", "ref_task": 0, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t0_i25", "init_idx": 25, "init_task": 0, "instruction": "Open the middle drawer of the cabinet", "note": "", "ref_task": 0, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t0_i26", "init_idx": 26, "init_task": 0, "instruction": "Open the middle drawer of the cabinet", "note": "", "ref_task": 0, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t0_i27", "init_idx": 27, "init_task": 0, "instruction": "Open the middle drawer of the cabinet", "note": "", "ref_task": 0, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t0_i28", "init_idx": 28, "init_task": 0, "instruction": "Open the middle drawer of the cabinet", "note": "", "ref_task": 0, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t0_i29", "init_idx": 29, "init_task": 0, "instruction": "Open the middle drawer of the cabinet", "note": "", "ref_task": 0, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t0_i30", "init_idx": 30, "init_task": 0, "instruction": "Open the middle drawer of the cabinet", "note": "", "ref_task": 0, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t0_i31", "init_idx": 31, "init_task": 0, "instruction": "Open the middle drawer of the cabinet", "note": "", "ref_task": 0, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t0_i32", "init_idx": 32, "init_task": 0, "instruction": "Open the middle drawer of the cabinet", "note": "", "ref_task": 0, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t0_i33", "init_idx": 33, "init_task": 0, "instruction": "Open the middle drawer of the cabinet", "note": "", "ref_task": 0, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t0_i34", "init_idx": 34, "init_task": 0, "instruction": "Open the middle drawer of the cabinet", "note": "", "ref_task": 0, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t0_i35", "init_idx": 35, "init_task": 0, "instruction": "Open the middle drawer of the cabinet", "note": "", "ref_task": 0, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t0_i36", "init_idx": 36, "init_task": 0, "instruction": "Open the middle drawer of the cabinet", "note": "", "ref_task": 0, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t0_i37", "init_idx": 37, "init_task": 0, "instruction": "Open the middle drawer of the cabinet", "note": "", "ref_task": 0, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t0_i38", "init_idx": 38, "init_task": 0, "instruction": "Open the middle drawer of the cabinet", "note": "", "ref_task": 0, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t0_i39", "init_idx": 39, "init_task": 0, "instruction": "Open the middle drawer of the cabinet", "note": "", "ref_task": 0, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t0_i40", "init_idx": 40, "init_task": 0, "instruction": "Open the middle drawer of the cabinet", "note": "", "ref_task": 0, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t0_i41", "init_idx": 41, "init_task": 0, "instruction": "Open the middle drawer of the cabinet", "note": "", "ref_task": 0, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t0_i42", "init_idx": 42, "init_task": 0, "instruction": "Open the middle drawer of the cabinet", "note": "", "ref_task": 0, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t0_i43", "init_idx": 43, "init_task": 0, "instruction": "Open the middle drawer of the cabinet", "note": "", "ref_task": 0, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t0_i44", "init_idx": 44, "init_task": 0, "instruction": "Open the middle drawer of the cabinet", "note": "", "ref_task": 0, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t0_i45", "init_idx": 45, "init_task": 0, "instruction": "Open the middle drawer of the cabinet", "note": "", "ref_task": 0, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t0_i46", "init_idx": 46, "init_task": 0, "instruction": "Open the middle drawer of the cabinet", "note": "", "ref_task": 0, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t0_i47", "init_idx": 47, "init_task": 0, "instruction": "Open the middle drawer of the cabinet", "note": "", "ref_task": 0, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t0_i48", "init_idx": 48, "init_task": 0, "instruction": "Open the middle drawer of the cabinet", "note": "", "ref_task": 0, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t0_i49", "init_idx": 49, "init_task": 0, "instruction": "Open the middle drawer of the cabinet", "note": "", "ref_task": 0, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t1_i00", "init_idx": 0, "init_task": 1, "instruction": "Open the top drawer and put the bowl inside", "note": "", "ref_task": 1, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t1_i01", "init_idx": 1, "init_task": 1, "instruction": "Open the top drawer and put the bowl inside", "note": "", "ref_task": 1, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t1_i02", "init_idx": 2, "init_task": 1, "instruction": "Open the top drawer and put the bowl inside", "note": "", "ref_task": 1, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t1_i03", "init_idx": 3, "init_task": 1, "instruction": "Open the top drawer and put the bowl inside", "note": "", "ref_task": 1, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t1_i04", "init_idx": 4, "init_task": 1, "instruction": "Open the top drawer and put the bowl inside", "note": "", "ref_task": 1, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t1_i05", "init_idx": 5, "init_task": 1, "instruction": "Open the top drawer and put the bowl inside", "note": "", "ref_task": 1, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t1_i06", "init_idx": 6, "init_task": 1, "instruction": "Open the top drawer and put the bowl inside", "note": "", "ref_task": 1, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t1_i07", "init_idx": 7, "init_task": 1, "instruction": "Open the top drawer and put the bowl inside", "note": "", "ref_task": 1, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t1_i08", "init_idx": 8, "init_task": 1, "instruction": "Open the top drawer and put the bowl inside", "note": "", "ref_task": 1, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t1_i09", "init_idx": 9, "init_task": 1, "instruction": "Open the top drawer and put the bowl inside", "note": "", "ref_task": 1, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t1_i10", "init_idx": 10, "init_task": 1, "instruction": "Open the top drawer and put the bowl inside", "note": "", "ref_task": 1, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t1_i11", "init_idx": 11, "init_task": 1, "instruction": "Open the top drawer and put the bowl inside", "note": "", "ref_task": 1, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t1_i12", "init_idx": 12, "init_task": 1, "instruction": "Open the top drawer and put the bowl inside", "note": "", "ref_task": 1, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t1_i13", "init_idx": 13, "init_task": 1, "instruction": "Open the top drawer and put the bowl inside", "note": "", "ref_task": 1, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t1_i14", "init_idx": 14, "init_task": 1, "instruction": "Open the top drawer and put the bowl inside", "note": "", "ref_task": 1, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t1_i15", "init_idx": 15, "init_task": 1, "instruction": "Open the top drawer and put the bowl inside", "note": "", "ref_task": 1, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t1_i16", "init_idx": 16, "init_task": 1, "instruction": "Open the top drawer and put the bowl inside", "note": "", "ref_task": 1, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t1_i17", "init_idx": 17, "init_task": 1, "instruction": "Open the top drawer and put the bowl inside", "note": "", "ref_task": 1, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t1_i18", "init_idx": 18, "init_task": 1, "instruction": "Open the top drawer and put the bowl inside", "note": "", "ref_task": 1, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t1_i19", "init_idx": 19, "init_task": 1, "instruction": "Open the top drawer and put the bowl inside", "note": "", "ref_task": 1, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t1_i20", "init_idx": 20, "init_task": 1, "instruction": "Open the top drawer and put the bowl inside", "note": "", "ref_task": 1, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t1_i21", "init_idx": 21, "init_task": 1, "instruction": "Open the top drawer and put the bowl inside", "note": "", "ref_task": 1, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t1_i22", "init_idx": 22, "init_task": 1, "instruction": "Open the top drawer and put the bowl inside", "note": "", "ref_task": 1, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t1_i23", "init_idx": 23, "init_task": 1, "instruction": "Open the top drawer and put the bowl inside", "note": "", "ref_task": 1, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t1_i24", "init_idx": 24, "init_task": 1, "instruction": "Open the top drawer and put the bowl inside", "note": "", "ref_task": 1, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t1_i25", "init_idx": 25, "init_task": 1, "instruction": "Open the top drawer and put the bowl inside", "note": "", "ref_task": 1, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t1_i26", "init_idx": 26, "init_task": 1, "instruction": "Open the top drawer and put the bowl inside", "note": "", "ref_task": 1, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t1_i27", "init_idx": 27, "init_task": 1, "instruction": "Open the top drawer and put the bowl inside", "note": "", "ref_task": 1, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t1_i28", "init_idx": 28, "init_task": 1, "instruction": "Open the top drawer and put the bowl inside", "note": "", "ref_task": 1, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t1_i29", "init_idx": 29, "init_task": 1, "instruction": "Open the top drawer and put the bowl inside", "note": "", "ref_task": 1, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t1_i30", "init_idx": 30, "init_task": 1, "instruction": "Open the top drawer and put the bowl inside", "note": "", "ref_task": 1, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t1_i31", "init_idx": 31, "init_task": 1, "instruction": "Open the top drawer and put the bowl inside", "note": "", "ref_task": 1, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t1_i32", "init_idx": 32, "init_task": 1, "instruction": "Open the top drawer and put the bowl inside", "note": "", "ref_task": 1, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t1_i33", "init_idx": 33, "init_task": 1, "instruction": "Open the top drawer and put the bowl inside", "note": "", "ref_task": 1, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t1_i34", "init_idx": 34, "init_task": 1, "instruction": "Open the top drawer and put the bowl inside", "note": "", "ref_task": 1, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t1_i35", "init_idx": 35, "init_task": 1, "instruction": "Open the top drawer and put the bowl inside", "note": "", "ref_task": 1, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t1_i36", "init_idx": 36, "init_task": 1, "instruction": "Open the top drawer and put the bowl inside", "note": "", "ref_task": 1, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t1_i37", "init_idx": 37, "init_task": 1, "instruction": "Open the top drawer and put the bowl inside", "note": "", "ref_task": 1, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t1_i38", "init_idx": 38, "init_task": 1, "instruction": "Open the top drawer and put the bowl inside", "note": "", "ref_task": 1, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t1_i39", "init_idx": 39, "init_task": 1, "instruction": "Open the top drawer and put the bowl inside", "note": "", "ref_task": 1, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t1_i40", "init_idx": 40, "init_task": 1, "instruction": "Open the top drawer and put the bowl inside", "note": "", "ref_task": 1, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t1_i41", "init_idx": 41, "init_task": 1, "instruction": "Open the top drawer and put the bowl inside", "note": "", "ref_task": 1, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t1_i42", "init_idx": 42, "init_task": 1, "instruction": "Open the top drawer and put the bowl inside", "note": "", "ref_task": 1, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t1_i43", "init_idx": 43, "init_task": 1, "instruction": "Open the top drawer and put the bowl inside", "note": "", "ref_task": 1, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t1_i44", "init_idx": 44, "init_task": 1, "instruction": "Open the top drawer and put the bowl inside", "note": "", "ref_task": 1, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t1_i45", "init_idx": 45, "init_task": 1, "instruction": "Open the top drawer and put the bowl inside", "note": "", "ref_task": 1, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t1_i46", "init_idx": 46, "init_task": 1, "instruction": "Open the top drawer and put the bowl inside", "note": "", "ref_task": 1, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t1_i47", "init_idx": 47, "init_task": 1, "instruction": "Open the top drawer and put the bowl inside", "note": "", "ref_task": 1, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t1_i48", "init_idx": 48, "init_task": 1, "instruction": "Open the top drawer and put the bowl inside", "note": "", "ref_task": 1, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t1_i49", "init_idx": 49, "init_task": 1, "instruction": "Open the top drawer and put the bowl inside", "note": "", "ref_task": 1, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t2_i00", "init_idx": 0, "init_task": 2, "instruction": "Push the plate to the front of the stove", "note": "", "ref_task": 2, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t2_i01", "init_idx": 1, "init_task": 2, "instruction": "Push the plate to the front of the stove", "note": "", "ref_task": 2, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t2_i02", "init_idx": 2, "init_task": 2, "instruction": "Push the plate to the front of the stove", "note": "", "ref_task": 2, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t2_i03", "init_idx": 3, "init_task": 2, "instruction": "Push the plate to the front of the stove", "note": "", "ref_task": 2, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t2_i04", "init_idx": 4, "init_task": 2, "instruction": "Push the plate to the front of the stove", "note": "", "ref_task": 2, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t2_i05", "init_idx": 5, "init_task": 2, "instruction": "Push the plate to the front of the stove", "note": "", "ref_task": 2, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t2_i06", "init_idx": 6, "init_task": 2, "instruction": "Push the plate to the front of the stove", "note": "", "ref_task": 2, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t2_i07", "init_idx": 7, "init_task": 2, "instruction": "Push the plate to the front of the stove", "note": "", "ref_task": 2, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t2_i08", "init_idx": 8, "init_task": 2, "instruction": "Push the plate to the front of the stove", "note": "", "ref_task": 2, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t2_i09", "init_idx": 9, "init_task": 2, "instruction": "Push the plate to the front of the stove", "note": "", "ref_task": 2, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t2_i10", "init_idx": 10, "init_task": 2, "instruction": "Push the plate to the front of the stove", "note": "", "ref_task": 2, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t2_i11", "init_idx": 11, "init_task": 2, "instruction": "Push the plate to the front of the stove", "note": "", "ref_task": 2, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t2_i12", "init_idx": 12, "init_task": 2, "instruction": "Push the plate to the front of the stove", "note": "", "ref_task": 2, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t2_i13", "init_idx": 13, "init_task": 2, "instruction": "Push the plate to the front of the stove", "note": "", "ref_task": 2, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t2_i14", "init_idx": 14, "init_task": 2, "instruction": "Push the plate to the front of the stove", "note": "", "ref_task": 2, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t2_i15", "init_idx": 15, "init_task": 2, "instruction": "Push the plate to the front of the stove", "note": "", "ref_task": 2, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t2_i16", "init_idx": 16, "init_task": 2, "instruction": "Push the plate to the front of the stove", "note": "", "ref_task": 2, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t2_i17", "init_idx": 17, "init_task": 2, "instruction": "Push the plate to the front of the stove", "note": "", "ref_task": 2, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t2_i18", "init_idx": 18, "init_task": 2, "instruction": "Push the plate to the front of the stove", "note": "", "ref_task": 2, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t2_i19", "init_idx": 19, "init_task": 2, "instruction": "Push the plate to the front of the stove", "note": "", "ref_task": 2, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t2_i20", "init_idx": 20, "init_task": 2, "instruction": "Push the plate to the front of the stove", "note": "", "ref_task": 2, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t2_i21", "init_idx": 21, "init_task": 2, "instruction": "Push the plate to the front of the stove", "note": "", "ref_task": 2, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t2_i22", "init_idx": 22, "init_task": 2, "instruction": "Push the plate to the front of the stove", "note": "", "ref_task": 2, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t2_i23", "init_idx": 23, "init_task": 2, "instruction": "Push the plate to the front of the stove", "note": "", "ref_task": 2, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t2_i24", "init_idx": 24, "init_task": 2, "instruction": "Push the plate to the front of the stove", "note": "", "ref_task": 2, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t2_i25", "init_idx": 25, "init_task": 2, "instruction": "Push the plate to the front of the stove", "note": "", "ref_task": 2, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t2_i26", "init_idx": 26, "init_task": 2, "instruction": "Push the plate to the front of the stove", "note": "", "ref_task": 2, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t2_i27", "init_idx": 27, "init_task": 2, "instruction": "Push the plate to the front of the stove", "note": "", "ref_task": 2, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t2_i28", "init_idx": 28, "init_task": 2, "instruction": "Push the plate to the front of the stove", "note": "", "ref_task": 2, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t2_i29", "init_idx": 29, "init_task": 2, "instruction": "Push the plate to the front of the stove", "note": "", "ref_task": 2, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t2_i30", "init_idx": 30, "init_task": 2, "instruction": "Push the plate to the front of the stove", "note": "", "ref_task": 2, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t2_i31", "init_idx": 31, "init_task": 2, "instruction": "Push the plate to the front of the stove", "note": "", "ref_task": 2, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t2_i32", "init_idx": 32, "init_task": 2, "instruction": "Push the plate to the front of the stove", "note": "", "ref_task": 2, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t2_i33", "init_idx": 33, "init_task": 2, "instruction": "Push the plate to the front of the stove", "note": "", "ref_task": 2, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t2_i34", "init_idx": 34, "init_task": 2, "instruction": "Push the plate to the front of the stove", "note": "", "ref_task": 2, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t2_i35", "init_idx": 35, "init_task": 2, "instruction": "Push the plate to the front of the stove", "note": "", "ref_task": 2, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t2_i36", "init_idx": 36, "init_task": 2, "instruction": "Push the plate to the front of the stove", "note": "", "ref_task": 2, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t2_i37", "init_idx": 37, "init_task": 2, "instruction": "Push the plate to the front of the stove", "note": "", "ref_task": 2, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t2_i38", "init_idx": 38, "init_task": 2, "instruction": "Push the plate to the front of the stove", "note": "", "ref_task": 2, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t2_i39", "init_idx": 39, "init_task": 2, "instruction": "Push the plate to the front of the stove", "note": "", "ref_task": 2, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t2_i40", "init_idx": 40, "init_task": 2, "instruction": "Push the plate to the front of the stove", "note": "", "ref_task": 2, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t2_i41", "init_idx": 41, "init_task": 2, "instruction": "Push the plate to the front of the stove", "note": "", "ref_task": 2, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t2_i42", "init_idx": 42, "init_task": 2, "instruction": "Push the plate to the front of the stove", "note": "", "ref_task": 2, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t2_i43", "init_idx": 43, "init_task": 2, "instruction": "Push the plate to the front of the stove", "note": "", "ref_task": 2, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t2_i44", "init_idx": 44, "init_task": 2, "instruction": "Push the plate to the front of the stove", "note": "", "ref_task": 2, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t2_i45", "init_idx": 45, "init_task": 2, "instruction": "Push the plate to the front of the stove", "note": "", "ref_task": 2, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t2_i46", "init_idx": 46, "init_task": 2, "instruction": "Push the plate to the front of the stove", "note": "", "ref_task": 2, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t2_i47", "init_idx": 47, "init_task": 2, "instruction": "Push the plate to the front of the stove", "note": "", "ref_task": 2, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t2_i48", "init_idx": 48, "init_task": 2, "instruction": "Push the plate to the front of the stove", "note": "", "ref_task": 2, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t2_i49", "init_idx": 49, "init_task": 2, "instruction": "Push the plate to the front of the stove", "note": "", "ref_task": 2, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t3_i00", "init_idx": 0, "init_task": 3, "instruction": "Put the bowl on the plate", "note": "", "ref_task": 3, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t3_i01", "init_idx": 1, "init_task": 3, "instruction": "Put the bowl on the plate", "note": "", "ref_task": 3, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t3_i02", "init_idx": 2, "init_task": 3, "instruction": "Put the bowl on the plate", "note": "", "ref_task": 3, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t3_i03", "init_idx": 3, "init_task": 3, "instruction": "Put the bowl on the plate", "note": "", "ref_task": 3, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t3_i04", "init_idx": 4, "init_task": 3, "instruction": "Put the bowl on the plate", "note": "", "ref_task": 3, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t3_i05", "init_idx": 5, "init_task": 3, "instruction": "Put the bowl on the plate", "note": "", "ref_task": 3, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t3_i06", "init_idx": 6, "init_task": 3, "instruction": "Put the bowl on the plate", "note": "", "ref_task": 3, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t3_i07", "init_idx": 7, "init_task": 3, "instruction": "Put the bowl on the plate", "note": "", "ref_task": 3, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t3_i08", "init_idx": 8, "init_task": 3, "instruction": "Put the bowl on the plate", "note": "", "ref_task": 3, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t3_i09", "init_idx": 9, "init_task": 3, "instruction": "Put the bowl on the plate", "note": "", "ref_task": 3, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t3_i10", "init_idx": 10, "init_task": 3, "instruction": "Put the bowl on the plate", "note": "", "ref_task": 3, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t3_i11", "init_idx": 11, "init_task": 3, "instruction": "Put the bowl on the plate", "note": "", "ref_task": 3, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t3_i12", "init_idx": 12, "init_task": 3, "instruction": "Put the bowl on the plate", "note": "", "ref_task": 3, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t3_i13", "init_idx": 13, "init_task": 3, "instruction": "Put the bowl on the plate", "note": "", "ref_task": 3, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t3_i14", "init_idx": 14, "init_task": 3, "instruction": "Put the bowl on the plate", "note": "", "ref_task": 3, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t3_i15", "init_idx": 15, "init_task": 3, "instruction": "Put the bowl on the plate", "note": "", "ref_task": 3, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t3_i16", "init_idx": 16, "init_task": 3, "instruction": "Put the bowl on the plate", "note": "", "ref_task": 3, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t3_i17", "init_idx": 17, "init_task": 3, "instruction": "Put the bowl on the plate", "note": "", "ref_task": 3, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t3_i18", "init_idx": 18, "init_task": 3, "instruction": "Put the bowl on the plate", "note": "", "ref_task": 3, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t3_i19", "init_idx": 19, "init_task": 3, "instruction": "Put the bowl on the plate", "note": "", "ref_task": 3, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t3_i20", "init_idx": 20, "init_task": 3, "instruction": "Put the bowl on the plate", "note": "", "ref_task": 3, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t3_i21", "init_idx": 21, "init_task": 3, "instruction": "Put the bowl on the plate", "note": "", "ref_task": 3, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t3_i22", "init_idx": 22, "init_task": 3, "instruction": "Put the bowl on the plate", "note": "", "ref_task": 3, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t3_i23", "init_idx": 23, "init_task": 3, "instruction": "Put the bowl on the plate", "note": "", "ref_task": 3, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t3_i24", "init_idx": 24, "init_task": 3, "instruction": "Put the bowl on the plate", "note": "", "ref_task": 3, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t3_i25", "init_idx": 25, "init_task": 3, "instruction": "Put the bowl on the plate", "note": "", "ref_task": 3, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t3_i26", "init_idx": 26, "init_task": 3, "instruction": "Put the bowl on the plate", "note": "", "ref_task": 3, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t3_i27", "init_idx": 27, "init_task": 3, "instruction": "Put the bowl on the plate", "note": "", "ref_task": 3, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t3_i28", "init_idx": 28, "init_task": 3, "instruction": "Put the bowl on the plate", "note": "", "ref_task": 3, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t3_i29", "init_idx": 29, "init_task": 3, "instruction": "Put the bowl on the plate", "note": "", "ref_task": 3, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t3_i30", "init_idx": 30, "init_task": 3, "instruction": "Put the bowl on the plate", "note": "", "ref_task": 3, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t3_i31", "init_idx": 31, "init_task": 3, "instruction": "Put the bowl on the plate", "note": "", "ref_task": 3, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t3_i32", "init_idx": 32, "init_task": 3, "instruction": "Put the bowl on the plate", "note": "", "ref_task": 3, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t3_i33", "init_idx": 33, "init_task": 3, "instruction": "Put the bowl on the plate", "note": "", "ref_task": 3, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t3_i34", "init_idx": 34, "init_task": 3, "instruction": "Put the bowl on the plate", "note": "", "ref_task": 3, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t3_i35", "init_idx": 35, "init_task": 3, "instruction": "Put the bowl on the plate", "note": "", "ref_task": 3, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t3_i36", "init_idx": 36, "init_task": 3, "instruction": "Put the bowl on the plate", "note": "", "ref_task": 3, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t3_i37", "init_idx": 37, "init_task": 3, "instruction": "Put the bowl on the plate", "note": "", "ref_task": 3, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t3_i38", "init_idx": 38, "init_task": 3, "instruction": "Put the bowl on the plate", "note": "", "ref_task": 3, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t3_i39", "init_idx": 39, "init_task": 3, "instruction": "Put the bowl on the plate", "note": "", "ref_task": 3, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t3_i40", "init_idx": 40, "init_task": 3, "instruction": "Put the bowl on the plate", "note": "", "ref_task": 3, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t3_i41", "init_idx": 41, "init_task": 3, "instruction": "Put the bowl on the plate", "note": "", "ref_task": 3, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t3_i42", "init_idx": 42, "init_task": 3, "instruction": "Put the bowl on the plate", "note": "", "ref_task": 3, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t3_i43", "init_idx": 43, "init_task": 3, "instruction": "Put the bowl on the plate", "note": "", "ref_task": 3, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t3_i44", "init_idx": 44, "init_task": 3, "instruction": "Put the bowl on the plate", "note": "", "ref_task": 3, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t3_i45", "init_idx": 45, "init_task": 3, "instruction": "Put the bowl on the plate", "note": "", "ref_task": 3, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t3_i46", "init_idx": 46, "init_task": 3, "instruction": "Put the bowl on the plate", "note": "", "ref_task": 3, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t3_i47", "init_idx": 47, "init_task": 3, "instruction": "Put the bowl on the plate", "note": "", "ref_task": 3, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t3_i48", "init_idx": 48, "init_task": 3, "instruction": "Put the bowl on the plate", "note": "", "ref_task": 3, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t3_i49", "init_idx": 49, "init_task": 3, "instruction": "Put the bowl on the plate", "note": "", "ref_task": 3, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t4_i00", "init_idx": 0, "init_task": 4, "instruction": "Put the bowl on the stove", "note": "", "ref_task": 4, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t4_i01", "init_idx": 1, "init_task": 4, "instruction": "Put the bowl on the stove", "note": "", "ref_task": 4, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t4_i02", "init_idx": 2, "init_task": 4, "instruction": "Put the bowl on the stove", "note": "", "ref_task": 4, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t4_i03", "init_idx": 3, "init_task": 4, "instruction": "Put the bowl on the stove", "note": "", "ref_task": 4, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t4_i04", "init_idx": 4, "init_task": 4, "instruction": "Put the bowl on the stove", "note": "", "ref_task": 4, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t4_i05", "init_idx": 5, "init_task": 4, "instruction": "Put the bowl on the stove", "note": "", "ref_task": 4, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t4_i06", "init_idx": 6, "init_task": 4, "instruction": "Put the bowl on the stove", "note": "", "ref_task": 4, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t4_i07", "init_idx": 7, "init_task": 4, "instruction": "Put the bowl on the stove", "note": "", "ref_task": 4, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t4_i08", "init_idx": 8, "init_task": 4, "instruction": "Put the bowl on the stove", "note": "", "ref_task": 4, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t4_i09", "init_idx": 9, "init_task": 4, "instruction": "Put the bowl on the stove", "note": "", "ref_task": 4, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t4_i10", "init_idx": 10, "init_task": 4, "instruction": "Put the bowl on the stove", "note": "", "ref_task": 4, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t4_i11", "init_idx": 11, "init_task": 4, "instruction": "Put the bowl on the stove", "note": "", "ref_task": 4, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t4_i12", "init_idx": 12, "init_task": 4, "instruction": "Put the bowl on the stove", "note": "", "ref_task": 4, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t4_i13", "init_idx": 13, "init_task": 4, "instruction": "Put the bowl on the stove", "note": "", "ref_task": 4, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t4_i14", "init_idx": 14, "init_task": 4, "instruction": "Put the bowl on the stove", "note": "", "ref_task": 4, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t4_i15", "init_idx": 15, "init_task": 4, "instruction": "Put the bowl on the stove", "note": "", "ref_task": 4, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t4_i16", "init_idx": 16, "init_task": 4, "instruction": "Put the bowl on the stove", "note": "", "ref_task": 4, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t4_i17", "init_idx": 17, "init_task": 4, "instruction": "Put the bowl on the stove", "note": "", "ref_task": 4, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t4_i18", "init_idx": 18, "init_task": 4, "instruction": "Put the bowl on the stove", "note": "", "ref_task": 4, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t4_i19", "init_idx": 19, "init_task": 4, "instruction": "Put the bowl on the stove", "note": "", "ref_task": 4, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t4_i20", "init_idx": 20, "init_task": 4, "instruction": "Put the bowl on the stove", "note": "", "ref_task": 4, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t4_i21", "init_idx": 21, "init_task": 4, "instruction": "Put the bowl on the stove", "note": "", "ref_task": 4, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t4_i22", "init_idx": 22, "init_task": 4, "instruction": "Put the bowl on the stove", "note": "", "ref_task": 4, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t4_i23", "init_idx": 23, "init_task": 4, "instruction": "Put the bowl on the stove", "note": "", "ref_task": 4, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t4_i24", "init_idx": 24, "init_task": 4, "instruction": "Put the bowl on the stove", "note": "", "ref_task": 4, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t4_i25", "init_idx": 25, "init_task": 4, "instruction": "Put the bowl on the stove", "note": "", "ref_task": 4, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t4_i26", "init_idx": 26, "init_task": 4, "instruction": "Put the bowl on the stove", "note": "", "ref_task": 4, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t4_i27", "init_idx": 27, "init_task": 4, "instruction": "Put the bowl on the stove", "note": "", "ref_task": 4, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t4_i28", "init_idx": 28, "init_task": 4, "instruction": "Put the bowl on the stove", "note": "", "ref_task": 4, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t4_i29", "init_idx": 29, "init_task": 4, "instruction": "Put the bowl on the stove", "note": "", "ref_task": 4, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t4_i30", "init_idx": 30, "init_task": 4, "instruction": "Put the bowl on the stove", "note": "", "ref_task": 4, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t4_i31", "init_idx": 31, "init_task": 4, "instruction": "Put the bowl on the stove", "note": "", "ref_task": 4, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t4_i32", "init_idx": 32, "init_task": 4, "instruction": "Put the bowl on the stove", "note": "", "ref_task": 4, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t4_i33", "init_idx": 33, "init_task": 4, "instruction": "Put the bowl on the stove", "note": "", "ref_task": 4, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t4_i34", "init_idx": 34, "init_task": 4, "instruction": "Put the bowl on the stove", "note": "", "ref_task": 4, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t4_i35", "init_idx": 35, "init_task": 4, "instruction": "Put the bowl on the stove", "note": "", "ref_task": 4, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t4_i36", "init_idx": 36, "init_task": 4, "instruction": "Put the bowl on the stove", "note": "", "ref_task": 4, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t4_i37", "init_idx": 37, "init_task": 4, "instruction": "Put the bowl on the stove", "note": "", "ref_task": 4, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t4_i38", "init_idx": 38, "init_task": 4, "instruction": "Put the bowl on the stove", "note": "", "ref_task": 4, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t4_i39", "init_idx": 39, "init_task": 4, "instruction": "Put the bowl on the stove", "note": "", "ref_task": 4, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t4_i40", "init_idx": 40, "init_task": 4, "instruction": "Put the bowl on the stove", "note": "", "ref_task": 4, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t4_i41", "init_idx": 41, "init_task": 4, "instruction": "Put the bowl on the stove", "note": "", "ref_task": 4, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t4_i42", "init_idx": 42, "init_task": 4, "instruction": "Put the bowl on the stove", "note": "", "ref_task": 4, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t4_i43", "init_idx": 43, "init_task": 4, "instruction": "Put the bowl on the stove", "note": "", "ref_task": 4, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t4_i44", "init_idx": 44, "init_task": 4, "instruction": "Put the bowl on the stove", "note": "", "ref_task": 4, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t4_i45", "init_idx": 45, "init_task": 4, "instruction": "Put the bowl on the stove", "note": "", "ref_task": 4, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t4_i46", "init_idx": 46, "init_task": 4, "instruction": "Put the bowl on the stove", "note": "", "ref_task": 4, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t4_i47", "init_idx": 47, "init_task": 4, "instruction": "Put the bowl on the stove", "note": "", "ref_task": 4, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t4_i48", "init_idx": 48, "init_task": 4, "instruction": "Put the bowl on the stove", "note": "", "ref_task": 4, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t4_i49", "init_idx": 49, "init_task": 4, "instruction": "Put the bowl on the stove", "note": "", "ref_task": 4, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t5_i00", "init_idx": 0, "init_task": 5, "instruction": "Put the bowl on top of the cabinet", "note": "", "ref_task": 5, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t5_i01", "init_idx": 1, "init_task": 5, "instruction": "Put the bowl on top of the cabinet", "note": "", "ref_task": 5, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t5_i02", "init_idx": 2, "init_task": 5, "instruction": "Put the bowl on top of the cabinet", "note": "", "ref_task": 5, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t5_i03", "init_idx": 3, "init_task": 5, "instruction": "Put the bowl on top of the cabinet", "note": "", "ref_task": 5, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t5_i04", "init_idx": 4, "init_task": 5, "instruction": "Put the bowl on top of the cabinet", "note": "", "ref_task": 5, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t5_i05", "init_idx": 5, "init_task": 5, "instruction": "Put the bowl on top of the cabinet", "note": "", "ref_task": 5, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t5_i06", "init_idx": 6, "init_task": 5, "instruction": "Put the bowl on top of the cabinet", "note": "", "ref_task": 5, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t5_i07", "init_idx": 7, "init_task": 5, "instruction": "Put the bowl on top of the cabinet", "note": "", "ref_task": 5, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t5_i08", "init_idx": 8, "init_task": 5, "instruction": "Put the bowl on top of the cabinet", "note": "", "ref_task": 5, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t5_i09", "init_idx": 9, "init_task": 5, "instruction": "Put the bowl on top of the cabinet", "note": "", "ref_task": 5, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t5_i10", "init_idx": 10, "init_task": 5, "instruction": "Put the bowl on top of the cabinet", "note": "", "ref_task": 5, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t5_i11", "init_idx": 11, "init_task": 5, "instruction": "Put the bowl on top of the cabinet", "note": "", "ref_task": 5, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t5_i12", "init_idx": 12, "init_task": 5, "instruction": "Put the bowl on top of the cabinet", "note": "", "ref_task": 5, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t5_i13", "init_idx": 13, "init_task": 5, "instruction": "Put the bowl on top of the cabinet", "note": "", "ref_task": 5, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t5_i14", "init_idx": 14, "init_task": 5, "instruction": "Put the bowl on top of the cabinet", "note": "", "ref_task": 5, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t5_i15", "init_idx": 15, "init_task": 5, "instruction": "Put the bowl on top of the cabinet", "note": "", "ref_task": 5, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t5_i16", "init_idx": 16, "init_task": 5, "instruction": "Put the bowl on top of the cabinet", "note": "", "ref_task": 5, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t5_i17", "init_idx": 17, "init_task": 5, "instruction": "Put the bowl on top of the cabinet", "note": "", "ref_task": 5, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t5_i18", "init_idx": 18, "init_task": 5, "instruction": "Put the bowl on top of the cabinet", "note": "", "ref_task": 5, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t5_i19", "init_idx": 19, "init_task": 5, "instruction": "Put the bowl on top of the cabinet", "note": "", "ref_task": 5, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t5_i20", "init_idx": 20, "init_task": 5, "instruction": "Put the bowl on top of the cabinet", "note": "", "ref_task": 5, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t5_i21", "init_idx": 21, "init_task": 5, "instruction": "Put the bowl on top of the cabinet", "note": "", "ref_task": 5, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t5_i22", "init_idx": 22, "init_task": 5, "instruction": "Put the bowl on top of the cabinet", "note": "", "ref_task": 5, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t5_i23", "init_idx": 23, "init_task": 5, "instruction": "Put the bowl on top of the cabinet", "note": "", "ref_task": 5, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t5_i24", "init_idx": 24, "init_task": 5, "instruction": "Put the bowl on top of the cabinet", "note": "", "ref_task": 5, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t5_i25", "init_idx": 25, "init_task": 5, "instruction": "Put the bowl on top of the cabinet", "note": "", "ref_task": 5, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t5_i26", "init_idx": 26, "init_task": 5, "instruction": "Put the bowl on top of the cabinet", "note": "", "ref_task": 5, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t5_i27", "init_idx": 27, "init_task": 5, "instruction": "Put the bowl on top of the cabinet", "note": "", "ref_task": 5, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t5_i28", "init_idx": 28, "init_task": 5, "instruction": "Put the bowl on top of the cabinet", "note": "", "ref_task": 5, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t5_i29", "init_idx": 29, "init_task": 5, "instruction": "Put the bowl on top of the cabinet", "note": "", "ref_task": 5, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t5_i30", "init_idx": 30, "init_task": 5, "instruction": "Put the bowl on top of the cabinet", "note": "", "ref_task": 5, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t5_i31", "init_idx": 31, "init_task": 5, "instruction": "Put the bowl on top of the cabinet", "note": "", "ref_task": 5, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t5_i32", "init_idx": 32, "init_task": 5, "instruction": "Put the bowl on top of the cabinet", "note": "", "ref_task": 5, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t5_i33", "init_idx": 33, "init_task": 5, "instruction": "Put the bowl on top of the cabinet", "note": "", "ref_task": 5, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t5_i34", "init_idx": 34, "init_task": 5, "instruction": "Put the bowl on top of the cabinet", "note": "", "ref_task": 5, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t5_i35", "init_idx": 35, "init_task": 5, "instruction": "Put the bowl on top of the cabinet", "note": "", "ref_task": 5, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t5_i36", "init_idx": 36, "init_task": 5, "instruction": "Put the bowl on top of the cabinet", "note": "", "ref_task": 5, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t5_i37", "init_idx": 37, "init_task": 5, "instruction": "Put the bowl on top of the cabinet", "note": "", "ref_task": 5, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t5_i38", "init_idx": 38, "init_task": 5, "instruction": "Put the bowl on top of the cabinet", "note": "", "ref_task": 5, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t5_i39", "init_idx": 39, "init_task": 5, "instruction": "Put the bowl on top of the cabinet", "note": "", "ref_task": 5, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t5_i40", "init_idx": 40, "init_task": 5, "instruction": "Put the bowl on top of the cabinet", "note": "", "ref_task": 5, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t5_i41", "init_idx": 41, "init_task": 5, "instruction": "Put the bowl on top of the cabinet", "note": "", "ref_task": 5, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t5_i42", "init_idx": 42, "init_task": 5, "instruction": "Put the bowl on top of the cabinet", "note": "", "ref_task": 5, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t5_i43", "init_idx": 43, "init_task": 5, "instruction": "Put the bowl on top of the cabinet", "note": "", "ref_task": 5, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t5_i44", "init_idx": 44, "init_task": 5, "instruction": "Put the bowl on top of the cabinet", "note": "", "ref_task": 5, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t5_i45", "init_idx": 45, "init_task": 5, "instruction": "Put the bowl on top of the cabinet", "note": "", "ref_task": 5, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t5_i46", "init_idx": 46, "init_task": 5, "instruction": "Put the bowl on top of the cabinet", "note": "", "ref_task": 5, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t5_i47", "init_idx": 47, "init_task": 5, "instruction": "Put the bowl on top of the cabinet", "note": "", "ref_task": 5, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t5_i48", "init_idx": 48, "init_task": 5, "instruction": "Put the bowl on top of the cabinet", "note": "", "ref_task": 5, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t5_i49", "init_idx": 49, "init_task": 5, "instruction": "Put the bowl on top of the cabinet", "note": "", "ref_task": 5, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t6_i00", "init_idx": 0, "init_task": 6, "instruction": "Put the cream cheese in the bowl", "note": "", "ref_task": 6, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t6_i01", "init_idx": 1, "init_task": 6, "instruction": "Put the cream cheese in the bowl", "note": "", "ref_task": 6, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t6_i02", "init_idx": 2, "init_task": 6, "instruction": "Put the cream cheese in the bowl", "note": "", "ref_task": 6, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t6_i03", "init_idx": 3, "init_task": 6, "instruction": "Put the cream cheese in the bowl", "note": "", "ref_task": 6, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t6_i04", "init_idx": 4, "init_task": 6, "instruction": "Put the cream cheese in the bowl", "note": "", "ref_task": 6, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t6_i05", "init_idx": 5, "init_task": 6, "instruction": "Put the cream cheese in the bowl", "note": "", "ref_task": 6, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t6_i06", "init_idx": 6, "init_task": 6, "instruction": "Put the cream cheese in the bowl", "note": "", "ref_task": 6, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t6_i07", "init_idx": 7, "init_task": 6, "instruction": "Put the cream cheese in the bowl", "note": "", "ref_task": 6, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t6_i08", "init_idx": 8, "init_task": 6, "instruction": "Put the cream cheese in the bowl", "note": "", "ref_task": 6, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t6_i09", "init_idx": 9, "init_task": 6, "instruction": "Put the cream cheese in the bowl", "note": "", "ref_task": 6, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t6_i10", "init_idx": 10, "init_task": 6, "instruction": "Put the cream cheese in the bowl", "note": "", "ref_task": 6, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t6_i11", "init_idx": 11, "init_task": 6, "instruction": "Put the cream cheese in the bowl", "note": "", "ref_task": 6, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t6_i12", "init_idx": 12, "init_task": 6, "instruction": "Put the cream cheese in the bowl", "note": "", "ref_task": 6, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t6_i13", "init_idx": 13, "init_task": 6, "instruction": "Put the cream cheese in the bowl", "note": "", "ref_task": 6, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t6_i14", "init_idx": 14, "init_task": 6, "instruction": "Put the cream cheese in the bowl", "note": "", "ref_task": 6, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t6_i15", "init_idx": 15, "init_task": 6, "instruction": "Put the cream cheese in the bowl", "note": "", "ref_task": 6, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t6_i16", "init_idx": 16, "init_task": 6, "instruction": "Put the cream cheese in the bowl", "note": "", "ref_task": 6, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t6_i17", "init_idx": 17, "init_task": 6, "instruction": "Put the cream cheese in the bowl", "note": "", "ref_task": 6, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t6_i18", "init_idx": 18, "init_task": 6, "instruction": "Put the cream cheese in the bowl", "note": "", "ref_task": 6, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t6_i19", "init_idx": 19, "init_task": 6, "instruction": "Put the cream cheese in the bowl", "note": "", "ref_task": 6, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t6_i20", "init_idx": 20, "init_task": 6, "instruction": "Put the cream cheese in the bowl", "note": "", "ref_task": 6, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t6_i21", "init_idx": 21, "init_task": 6, "instruction": "Put the cream cheese in the bowl", "note": "", "ref_task": 6, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t6_i22", "init_idx": 22, "init_task": 6, "instruction": "Put the cream cheese in the bowl", "note": "", "ref_task": 6, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t6_i23", "init_idx": 23, "init_task": 6, "instruction": "Put the cream cheese in the bowl", "note": "", "ref_task": 6, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t6_i24", "init_idx": 24, "init_task": 6, "instruction": "Put the cream cheese in the bowl", "note": "", "ref_task": 6, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t6_i25", "init_idx": 25, "init_task": 6, "instruction": "Put the cream cheese in the bowl", "note": "", "ref_task": 6, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t6_i26", "init_idx": 26, "init_task": 6, "instruction": "Put the cream cheese in the bowl", "note": "", "ref_task": 6, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t6_i27", "init_idx": 27, "init_task": 6, "instruction": "Put the cream cheese in the bowl", "note": "", "ref_task": 6, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t6_i28", "init_idx": 28, "init_task": 6, "instruction": "Put the cream cheese in the bowl", "note": "", "ref_task": 6, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t6_i29", "init_idx": 29, "init_task": 6, "instruction": "Put the cream cheese in the bowl", "note": "", "ref_task": 6, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t6_i30", "init_idx": 30, "init_task": 6, "instruction": "Put the cream cheese in the bowl", "note": "", "ref_task": 6, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t6_i31", "init_idx": 31, "init_task": 6, "instruction": "Put the cream cheese in the bowl", "note": "", "ref_task": 6, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t6_i32", "init_idx": 32, "init_task": 6, "instruction": "Put the cream cheese in the bowl", "note": "", "ref_task": 6, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t6_i33", "init_idx": 33, "init_task": 6, "instruction": "Put the cream cheese in the bowl", "note": "", "ref_task": 6, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t6_i34", "init_idx": 34, "init_task": 6, "instruction": "Put the cream cheese in the bowl", "note": "", "ref_task": 6, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t6_i35", "init_idx": 35, "init_task": 6, "instruction": "Put the cream cheese in the bowl", "note": "", "ref_task": 6, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t6_i36", "init_idx": 36, "init_task": 6, "instruction": "Put the cream cheese in the bowl", "note": "", "ref_task": 6, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t6_i37", "init_idx": 37, "init_task": 6, "instruction": "Put the cream cheese in the bowl", "note": "", "ref_task": 6, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t6_i38", "init_idx": 38, "init_task": 6, "instruction": "Put the cream cheese in the bowl", "note": "", "ref_task": 6, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t6_i39", "init_idx": 39, "init_task": 6, "instruction": "Put the cream cheese in the bowl", "note": "", "ref_task": 6, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t6_i40", "init_idx": 40, "init_task": 6, "instruction": "Put the cream cheese in the bowl", "note": "", "ref_task": 6, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t6_i41", "init_idx": 41, "init_task": 6, "instruction": "Put the cream cheese in the bowl", "note": "", "ref_task": 6, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t6_i42", "init_idx": 42, "init_task": 6, "instruction": "Put the cream cheese in the bowl", "note": "", "ref_task": 6, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t6_i43", "init_idx": 43, "init_task": 6, "instruction": "Put the cream cheese in the bowl", "note": "", "ref_task": 6, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t6_i44", "init_idx": 44, "init_task": 6, "instruction": "Put the cream cheese in the bowl", "note": "", "ref_task": 6, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t6_i45", "init_idx": 45, "init_task": 6, "instruction": "Put the cream cheese in the bowl", "note": "", "ref_task": 6, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t6_i46", "init_idx": 46, "init_task": 6, "instruction": "Put the cream cheese in the bowl", "note": "", "ref_task": 6, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t6_i47", "init_idx": 47, "init_task": 6, "instruction": "Put the cream cheese in the bowl", "note": "", "ref_task": 6, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t6_i48", "init_idx": 48, "init_task": 6, "instruction": "Put the cream cheese in the bowl", "note": "", "ref_task": 6, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t6_i49", "init_idx": 49, "init_task": 6, "instruction": "Put the cream cheese in the bowl", "note": "", "ref_task": 6, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t7_i00", "init_idx": 0, "init_task": 7, "instruction": "Put the wine bottle on the rack", "note": "", "ref_task": 7, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t7_i01", "init_idx": 1, "init_task": 7, "instruction": "Put the wine bottle on the rack", "note": "", "ref_task": 7, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t7_i02", "init_idx": 2, "init_task": 7, "instruction": "Put the wine bottle on the rack", "note": "", "ref_task": 7, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t7_i03", "init_idx": 3, "init_task": 7, "instruction": "Put the wine bottle on the rack", "note": "", "ref_task": 7, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t7_i04", "init_idx": 4, "init_task": 7, "instruction": "Put the wine bottle on the rack", "note": "", "ref_task": 7, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t7_i05", "init_idx": 5, "init_task": 7, "instruction": "Put the wine bottle on the rack", "note": "", "ref_task": 7, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t7_i06", "init_idx": 6, "init_task": 7, "instruction": "Put the wine bottle on the rack", "note": "", "ref_task": 7, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t7_i07", "init_idx": 7, "init_task": 7, "instruction": "Put the wine bottle on the rack", "note": "", "ref_task": 7, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t7_i08", "init_idx": 8, "init_task": 7, "instruction": "Put the wine bottle on the rack", "note": "", "ref_task": 7, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t7_i09", "init_idx": 9, "init_task": 7, "instruction": "Put the wine bottle on the rack", "note": "", "ref_task": 7, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t7_i10", "init_idx": 10, "init_task": 7, "instruction": "Put the wine bottle on the rack", "note": "", "ref_task": 7, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t7_i11", "init_idx": 11, "init_task": 7, "instruction": "Put the wine bottle on the rack", "note": "", "ref_task": 7, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t7_i12", "init_idx": 12, "init_task": 7, "instruction": "Put the wine bottle on the rack", "note": "", "ref_task": 7, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t7_i13", "init_idx": 13, "init_task": 7, "instruction": "Put the wine bottle on the rack", "note": "", "ref_task": 7, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t7_i14", "init_idx": 14, "init_task": 7, "instruction": "Put the wine bottle on the rack", "note": "", "ref_task": 7, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t7_i15", "init_idx": 15, "init_task": 7, "instruction": "Put the wine bottle on the rack", "note": "", "ref_task": 7, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t7_i16", "init_idx": 16, "init_task": 7, "instruction": "Put the wine bottle on the rack", "note": "", "ref_task": 7, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t7_i17", "init_idx": 17, "init_task": 7, "instruction": "Put the wine bottle on the rack", "note": "", "ref_task": 7, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t7_i18", "init_idx": 18, "init_task": 7, "instruction": "Put the wine bottle on the rack", "note": "", "ref_task": 7, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t7_i19", "init_idx": 19, "init_task": 7, "instruction": "Put the wine bottle on the rack", "note": "", "ref_task": 7, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t7_i20", "init_idx": 20, "init_task": 7, "instruction": "Put the wine bottle on the rack", "note": "", "ref_task": 7, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t7_i21", "init_idx": 21, "init_task": 7, "instruction": "Put the wine bottle on the rack", "note": "", "ref_task": 7, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t7_i22", "init_idx": 22, "init_task": 7, "instruction": "Put the wine bottle on the rack", "note": "", "ref_task": 7, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t7_i23", "init_idx": 23, "init_task": 7, "instruction": "Put the wine bottle on the rack", "note": "", "ref_task": 7, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t7_i24", "init_idx": 24, "init_task": 7, "instruction": "Put the wine bottle on the rack", "note": "", "ref_task": 7, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t7_i25", "init_idx": 25, "init_task": 7, "instruction": "Put the wine bottle on the rack", "note": "", "ref_task": 7, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t7_i26", "init_idx": 26, "init_task": 7, "instruction": "Put the wine bottle on the rack", "note": "", "ref_task": 7, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t7_i27", "init_idx": 27, "init_task": 7, "instruction": "Put the wine bottle on the rack", "note": "", "ref_task": 7, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t7_i28", "init_idx": 28, "init_task": 7, "instruction": "Put the wine bottle on the rack", "note": "", "ref_task": 7, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t7_i29", "init_idx": 29, "init_task": 7, "instruction": "Put the wine bottle on the rack", "note": "", "ref_task": 7, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t7_i30", "init_idx": 30, "init_task": 7, "instruction": "Put the wine bottle on the rack", "note": "", "ref_task": 7, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t7_i31", "init_idx": 31, "init_task": 7, "instruction": "Put the wine bottle on the rack", "note": "", "ref_task": 7, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t7_i32", "init_idx": 32, "init_task": 7, "instruction": "Put the wine bottle on the rack", "note": "", "ref_task": 7, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t7_i33", "init_idx": 33, "init_task": 7, "instruction": "Put the wine bottle on the rack", "note": "", "ref_task": 7, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t7_i34", "init_idx": 34, "init_task": 7, "instruction": "Put the wine bottle on the rack", "note": "", "ref_task": 7, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t7_i35", "init_idx": 35, "init_task": 7, "instruction": "Put the wine bottle on the rack", "note": "", "ref_task": 7, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t7_i36", "init_idx": 36, "init_task": 7, "instruction": "Put the wine bottle on the rack", "note": "", "ref_task": 7, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t7_i37", "init_idx": 37, "init_task": 7, "instruction": "Put the wine bottle on the rack", "note": "", "ref_task": 7, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t7_i38", "init_idx": 38, "init_task": 7, "instruction": "Put the wine bottle on the rack", "note": "", "ref_task": 7, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t7_i39", "init_idx": 39, "init_task": 7, "instruction": "Put the wine bottle on the rack", "note": "", "ref_task": 7, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t7_i40", "init_idx": 40, "init_task": 7, "instruction": "Put the wine bottle on the rack", "note": "", "ref_task": 7, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t7_i41", "init_idx": 41, "init_task": 7, "instruction": "Put the wine bottle on the rack", "note": "", "ref_task": 7, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t7_i42", "init_idx": 42, "init_task": 7, "instruction": "Put the wine bottle on the rack", "note": "", "ref_task": 7, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t7_i43", "init_idx": 43, "init_task": 7, "instruction": "Put the wine bottle on the rack", "note": "", "ref_task": 7, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t7_i44", "init_idx": 44, "init_task": 7, "instruction": "Put the wine bottle on the rack", "note": "", "ref_task": 7, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t7_i45", "init_idx": 45, "init_task": 7, "instruction": "Put the wine bottle on the rack", "note": "", "ref_task": 7, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t7_i46", "init_idx": 46, "init_task": 7, "instruction": "Put the wine bottle on the rack", "note": "", "ref_task": 7, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t7_i47", "init_idx": 47, "init_task": 7, "instruction": "Put the wine bottle on the rack", "note": "", "ref_task": 7, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t7_i48", "init_idx": 48, "init_task": 7, "instruction": "Put the wine bottle on the rack", "note": "", "ref_task": 7, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t7_i49", "init_idx": 49, "init_task": 7, "instruction": "Put the wine bottle on the rack", "note": "", "ref_task": 7, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t8_i00", "init_idx": 0, "init_task": 8, "instruction": "Put the wine bottle on top of the cabinet", "note": "", "ref_task": 8, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t8_i01", "init_idx": 1, "init_task": 8, "instruction": "Put the wine bottle on top of the cabinet", "note": "", "ref_task": 8, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t8_i02", "init_idx": 2, "init_task": 8, "instruction": "Put the wine bottle on top of the cabinet", "note": "", "ref_task": 8, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t8_i03", "init_idx": 3, "init_task": 8, "instruction": "Put the wine bottle on top of the cabinet", "note": "", "ref_task": 8, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t8_i04", "init_idx": 4, "init_task": 8, "instruction": "Put the wine bottle on top of the cabinet", "note": "", "ref_task": 8, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t8_i05", "init_idx": 5, "init_task": 8, "instruction": "Put the wine bottle on top of the cabinet", "note": "", "ref_task": 8, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t8_i06", "init_idx": 6, "init_task": 8, "instruction": "Put the wine bottle on top of the cabinet", "note": "", "ref_task": 8, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t8_i07", "init_idx": 7, "init_task": 8, "instruction": "Put the wine bottle on top of the cabinet", "note": "", "ref_task": 8, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t8_i08", "init_idx": 8, "init_task": 8, "instruction": "Put the wine bottle on top of the cabinet", "note": "", "ref_task": 8, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t8_i09", "init_idx": 9, "init_task": 8, "instruction": "Put the wine bottle on top of the cabinet", "note": "", "ref_task": 8, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t8_i10", "init_idx": 10, "init_task": 8, "instruction": "Put the wine bottle on top of the cabinet", "note": "", "ref_task": 8, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t8_i11", "init_idx": 11, "init_task": 8, "instruction": "Put the wine bottle on top of the cabinet", "note": "", "ref_task": 8, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t8_i12", "init_idx": 12, "init_task": 8, "instruction": "Put the wine bottle on top of the cabinet", "note": "", "ref_task": 8, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t8_i13", "init_idx": 13, "init_task": 8, "instruction": "Put the wine bottle on top of the cabinet", "note": "", "ref_task": 8, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t8_i14", "init_idx": 14, "init_task": 8, "instruction": "Put the wine bottle on top of the cabinet", "note": "", "ref_task": 8, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t8_i15", "init_idx": 15, "init_task": 8, "instruction": "Put the wine bottle on top of the cabinet", "note": "", "ref_task": 8, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t8_i16", "init_idx": 16, "init_task": 8, "instruction": "Put the wine bottle on top of the cabinet", "note": "", "ref_task": 8, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t8_i17", "init_idx": 17, "init_task": 8, "instruction": "Put the wine bottle on top of the cabinet", "note": "", "ref_task": 8, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t8_i18", "init_idx": 18, "init_task": 8, "instruction": "Put the wine bottle on top of the cabinet", "note": "", "ref_task": 8, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t8_i19", "init_idx": 19, "init_task": 8, "instruction": "Put the wine bottle on top of the cabinet", "note": "", "ref_task": 8, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t8_i20", "init_idx": 20, "init_task": 8, "instruction": "Put the wine bottle on top of the cabinet", "note": "", "ref_task": 8, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t8_i21", "init_idx": 21, "init_task": 8, "instruction": "Put the wine bottle on top of the cabinet", "note": "", "ref_task": 8, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t8_i22", "init_idx": 22, "init_task": 8, "instruction": "Put the wine bottle on top of the cabinet", "note": "", "ref_task": 8, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t8_i23", "init_idx": 23, "init_task": 8, "instruction": "Put the wine bottle on top of the cabinet", "note": "", "ref_task": 8, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t8_i24", "init_idx": 24, "init_task": 8, "instruction": "Put the wine bottle on top of the cabinet", "note": "", "ref_task": 8, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t8_i25", "init_idx": 25, "init_task": 8, "instruction": "Put the wine bottle on top of the cabinet", "note": "", "ref_task": 8, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t8_i26", "init_idx": 26, "init_task": 8, "instruction": "Put the wine bottle on top of the cabinet", "note": "", "ref_task": 8, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t8_i27", "init_idx": 27, "init_task": 8, "instruction": "Put the wine bottle on top of the cabinet", "note": "", "ref_task": 8, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t8_i28", "init_idx": 28, "init_task": 8, "instruction": "Put the wine bottle on top of the cabinet", "note": "", "ref_task": 8, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t8_i29", "init_idx": 29, "init_task": 8, "instruction": "Put the wine bottle on top of the cabinet", "note": "", "ref_task": 8, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t8_i30", "init_idx": 30, "init_task": 8, "instruction": "Put the wine bottle on top of the cabinet", "note": "", "ref_task": 8, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t8_i31", "init_idx": 31, "init_task": 8, "instruction": "Put the wine bottle on top of the cabinet", "note": "", "ref_task": 8, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t8_i32", "init_idx": 32, "init_task": 8, "instruction": "Put the wine bottle on top of the cabinet", "note": "", "ref_task": 8, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t8_i33", "init_idx": 33, "init_task": 8, "instruction": "Put the wine bottle on top of the cabinet", "note": "", "ref_task": 8, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t8_i34", "init_idx": 34, "init_task": 8, "instruction": "Put the wine bottle on top of the cabinet", "note": "", "ref_task": 8, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t8_i35", "init_idx": 35, "init_task": 8, "instruction": "Put the wine bottle on top of the cabinet", "note": "", "ref_task": 8, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t8_i36", "init_idx": 36, "init_task": 8, "instruction": "Put the wine bottle on top of the cabinet", "note": "", "ref_task": 8, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t8_i37", "init_idx": 37, "init_task": 8, "instruction": "Put the wine bottle on top of the cabinet", "note": "", "ref_task": 8, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t8_i38", "init_idx": 38, "init_task": 8, "instruction": "Put the wine bottle on top of the cabinet", "note": "", "ref_task": 8, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t8_i39", "init_idx": 39, "init_task": 8, "instruction": "Put the wine bottle on top of the cabinet", "note": "", "ref_task": 8, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t8_i40", "init_idx": 40, "init_task": 8, "instruction": "Put the wine bottle on top of the cabinet", "note": "", "ref_task": 8, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t8_i41", "init_idx": 41, "init_task": 8, "instruction": "Put the wine bottle on top of the cabinet", "note": "", "ref_task": 8, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t8_i42", "init_idx": 42, "init_task": 8, "instruction": "Put the wine bottle on top of the cabinet", "note": "", "ref_task": 8, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t8_i43", "init_idx": 43, "init_task": 8, "instruction": "Put the wine bottle on top of the cabinet", "note": "", "ref_task": 8, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t8_i44", "init_idx": 44, "init_task": 8, "instruction": "Put the wine bottle on top of the cabinet", "note": "", "ref_task": 8, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t8_i45", "init_idx": 45, "init_task": 8, "instruction": "Put the wine bottle on top of the cabinet", "note": "", "ref_task": 8, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t8_i46", "init_idx": 46, "init_task": 8, "instruction": "Put the wine bottle on top of the cabinet", "note": "", "ref_task": 8, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t8_i47", "init_idx": 47, "init_task": 8, "instruction": "Put the wine bottle on top of the cabinet", "note": "", "ref_task": 8, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t8_i48", "init_idx": 48, "init_task": 8, "instruction": "Put the wine bottle on top of the cabinet", "note": "", "ref_task": 8, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t8_i49", "init_idx": 49, "init_task": 8, "instruction": "Put the wine bottle on top of the cabinet", "note": "", "ref_task": 8, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t9_i00", "init_idx": 0, "init_task": 9, "instruction": "Turn on the stove", "note": "", "ref_task": 9, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t9_i01", "init_idx": 1, "init_task": 9, "instruction": "Turn on the stove", "note": "", "ref_task": 9, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t9_i02", "init_idx": 2, "init_task": 9, "instruction": "Turn on the stove", "note": "", "ref_task": 9, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t9_i03", "init_idx": 3, "init_task": 9, "instruction": "Turn on the stove", "note": "", "ref_task": 9, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t9_i04", "init_idx": 4, "init_task": 9, "instruction": "Turn on the stove", "note": "", "ref_task": 9, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t9_i05", "init_idx": 5, "init_task": 9, "instruction": "Turn on the stove", "note": "", "ref_task": 9, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t9_i06", "init_idx": 6, "init_task": 9, "instruction": "Turn on the stove", "note": "", "ref_task": 9, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t9_i07", "init_idx": 7, "init_task": 9, "instruction": "Turn on the stove", "note": "", "ref_task": 9, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t9_i08", "init_idx": 8, "init_task": 9, "instruction": "Turn on the stove", "note": "", "ref_task": 9, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t9_i09", "init_idx": 9, "init_task": 9, "instruction": "Turn on the stove", "note": "", "ref_task": 9, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t9_i10", "init_idx": 10, "init_task": 9, "instruction": "Turn on the stove", "note": "", "ref_task": 9, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t9_i11", "init_idx": 11, "init_task": 9, "instruction": "Turn on the stove", "note": "", "ref_task": 9, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t9_i12", "init_idx": 12, "init_task": 9, "instruction": "Turn on the stove", "note": "", "ref_task": 9, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t9_i13", "init_idx": 13, "init_task": 9, "instruction": "Turn on the stove", "note": "", "ref_task": 9, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t9_i14", "init_idx": 14, "init_task": 9, "instruction": "Turn on the stove", "note": "", "ref_task": 9, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t9_i15", "init_idx": 15, "init_task": 9, "instruction": "Turn on the stove", "note": "", "ref_task": 9, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t9_i16", "init_idx": 16, "init_task": 9, "instruction": "Turn on the stove", "note": "", "ref_task": 9, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t9_i17", "init_idx": 17, "init_task": 9, "instruction": "Turn on the stove", "note": "", "ref_task": 9, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t9_i18", "init_idx": 18, "init_task": 9, "instruction": "Turn on the stove", "note": "", "ref_task": 9, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t9_i19", "init_idx": 19, "init_task": 9, "instruction": "Turn on the stove", "note": "", "ref_task": 9, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t9_i20", "init_idx": 20, "init_task": 9, "instruction": "Turn on the stove", "note": "", "ref_task": 9, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t9_i21", "init_idx": 21, "init_task": 9, "instruction": "Turn on the stove", "note": "", "ref_task": 9, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t9_i22", "init_idx": 22, "init_task": 9, "instruction": "Turn on the stove", "note": "", "ref_task": 9, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t9_i23", "init_idx": 23, "init_task": 9, "instruction": "Turn on the stove", "note": "", "ref_task": 9, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t9_i24", "init_idx": 24, "init_task": 9, "instruction": "Turn on the stove", "note": "", "ref_task": 9, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t9_i25", "init_idx": 25, "init_task": 9, "instruction": "Turn on the stove", "note": "", "ref_task": 9, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t9_i26", "init_idx": 26, "init_task": 9, "instruction": "Turn on the stove", "note": "", "ref_task": 9, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t9_i27", "init_idx": 27, "init_task": 9, "instruction": "Turn on the stove", "note": "", "ref_task": 9, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t9_i28", "init_idx": 28, "init_task": 9, "instruction": "Turn on the stove", "note": "", "ref_task": 9, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t9_i29", "init_idx": 29, "init_task": 9, "instruction": "Turn on the stove", "note": "", "ref_task": 9, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t9_i30", "init_idx": 30, "init_task": 9, "instruction": "Turn on the stove", "note": "", "ref_task": 9, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t9_i31", "init_idx": 31, "init_task": 9, "instruction": "Turn on the stove", "note": "", "ref_task": 9, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t9_i32", "init_idx": 32, "init_task": 9, "instruction": "Turn on the stove", "note": "", "ref_task": 9, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t9_i33", "init_idx": 33, "init_task": 9, "instruction": "Turn on the stove", "note": "", "ref_task": 9, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t9_i34", "init_idx": 34, "init_task": 9, "instruction": "Turn on the stove", "note": "", "ref_task": 9, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t9_i35", "init_idx": 35, "init_task": 9, "instruction": "Turn on the stove", "note": "", "ref_task": 9, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t9_i36", "init_idx": 36, "init_task": 9, "instruction": "Turn on the stove", "note": "", "ref_task": 9, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t9_i37", "init_idx": 37, "init_task": 9, "instruction": "Turn on the stove", "note": "", "ref_task": 9, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t9_i38", "init_idx": 38, "init_task": 9, "instruction": "Turn on the stove", "note": "", "ref_task": 9, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t9_i39", "init_idx": 39, "init_task": 9, "instruction": "Turn on the stove", "note": "", "ref_task": 9, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t9_i40", "init_idx": 40, "init_task": 9, "instruction": "Turn on the stove", "note": "", "ref_task": 9, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t9_i41", "init_idx": 41, "init_task": 9, "instruction": "Turn on the stove", "note": "", "ref_task": 9, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t9_i42", "init_idx": 42, "init_task": 9, "instruction": "Turn on the stove", "note": "", "ref_task": 9, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t9_i43", "init_idx": 43, "init_task": 9, "instruction": "Turn on the stove", "note": "", "ref_task": 9, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t9_i44", "init_idx": 44, "init_task": 9, "instruction": "Turn on the stove", "note": "", "ref_task": 9, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t9_i45", "init_idx": 45, "init_task": 9, "instruction": "Turn on the stove", "note": "", "ref_task": 9, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t9_i46", "init_idx": 46, "init_task": 9, "instruction": "Turn on the stove", "note": "", "ref_task": 9, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t9_i47", "init_idx": 47, "init_task": 9, "instruction": "Turn on the stove", "note": "", "ref_task": 9, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t9_i48", "init_idx": 48, "init_task": 9, "instruction": "Turn on the stove", "note": "", "ref_task": 9, "source_pid": null, "weight": 1.0}
+{"condition": "case", "episode_id": "case/t9_i49", "init_idx": 49, "init_task": 9, "instruction": "Turn on the stove", "note": "", "ref_task": 9, "source_pid": null, "weight": 1.0}

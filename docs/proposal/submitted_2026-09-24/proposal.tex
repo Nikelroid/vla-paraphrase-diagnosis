@@ -1,0 +1,90 @@
+\documentclass[conference,9pt]{IEEEtran}
+\usepackage{fontspec}
+\setmainfont{texgyretermes}[Extension=.otf, UprightFont=*-regular, BoldFont=*-bold, ItalicFont=*-italic, BoldItalicFont=*-bolditalic]
+\usepackage{cite}
+\usepackage{amsmath}
+\usepackage{url}
+
+\begin{document}
+
+\title{Diagnosing Paraphrase-Induced Failures in\\Vision-Language-Action Models}
+
+\author{\IEEEauthorblockN{Nima Kelidari}
+\IEEEauthorblockA{University of Southern California \quad CSCI 645 Final Project Proposal, Fall 2026}}
+
+\maketitle
+
+\begin{abstract}
+Vision-Language-Action (VLA) models lose much of their success when task instructions are paraphrased, and recent work disagrees on why. We propose a behavior-level diagnosis of these failures on LIBERO-Goal. At every control step, we record the goal predicates of all ten tasks and the objects the gripper contacts, which shows whether a failed episode completed another task, touched the wrong object, or failed after reaching the right one. We also test a training-free baseline that maps each paraphrase to the nearest canonical instruction, add instruction controls, and audit LIBERO's automatic success check against blind human labels.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Vision-language-action models, paraphrase robustness, instruction following, failure analysis, robot manipulation.
+\end{IEEEkeywords}
+
+\section{Motivation}
+LIBERO-Goal~\cite{liu2023libero} places all ten tasks in one scene, which makes the instruction the only cue for the task~\cite{kim2026liberopara}. Paraphrasing these instructions lowers success by 22 to 52 percentage points across seven VLA configurations~\cite{kim2026liberopara}, and Q-DIG finds natural rewordings that cause failures~\cite{srikanth2026qdig}. LIBERO-Para attributes 80 to 96 percent of the failures to planning-level trajectory divergence and concludes that paraphrasing disrupts task identification~\cite{kim2026liberopara}. Yin and Zhang instead report that VLAs retain the correct task identity internally, and they trace the failures to feature shifts from the joint encoding of visual observations and text~\cite{yin2026gsr}. Neither work labels which task or object the robot acted on, and both rely on LIBERO's automatic success check.
+
+\section{Proposed Approach}
+We follow the LIBERO-Para setting and pair all conditions by episode. Each condition starts from the same saved initial state, with the same seed set before every reset because LIBERO re-samples fixture poses on reset.
+
+First, we record goal outcomes and contact separately. After every control step, we evaluate the goal predicates of all ten tasks, which separates episodes that reach the instructed goal, another task's goal, both, or neither. We also log every object the gripper touches and mark the first sustained contact, meaning five consecutive control steps at 20~Hz. For the drawer and stove tasks, the fixture counts as the instructed object. These labels extend the grounding rate of LIBERO-CF~\cite{fang2026liberocf} and the stage-wise metrics of InstructMove~\cite{zhao2026instructmove} to paraphrase failures, and we read them as behavior, not as proof of the internal cause.
+
+Second, a frozen Sentence-Transformers encoder~\cite{reimers2019sbert} (all-mpnet-base-v2) maps each paraphrase to the nearest of the ten canonical instructions, which the unchanged VLA then executes. We report retrieval accuracy on all 4,092 LIBERO-Para paraphrases, and success separately for correct and incorrect retrievals. TOWN-VLA~\cite{zhou2026townvla} rewrites prompts from retrieved demonstrations, while ours is a plain text lookup.
+
+Third, following prior work~\cite{fang2026liberocf,grant2026features,zhou2025liberopro}, we add empty prompts, nonce-word prompts matched in token length, and counterfactual instructions that name another task in the same scene. Counterfactual episodes are scored against the new goal, with termination on the original goal disabled.
+
+Finally, only one task, ``open the top drawer and put the bowl inside,'' uses the \texttt{In} predicate, which LIBERO-X reports can fire once an object crosses a container boundary~\cite{wang2026liberox}. We blindly label 100 episodes that the success check marks as successful and 100 that it marks as failed, oversampling the \texttt{In} task, on fixed-length clips re-rendered from saved states. We report within-stratum error rates with Wilson intervals, reweighted precision and recall with a stratified bootstrap, and self-agreement on a subset relabeled a week later.
+
+\section{Experimental Setup and Timeline}
+We use the public LIBERO checkpoints of OpenVLA-OFT~\cite{kim2025oft} and $\pi_{0.5}$~\cite{pi2025pi05} on USC CARC GPUs. Each model gets about 1,500 paraphrase episodes, enough by simulation to estimate each outcome share within 5 points when at least 30 percent fail, and 500 episodes per control. Because OpenVLA-OFT acts deterministically, repeated canonical rollouts are only a pilot. We treat the ten tasks as fixed, average task-level effects, resample initial states within tasks for confidence intervals, and use exact paired tests for success differences.
+
+By the milestone (November 12), we will reproduce canonical and paraphrase success for both models on a stratified subset of paraphrases, report offline retrieval accuracy, and show a first breakdown for OpenVLA-OFT. The final report (December 6) adds $\pi_{0.5}$, the retrieval baseline, the controls and the audit. If $\pi_{0.5}$ cannot run every condition, it keeps only the canonical, paraphrase and retrieval conditions. SmolVLA and LIBERO-Plus rewrites are stretch goals, and the logging and labeling code will be released.
+
+\section{Disclosures}
+I am working alone, with no collaborators inside or outside the class. This project is not used for any other class, is not part of my ongoing research, and has not been started. I would welcome feedback on the scope and on any overlap with Q-DIG work in the SLURM Lab~\cite{srikanth2026qdig}.
+
+\begin{thebibliography}{99}
+
+\bibitem{liu2023libero}
+B.~Liu, Y.~Zhu, C.~Gao, Y.~Feng, Q.~Liu, Y.~Zhu, and P.~Stone, ``LIBERO: Benchmarking knowledge transfer for lifelong robot learning,'' in \emph{Proc. NeurIPS Datasets and Benchmarks Track}, 2023.
+
+\bibitem{kim2026liberopara}
+C.~Kim \emph{et al.}, ``LIBERO-Para: A diagnostic benchmark and metrics for paraphrase robustness in VLA models,'' in \emph{Proc. EMNLP}, 2026, to appear.
+
+\bibitem{srikanth2026qdig}
+S.~Srikanth \emph{et al.}, ``Red-teaming vision-language-action models via quality diversity prompt generation for robust robot policies,'' in \emph{Proc. IROS}, 2026, to appear.
+
+\bibitem{yin2026gsr}
+Z.~Yin and Z.~Zhang, ``Grounded semantic re-binding for robust instruction generalization in vision-language-action models,'' \emph{arXiv preprint arXiv:2608.02497}, 2026.
+
+\bibitem{fang2026liberocf}
+Y.~Fang \emph{et al.}, ``When vision overrides language: Evaluating and mitigating counterfactual failures in VLAs,'' \emph{arXiv preprint arXiv:2602.17659}, 2026.
+
+\bibitem{zhao2026instructmove}
+M.~Zhao \emph{et al.}, ``InstructMove: A text-indispensable benchmark for instruction-following manipulation,'' \emph{arXiv preprint arXiv:2608.22990}, 2026.
+
+\bibitem{reimers2019sbert}
+N.~Reimers and I.~Gurevych, ``Sentence-BERT: Sentence embeddings using Siamese BERT-networks,'' in \emph{Proc. EMNLP-IJCNLP}, 2019.
+
+\bibitem{zhou2026townvla}
+Z.~Zhou \emph{et al.}, ``Think only when needed: Prompt-authority control for selective slow-path intervention in vision-language-action manipulation,'' \emph{arXiv preprint arXiv:2608.23224}, 2026.
+
+\bibitem{grant2026features}
+B.~Grant, X.~Zhao, and P.~Wang, ``Not all features are created equal: A mechanistic study of vision-language-action models,'' in \emph{Multimodal Intelligence Workshop at ICLR}, 2026.
+
+\bibitem{zhou2025liberopro}
+X.~Zhou \emph{et al.}, ``LIBERO-PRO: Towards robust and fair evaluation of vision-language-action models beyond memorization,'' \emph{arXiv preprint arXiv:2510.03827}, 2025.
+
+\bibitem{wang2026liberox}
+G.~Wang \emph{et al.}, ``LIBERO-X: Robustness litmus for vision-language-action models,'' \emph{arXiv preprint arXiv:2602.06556}, 2026.
+
+\bibitem{kim2025oft}
+M.~J. Kim, C.~Finn, and P.~Liang, ``Fine-tuning vision-language-action models: Optimizing speed and success,'' in \emph{Proc. RSS}, 2025.
+
+\bibitem{pi2025pi05}
+Physical Intelligence \emph{et al.}, ``$\pi_{0.5}$: A vision-language-action model with open-world generalization,'' \emph{arXiv preprint arXiv:2504.16054}, 2025.
+
+\end{thebibliography}
+
+\end{document}
