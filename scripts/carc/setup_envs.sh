@@ -100,10 +100,12 @@ openpi)
 weights)
   need_uv
   mkdir -p "$HF_HOME" "$OPENPI_DATA_HOME"
-  # shellcheck disable=SC1091
-  source "$SIM_VENV/bin/activate"
-  python -c "from huggingface_hub import snapshot_download; print(snapshot_download('moojink/openvla-7b-oft-finetuned-libero-goal'))"
-  deactivate
+  # A subshell keeps the simulator environment out of the openpi step below.
+  (
+    # shellcheck disable=SC1091
+    source "$SIM_VENV/bin/activate"
+    python -c "from huggingface_hub import snapshot_download; print(snapshot_download('moojink/openvla-7b-oft-finetuned-libero-goal'))"
+  )
   if [ -d "$OPENPI_ROOT/.venv" ]; then
     (cd "$OPENPI_ROOT" && uv run python -c "from openpi.shared import download; print(download.maybe_download('gs://openpi-assets/checkpoints/pi05_libero'))")
   else
