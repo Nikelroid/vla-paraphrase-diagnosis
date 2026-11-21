@@ -7,6 +7,7 @@ Everything heavy runs on the cluster. The laptop is only for editing, unit tests
 - `SBATCH_ACCOUNT` must be set in `~/.bashrc`. The job scripts read the allocation from there. It is never written in this repository, and no script prints it.
 - The scripts never ask for or store a password or token.
 - Check space first. The store needs about 60 GB when both models are set up (two checkpoints of roughly 15 GB each, three environments). The default store is `$HOME/vladiag_store`. To use project space, set `VLADIAG_STORE` in `~/.bashrc`. Do not use `/scratch1` for anything but caches, because it is purged.
+- Project directories are named after allocations. The `check` step therefore prints only the home block of `myquota` and masks the allocation name in paths. In notes, logs and commits, write `$VLADIAG_STORE` and never the expanded path.
 
 ## Layout
 

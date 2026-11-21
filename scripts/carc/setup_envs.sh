@@ -28,12 +28,20 @@ clone_at() {  # url, directory, commit
 
 case "$STEP" in
 check)
-  echo "repo: $VLADIAG_REPO"; echo "store: $VLADIAG_STORE"; echo "venvs: $VLADIAG_VENVS"
-  command -v uv >/dev/null && uv --version || echo "uv: not installed yet (the other steps install it)"
+  { echo "repo: $VLADIAG_REPO"; echo "store: $VLADIAG_STORE"; echo "venvs: $VLADIAG_VENVS"; } | vd_mask
+  if command -v uv >/dev/null; then uv --version; else echo "uv: not installed yet (the other steps install it)"; fi
   git --version
   if [ -n "${SBATCH_ACCOUNT:-}" ]; then echo "SBATCH_ACCOUNT: set"; else echo "SBATCH_ACCOUNT: NOT set (add it to ~/.bashrc)"; fi
-  command -v myquota >/dev/null && myquota || df -h "$HOME" | tail -n 1
-  command -v noderes >/dev/null && noderes -f -g | head -n 40 || sinfo -p gpu -o "%20N %10G %8t" | head -n 40
+  # Home quota only. The other blocks of myquota are project directories, and their names are allocation names.
+  if command -v myquota >/dev/null; then
+    myquota 2>/dev/null | awk '/^\//{show = ($0 ~ /^\/home/)} show' | vd_mask || true
+  fi
+  df -h "$HOME" 2>/dev/null | vd_mask || true
+  if command -v noderes >/dev/null; then
+    noderes -f -g | head -n 40 || true
+  else
+    sinfo -p gpu -o "%20N %12G %8t" | head -n 40 || true
+  fi
   ;;
 
 sources)

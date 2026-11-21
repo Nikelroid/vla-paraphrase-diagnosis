@@ -1,8 +1,18 @@
 # Shared settings for USC CARC (Discovery). Source it, do not run it:   source scripts/carc/env.sh
-# It only sets variables. The SLURM allocation is read by sbatch from SBATCH_ACCOUNT in ~/.bashrc and is never written here.
+# It sets variables and one helper. The SLURM allocation is read by sbatch from SBATCH_ACCOUNT in ~/.bashrc and is never written here.
 
-type module >/dev/null 2>&1 || source /etc/profile.d/modules.sh 2>/dev/null || true
+# Job shells may lack the `module` function. Nothing in these scripts needs it, so this is a convenience only. The system
+# file is not written for `set -u`, and a job must never stop here, so nounset is switched off while it is read.
+if ! type module >/dev/null 2>&1 && [ -r /etc/profile.d/modules.sh ]; then
+  case $- in
+    *u*) set +u; source /etc/profile.d/modules.sh >/dev/null 2>&1 || true; set -u ;;
+    *) source /etc/profile.d/modules.sh >/dev/null 2>&1 || true ;;
+  esac
+fi
 export PATH="$HOME/.local/bin:$PATH"
+
+# Project directories on the cluster are named after allocations. Pipe anything that prints a path or a quota through this.
+vd_mask() { if [ -n "${SBATCH_ACCOUNT:-}" ]; then sed "s|${SBATCH_ACCOUNT}|<allocation>|g"; else cat; fi; }
 
 export VLADIAG_REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 # Checkpoints, third-party checkouts and run outputs. About 60 GB when both models are set up. Keep it out of /scratch1,
