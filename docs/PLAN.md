@@ -84,7 +84,7 @@ Report: conference format. The length for this year is not announced yet (earlie
 
 ## Step 6 (stretch). Act on the dominant failure type
 
-Decide only after step 2. With the start on November 20, this fits before the report only if steps 0 to 2 finish early. Otherwise it is the first thing to do after December 6.
+Decide only after step 2. With the late start, this fits before the report only if steps 0 to 2 finish early. Otherwise it is the first thing to do after December 6.
 
 - If failures are mostly wrong task (A, B, or like the nonce episodes): the canonicalization baseline is already a fix on the language side. A stronger one with published evidence is a short LoRA run on paraphrases (Li et al., arXiv 2610.19438: rank 32, 2,000 steps for OpenVLA-OFT, about 27 GiB of GPU memory). Use paraphrases from strata that are not in the test plans.
 - If failures are mostly right target but not completed (C): the language side is not the bottleneck, and a cheap fix is unlikely in the time left. Report the split by task and paraphrase type, and name action-pathway methods such as GSR as the direction.
