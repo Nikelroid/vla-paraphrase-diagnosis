@@ -1,7 +1,7 @@
 #!/bin/bash
 #SBATCH --job-name=vd-eval
 #SBATCH --partition=gpu
-#SBATCH --gpus-per-task=a40:1
+#SBATCH --gpus-per-task=v100:1
 #SBATCH --ntasks=1
 #SBATCH --cpus-per-task=8
 #SBATCH --mem=48G
@@ -15,7 +15,8 @@
 #
 # Arguments: plan file, policy (openvla_oft, openpi, random, zero), run name (folder under $VLADIAG_STORE/runs).
 # Finished episodes are skipped, so the same command resumes a job that hit the time limit.
-# Use the same GPU type for every condition of a model. The allocation comes from SBATCH_ACCOUNT in ~/.bashrc.
+# Use the same GPU type for every condition of a model. The default is a V100 (chosen on 2026-11-23); the fallback is an
+# A40 (add --gpus-per-task=a40:1 to the sbatch line). The allocation comes from SBATCH_ACCOUNT in ~/.bashrc.
 set -euo pipefail
 PLAN="${1:?plan file}"; POLICY="${2:?policy}"; RUN="${3:?run name}"
 # shellcheck disable=SC1091

@@ -76,6 +76,10 @@ sim)
   source "$SIM_VENV/bin/activate"
   # OpenVLA-OFT pins torch 2.2.0 and its own transformers fork. Flash attention is only needed for training.
   uv pip install -e "$OPENVLA_OFT_ROOT"
+  # tensorflow-datasets leaves tensorflow-metadata unpinned. Its newest release (1.21.0 on 2026-11-23) imports
+  # google.protobuf.runtime_version, which needs protobuf 5, while TensorFlow 2.15 needs protobuf below 5. Without this
+  # pin the OpenVLA-OFT utilities fail at import. 1.17.3 is the newest release that imports with protobuf 4.25.
+  uv pip install "tensorflow-metadata==1.17.3"
   # Simulator stack as in LIBERO-Para's OpenVLA-OFT guide. mujoco is pinned because newer versions changed LIBERO
   # results (openvla-oft issue 150 and arXiv 2609.37771 both point to 3.3.2).
   uv pip install "numpy<2" robosuite==1.4.0 bddl==1.0.1 future easydict matplotlib gym==0.25.2 msgpack msgpack-numpy cloudpickle pyyaml "imageio[ffmpeg]" "mujoco==3.3.2"
@@ -84,7 +88,7 @@ sim)
   uv pip install -e "$VLADIAG_REPO[dev]"
   python - <<'PY'
 import importlib.metadata as m
-for p in ["torch", "transformers", "tensorflow", "numpy", "mujoco", "robosuite", "bddl", "openpi-client", "vladiag"]:
+for p in ["torch", "transformers", "tensorflow", "tensorflow-metadata", "protobuf", "numpy", "mujoco", "robosuite", "bddl", "openpi-client", "vladiag"]:
     try:
         print("%-16s %s" % (p, m.version(p)))
     except m.PackageNotFoundError:

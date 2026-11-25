@@ -14,12 +14,14 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import sys
 
 import numpy as np
 
 from vladiag.envs import make_env, task_init_states
 from vladiag.policies import POLICY_NAMES, make_policy
 from vladiag.probes import SceneProbe
+from vladiag.protocol import DUMMY_ACTION, NUM_STEPS_WAIT, fixture_seed
 from vladiag.records import EpisodeSpec, save_record
 from vladiag.rollout import run_episode
 from vladiag.tasks import TASKS
@@ -47,6 +49,20 @@ def main() -> None:
     print("policy: %s %s" % (policy.name, json.dumps(policy.info, default=str)), flush=True)
 
     task_ids = [int(x) for x in args.tasks.split(",")]
+
+    # The same observation, three policy calls. This separates nondeterminism of the model from that of the simulator.
+    env = make_env(task_ids[0])
+    env.seed(fixture_seed(task_ids[0], args.init))
+    env.reset()
+    obs = env.set_init_state(task_init_states(task_ids[0])[args.init])
+    for _ in range(NUM_STEPS_WAIT):
+        obs, _, _, _ = env.step(list(DUMMY_ACTION))
+    policy.reset()
+    chunks = [np.stack(policy.act(obs, TASKS[task_ids[0]].instruction)) for _ in range(3)]
+    diffs = [float(np.abs(c - chunks[0]).max()) for c in chunks[1:]]
+    print("same observation, 3 policy calls: identical=%s, max abs difference=%.3e" % (all(d == 0 for d in diffs), max(diffs)), flush=True)
+    env.close()
+
     first_actions = None
     for n, t in enumerate(task_ids + task_ids[:1]):  # the first task runs twice
         env = make_env(t)
@@ -77,6 +93,11 @@ def main() -> None:
             diff = float(np.abs(first_actions[:m] - arrays["actions"][:m]).max()) if m else 0.0
             print("repeat of task %d: identical actions=%s, max abs difference over the common steps=%.3e" % (t, same, diff))
         env.close()
+    if "torch" in sys.modules:  # the model runs in this process (OpenVLA-OFT), so report its GPU memory
+        import torch
+
+        if torch.cuda.is_available():
+            print("GPU %s: peak memory allocated by torch %.2f GiB of %.2f GiB" % (torch.cuda.get_device_name(0), torch.cuda.max_memory_allocated() / 2**30, torch.cuda.get_device_properties(0).total_memory / 2**30))
     print("SMOKE POLICY DONE")
 
 

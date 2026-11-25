@@ -66,7 +66,14 @@ class OpenVLAOFTPolicy:
         if repo_root not in sys.path:
             sys.path.insert(0, repo_root)
 
+        # A repeated episode must give the same actions (docs/PROTOCOL.md, section 3). In the first smoke test on a V100,
+        # the second chunk of a repeated episode differed by up to 1.6e-3 although the simulator state was identical.
+        # These settings ask cuBLAS and PyTorch for deterministic kernels. The variable must be set before CUDA starts.
+        os.environ.setdefault("CUBLAS_WORKSPACE_CONFIG", ":4096:8")
         import torch
+
+        cuda_started_before = bool(torch.cuda.is_initialized())
+        torch.use_deterministic_algorithms(True, warn_only=True)
 
         # LIBERO's saved initial states are pickled NumPy arrays, which newer torch.load refuses by default.
         if not getattr(torch.load, "_vladiag_patched", False):
@@ -78,6 +85,17 @@ class OpenVLAOFTPolicy:
 
             patched._vladiag_patched = True
             torch.load = patched
+
+        # TensorFlow only preprocesses the images here (JPEG round trip, resize, center crop). By default it reserves
+        # nearly all free GPU memory at its first operation, next to the PyTorch model. Keep it on the CPU, as the
+        # training data pipeline does (prismatic/vla/datasets/rlds/dataset.py). This must run before TensorFlow
+        # initializes its devices.
+        import tensorflow as tf
+
+        try:
+            tf.config.set_visible_devices([], "GPU")
+        except RuntimeError:  # devices were already initialized in this process
+            pass
 
         from experiments.robot import openvla_utils, robot_utils
         from experiments.robot.libero import libero_utils
@@ -107,14 +125,19 @@ class OpenVLAOFTPolicy:
             "center_crop": cfg.center_crop,
             "torch": torch.__version__,
             "cuda_device": torch.cuda.get_device_name(0) if torch.cuda.is_available() else "cpu",
+            "tensorflow_gpus": len(tf.config.get_visible_devices("GPU")),
+            "deterministic_algorithms": bool(torch.are_deterministic_algorithms_enabled()),
+            "cublas_workspace_config": os.environ.get("CUBLAS_WORKSPACE_CONFIG"),
+            "cuda_started_before_adapter": cuda_started_before,
         }
 
     def reset(self) -> None:
         pass
 
     def prompt_as_sent(self, instruction: str) -> str:
-        """OpenVLA lowercases the instruction inside its prompt template, so letter case never reaches the model."""
-        return instruction.lower()
+        """The full prompt, built as in get_vla_action of openvla-oft. The instruction is lowercased there, so letter
+        case never reaches the model."""
+        return "In: What action should the robot take to %s?\nOut:" % instruction.lower()
 
     def act(self, obs: Dict, instruction: str) -> List[np.ndarray]:
         lu, ou, ru = self._libero_utils, self._openvla_utils, self._robot_utils
