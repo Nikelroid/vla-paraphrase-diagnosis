@@ -105,7 +105,10 @@ PY
 openpi)
   need_uv
   [ -d "$OPENPI_ROOT" ] || { echo "run the sources step first"; exit 1; }
-  (cd "$OPENPI_ROOT" && GIT_LFS_SKIP_SMUDGE=1 uv sync && GIT_LFS_SKIP_SMUDGE=1 uv pip install -e .)
+  # rerun-sdk, a visualization package that lerobot lists, has wheels only for glibc 2.31 or newer, and Discovery runs
+  # glibc 2.28, so uv sync fails on it. It is left out. openpi never imports it and the policy server does not need it.
+  # Every other package is installed at the version in uv.lock. --no-deps keeps the second command from fetching it again.
+  (cd "$OPENPI_ROOT" && GIT_LFS_SKIP_SMUDGE=1 uv sync --no-install-package rerun-sdk && GIT_LFS_SKIP_SMUDGE=1 uv pip install --no-deps -e .)
   echo "openpi server environment ready: $OPENPI_ROOT/.venv"
   ;;
 
@@ -119,7 +122,8 @@ weights)
     python -c "from huggingface_hub import snapshot_download; print(snapshot_download('moojink/openvla-7b-oft-finetuned-libero-goal'))"
   )
   if [ -d "$OPENPI_ROOT/.venv" ]; then
-    (cd "$OPENPI_ROOT" && uv run python -c "from openpi.shared import download; print(download.maybe_download('gs://openpi-assets/checkpoints/pi05_libero'))")
+    # --no-sync: a plain uv run would sync the environment and try to install rerun-sdk again (see the openpi step).
+    (cd "$OPENPI_ROOT" && uv run --frozen --no-sync python -c "from openpi.shared import download; print(download.maybe_download('gs://openpi-assets/checkpoints/pi05_libero'))")
   else
     echo "openpi environment not built yet, skipped the pi05_libero checkpoint"
   fi

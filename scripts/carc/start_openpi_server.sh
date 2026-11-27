@@ -9,18 +9,24 @@ export OPENPI_PORT
 OPENPI_LOG="${OPENPI_LOG:-$PWD/slurm-openpi-server-${SLURM_JOB_ID:-$$}-${SLURM_ARRAY_TASK_ID:-0}.out}"
 (
   cd "$OPENPI_ROOT" || exit 1
-  exec uv run --frozen --no-sync scripts/serve_policy.py --env LIBERO --port "$OPENPI_PORT"
+  # openpi's serve_policy.py listens on all interfaces. The wrapper runs it unchanged but listens on 127.0.0.1 only,
+  # because the client runs in the same job on the same node.
+  exec uv run --frozen --no-sync python "$VLADIAG_REPO/scripts/carc/serve_openpi_local.py" --env LIBERO --port "$OPENPI_PORT"
 ) > "$OPENPI_LOG" 2>&1 &
 OPENPI_SERVER_PID=$!
 trap 'kill "$OPENPI_SERVER_PID" 2>/dev/null || true' EXIT
 echo "openpi server starting (pid $OPENPI_SERVER_PID, port $OPENPI_PORT, log $OPENPI_LOG)"
 
+OPENPI_READY=0
 for _ in $(seq 1 180); do
   if ! kill -0 "$OPENPI_SERVER_PID" 2>/dev/null; then
     echo "openpi server stopped during startup. Last lines of its log:"; tail -n 30 "$OPENPI_LOG"; exit 1
   fi
   if (exec 3<>"/dev/tcp/127.0.0.1/$OPENPI_PORT") 2>/dev/null; then
-    echo "openpi server is listening on port $OPENPI_PORT"; break
+    echo "openpi server is listening on port $OPENPI_PORT"; OPENPI_READY=1; break
   fi
   sleep 10
 done
+if [ "$OPENPI_READY" != 1 ]; then
+  echo "openpi server did not listen within 30 minutes. Last lines of its log:"; tail -n 30 "$OPENPI_LOG"; exit 1
+fi
