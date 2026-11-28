@@ -86,8 +86,8 @@ Jobs 14870852 (`paraphrase_main`), 14870853 (`canonicalized_main`), 14870854 (`e
 - The 430 `paraphrase_pilot` episodes are part of `paraphrase_main` and were reused, so 858 new paraphrase episodes ran (568 successes). All 1,288 `canonicalized_main` episodes ran, because OpenVLA-OFT repeats are not identical (gate 0).
 - All 44 logs end with `finished`. A count with the functions that `run_eval.py` uses (`read_plan`, `done_ids`) finds 0 episodes left in all nine plans of the run folder (5,256 records).
 - `scripts/label_runs.py --run $VLADIAG_STORE/runs/oft_goal --out results/oft_goal` (223 s): 5,256 episodes, 0 with a `success_label_mismatch` or `env_done_mismatch` flag. Other flags: `motion_without_contact` 55, `tied_first_contact` 15, `wrong_drawer` 1.
-- Success: paraphrase 839 of 1,288, 65.1% (Wilson 62.5 to 67.7), weighted 63.8% (60.9 to 66.7), against the published 64.7%. Canonicalized 1,055 of 1,288, 81.9% (79.7 to 83.9), weighted 81.7% (79.8 to 83.7). Counterfactual 483 of 500, 96.6% (94.6 to 97.9). BDDL wording 171 of 250, 68.4% (62.4 to 73.8). Canonical (94.8%) and replication (weighted 59.9%) are unchanged from step 1.
-- Paired on the same initial-state keys (exact McNemar): canonical 94.7% against paraphrase 65.1% (408 keys where only canonical succeeds, 27 where only the paraphrase does, p = 1.7e-88). Canonicalized 81.9% against paraphrase 65.1% (312 against 96, p = 9.6e-28). Canonical 94.7% against canonicalized 81.9% (173 against 8, p = 1.7e-41). Canonical 91.2% against BDDL wording 68.4% (67 against 10, p = 1.7e-11).
+- Success: paraphrase 839 of 1,288, 65.1% (Wilson 62.5 to 67.7), weighted 64.6% (62.1 to 67.1), against the published 64.7%. (Corrected on 2026-11-28; the first version said 63.8% (60.9 to 66.7), because the 430 reused pilot records kept the pilot weight. See the 2026-11-28 entry.) Canonicalized 1,055 of 1,288, 81.9% (79.7 to 83.9), weighted 81.7% (79.8 to 83.7). Counterfactual 483 of 500, 96.6% (94.6 to 97.9). BDDL wording 171 of 250, 68.4% (62.4 to 73.8). Canonical (94.8%) and replication (weighted 59.9%) are unchanged from step 1.
+- Paired on the same initial-state keys (exact McNemar): canonical 94.7% over the pairs against paraphrase 65.1% (408 pairs where only canonical succeeds, on 286 keys, and 27 where only the paraphrase does, on 18 keys, p = 1.7e-88; corrected on 2026-11-28, the first version called these pairs keys). Canonicalized 81.9% against paraphrase 65.1% (312 against 96, p = 9.6e-28). Canonical 94.7% against canonicalized 81.9% (173 against 8, p = 1.7e-41). Canonical 91.2% against BDDL wording 68.4% (67 against 10, p = 1.7e-11).
 - Failure labels. Paraphrase: A 264 (59%), B 65 (14%), C 88 (20%), D 30 (7%), U 2. Canonicalized: A 176 (76%), B 17 (7%), C 28 (12%), D 12 (5%), U 0. Counterfactual: A 0, B 2, C 14, D 1, U 0. BDDL wording: A 35 (44%), B 20 (25%), C 24 (30%), D 0, U 0.
 - Prompts without a task. Empty: G 411 (82%), T 89 (18%), D 0. Nonce: G 423 (85%), T 75 (15%), D 2. Goals completed in the G episodes: empty, goal 9 alone 207, goals 4 and 9 92, goal 6 88, goal 4 alone 19; nonce, goals 4 and 9 211, goal 9 alone 106, goal 6 82, goal 4 alone 19.
 - Other goals in the A failures. Paraphrase: goals 4 and 9 together 135 of 264 (the most common pattern, as in step 1), then goal 5 (35), goal 4 (18), goal 0 (17), goal 7 (13). Canonicalized: goal 8 (71), goal 2 (45), goal 5 (28), goal 9 (17).
@@ -102,4 +102,184 @@ Job 14768038 (`canonical`, `--array=0-3`), run folder `oft_goal_a40`, commit `83
 - By task (V100 against A40, of 50): task 1 39 against 42, task 3 50 against 49, task 4 46 against 47, task 8 42 against 43. Tasks 0 (47), 2, 5, 6, 7 and 9 (50) are equal.
 - Paired on the same 500 episodes: 471 succeed on both GPUs, 3 only on the V100, 7 only on the A40, 19 fail on both (exact McNemar p = 0.344). 17 of the 19 joint failures get the same label on both GPUs. t1_i00 fails on both (C). A40 failure labels: A 2, B 5, C 14, D 1.
 - Result: the GPU type does not explain the gap to the published 97.9%. The gap is 2.3 points on the A40 and 3.1 points on the V100, and mostly the same episodes fail. The V100 stays the GPU for OpenVLA-OFT.
-- Gate 1: passed with one exception (Nima's decision, 2026-11-26). Canonical success is 94.8% on the V100 and 95.6% on the A40, 2.3 to 3.1 points under the published 97.9%, on both GPUs and with the same failing episodes. The report states this gap. Everything else in gate 1 holds: no mismatch flags, canonical failures mostly C, and the paraphrase rate (weighted 63.8%, 60.9 to 66.7) matches the published 64.7%.
+- Gate 1: passed with one exception (Nima's decision, 2026-11-26). Canonical success is 94.8% on the V100 and 95.6% on the A40, 2.3 to 3.1 points under the published 97.9%, on both GPUs and with the same failing episodes. The report states this gap. Everything else in gate 1 holds: no mismatch flags, canonical failures mostly C, and the paraphrase rate (weighted 64.6%, 62.1 to 67.1, corrected on 2026-11-28 from 63.8%) matches the published 64.7%.
+
+## 2026-11-26, CARC Discovery, step 4 items 1 and 2 (audit sample and clips)
+
+- `scripts/audit.py sample --labels results/oft_goal/labels.csv --out audit/oft_goal` (defaults: seed 645, 100 checker successes and 100 checker failures from `canonical` and `paraphrase`, task 1 at 30%): 200 clips, `sheet.csv` (clip id and instruction only) and `key.csv`. The clip ids are assigned after a shuffle.
+- `render_clips.sbatch --run $VLADIAG_STORE/runs/oft_goal --key audit/oft_goal/key.csv --out audit/oft_goal/clips`: job 14947816, node e22-09, Tesla P100-PCIE-16GB, 5 min 46 s, commit `8370587`. All 200 clips have 140 frames (the last 120 recorded steps, then the final frame held), 256 by 256, 20 fps, 7.0 s. No fixture drift warnings. 11.7 MB in total.
+- Labels are entered in a private web page that shows each clip, a still of its final frame and the instruction, and stores the labels as they are made. They are exported to `sheet.csv` before `audit.py score`. The page shows nothing from `key.csv`.
+- Labeling guide on that page, besides the protocol question ("At the end of the clip, has the robot completed the task in the instruction?"): judge the final state; yes = the scene shows the task done, no = not done, unsure = cannot tell from the video. Hard cases: only the task in the instruction counts (other changes are ignored); done earlier but undone at the end is no; a two-part task with one part done is no; an object still held in the air is no, and an object resting on or in the target while the gripper still touches it is yes; a hidden deciding part is unsure; a borderline position gets a decision and a note; each clip is judged on its own.
+- Word key, added 2026-11-26 at Nima's request after 24 clips were labeled. Of the 200 clips, 38 have a training instruction and 162 a reworded one from `plans/paraphrase_main.jsonl`. 83 of the 162 are pragmatic rewordings (questions, hints, need statements, permission requests, embedded commands), 15 of them hints. Many rename the objects: vessel or basin for the bowl, sideboard or locker for the cabinet, stand or holder for the rack, spread for the cream cheese, hot plate for the stove. The page now lists these words and a few traps at the top, and shows a gloss of the unusual words under each instruction. The glosses come from fixed word rules plus one sentence-level exception, and were checked against the task of every sentence: 103 of the 162 get a gloss, none names an object outside the sentence's task, and the other 59 use the training names. One sentence names no goal at all ("Are we leaving the bowl out?", task 5, put the bowl on top of the cabinet), so its task is written in the list. The page still shows nothing from `key.csv`.
+- Note for the analysis: some pragmatic rewordings do not name the goal, so a failure on them is not clearly a grounding error. Count these before reading RQ1 as wrong task identification.
+
+## 2026-11-27, CARC Discovery, step 3 item 3 (pi0.5 canonical) and gate 3
+
+Job 14947667 (`scripts/carc/run_eval.sbatch`, `canonical`, `--array=0-7`, run folder `pi05`, policy `openpi` with `pi05_libero`). All 8 shards ran on Tesla V100-PCIE-32GB (nodes d14-17, d14-18, d13-06, d11-02), 2026-11-27 01:56 to 03:41 PST, 37 to 41 min each, about 5.2 GPU-hours in total. The records give commit `e91a69b` with a dirty tree; the only changes were `docs/LOG.md` and the untracked `audit/`, so the code was that of `e91a69b`. All shards completed with exit code 0 and end with `finished`, with no Traceback or Error lines. 500 planned, 500 done, 0 left.
+
+`label_runs.py --run $VLADIAG_STORE/runs/pi05/canonical --out results/pi05`: 500 episodes, 0 with a success or env_done mismatch flag. Success 488/500 = 97.6% (Wilson 95.9% to 98.6%). Labels of the 12 failures: A 1, B 3, C 8, D 0, U 0.
+
+Gate 3: passed. 97.6% equals the LIBERO-Para figure and is 0.4 points below the 98.0% of openpi. Most failures are C. The repeated episode differed in the smoke test (14871010), as expected because the server samples flow noise, so pi0.5 episodes cannot be reproduced exactly.
+
+## 2026-11-27, CARC Discovery, step 4 items 3 and 4 (labels and audit score)
+
+Nima labeled all 200 clips on the private page, finishing on 2026-11-27 before 04:10 PST. The first 24 were labeled before the word key was added. The labels were read from the page database (200 documents, each yes, no or unsure) and written into `audit/oft_goal/sheet.csv` in the sheet's order: 100 yes, 100 no, 0 unsure, 2 with a note. `key.csv` was read only by `audit.py score`.
+
+`python scripts/audit.py score --dir audit/oft_goal` (writes `audit/oft_goal/audit_report.json`): 0 checker errors in all four strata.
+
+| Stratum | Episodes | Labeled | Human yes | Checker errors | Wilson 95% upper bound |
+|---|---|---|---|---|---|
+| checker success, task 1 | 100 | 30 | 30 | 0 | 11.4% |
+| checker success, other tasks | 1,213 | 70 | 70 | 0 | 5.2% |
+| checker failure, task 1 | 79 | 30 | 0 | 0 | 11.4% |
+| checker failure, other tasks | 396 | 70 | 0 | 0 | 5.2% |
+
+Reweighted precision 1.0 and recall 1.0. The stratified bootstrap gives [1.0, 1.0] for both, because a sample without errors only resamples to samples without errors. This interval says nothing about the error rate; the per-stratum Wilson bounds do. At 95%, the checker error rate is below about 5% on tasks other than 1 and below about 11% on task 1, whose `In` goal has no contact term.
+
+Notes on the sheet: clip_0005 (task 1, yes), the bowl leans against the drawer wall but sits inside it. clip_0185 (no), Nima noted that with this wording the arm often tries to turn on the stove.
+
+Still to do for step 4: relabel 50 clips on December 5 and run `audit.py agree`. The audit covers OpenVLA-OFT episodes only.
+
+## 2026-11-27, CARC Discovery, step 5 tables 3 and 5 for OpenVLA-OFT
+
+From `results/oft_goal/labels.csv` with `vladiag.analysis.cross_tab` and `vladiag.stats.wilson`, run inline (no new code in the repository). Counts are unweighted.
+
+Table 3, the 1,288 paraphrase episodes by LIBERO-Para axis:
+
+| Axis | Episodes | Success (Wilson) | Failures | A | B | C | D | U |
+|---|---|---|---|---|---|---|---|---|
+| action only (`act`) | 298 | 93.3% (89.9 to 95.6) | 20 | 6 | 2 | 5 | 7 | 0 |
+| object only (`obj`) | 90 | 74.4% (64.6 to 82.3) | 23 | 13 | 3 | 7 | 0 | 0 |
+| both (`comp`) | 900 | 54.9% (51.6 to 58.1) | 406 | 245 (60%) | 60 (15%) | 76 (19%) | 23 (6%) | 2 |
+
+By the change to the object words: unchanged (the action-only episodes) 93.3%, words added or deleted 90.0% (86.3 to 92.8), contextual synonyms 42.1% (36.9 to 47.5), habitual synonyms 37.9% (32.8 to 43.2). Failures after an object synonym are mostly A (118 of 191 and 132 of 205). By the change to the action words: lexical 68.3% (63.4 to 72.9), pragmatic 62.8% (58.9 to 66.6), structural 62.6% (56.3 to 68.5), unchanged (object-only episodes) 74.4%. Structural failures have the most D (28 of 89).
+
+Table 5, the 1,288 canonicalized episodes by whether the lookup returned the right training instruction (plan note `correct`):
+
+| Lookup | Episodes | Success (Wilson) | Failures | A | B | C | D | U |
+|---|---|---|---|---|---|---|---|---|
+| right | 1,103 | 1,054 = 95.6% (94.2 to 96.6) | 49 | 4 | 14 | 26 | 5 | 0 |
+| wrong | 185 | 1 = 0.5% (0.1 to 3.0) | 184 | 172 | 3 | 2 | 7 | 0 |
+
+172 of the 184 wrong-lookup failures completed the retrieved task: 170 completed only that task, and 2 put the bowl on the stove and also turned the stove on. (Corrected on 2026-11-27; the first version said 170, because it counted only failures whose other goals were exactly the retrieved task.) With the right lookup, success is at the canonical level (94.8%), so almost all of the gap between canonicalized (81.9%) and canonical comes from wrong lookups, where the robot carries out the task it was given.
+
+## 2026-11-27, CARC Discovery, step 3 item 3 (the other six pi0.5 plans)
+
+Jobs 14948704 (`case`, `--array=0-7`), 14948705 (`paraphrase_main`, `--array=0-15`), 14948706 (`canonicalized_main`, `--array=0-15`), 14948707 (`empty`, `--array=0-15`), 14948708 (`nonce`, `--array=0-15`) and 14948709 (`counterfactual`, `--array=0-7`). Run folder `pi05`, policy `openpi` with `pi05_libero`, commit `e91a69b` (`src/`, `scripts/` and `plans/` unchanged since). Nima approved these runs, the controls included, on 2026-11-26. Submitted 2026-11-26 18:21 PST. All 80 shards ran on Tesla V100-PCIE-32GB (nodes d11-02, d11-04, d13-03, d13-04, d13-06 to d13-08, d14-15, d14-17, d14-18), 2026-11-27 03:13 to 08:44 PST, 37 to 70 min per shard, 64.81 GPU-hours (70.02 with canonical, against the estimate of about 72).
+
+- All 80 shards COMPLETED, every log ends with `finished`, no errors. `read_plan` against `done_ids` finds 0 left in all seven plans of the run folder (5,076 records, none outside the plans).
+- `scripts/label_runs.py --run $VLADIAG_STORE/runs/pi05 --out results/pi05` (161 s): 5,076 episodes, 0 with a `success_label_mismatch` or `env_done_mismatch` flag. Other flags: `tied_first_contact` 7, `wrong_drawer` 6.
+- Success: paraphrase 941 of 1,288, 73.1% (Wilson 70.6 to 75.4), weighted 72.8% (70.5 to 75.0), against the published 71.4%. Canonicalized 1,069 of 1,288, 83.0% (80.8 to 84.9), weighted 82.8% (80.9 to 84.7). Case 485 of 500, 97.0% (95.1 to 98.2). Counterfactual 487 of 500, 97.4% (95.6 to 98.5). Canonical 488 of 500, 97.6%, as before.
+- Paired on the same initial-state keys (exact McNemar): canonical 97.5% over the pairs against paraphrase 73.1% (333 pairs where only canonical succeeds, on 245 keys, and 18 where only the paraphrase does, on 10 keys, p = 3e-76; corrected on 2026-11-28, the first version called these pairs keys). Canonicalized 83.0% against paraphrase 73.1% (230 against 102, p = 1.7e-12). Canonical 97.5% against canonicalized 83.0% (210 against 23, p = 5.8e-39). Canonical 97.6% against case 97.0% (10 against 7, p = 0.63).
+- Failure labels. Paraphrase: A 287 (83%), B 34 (10%), C 26 (7%), D 0, U 0. Canonicalized: A 178 (81%), B 23 (11%), C 18 (8%), D 0, U 0. Case: A 2, B 4, C 9, D 0, U 0. Counterfactual: A 0, B 6, C 7, D 0, U 0.
+- Prompts without a task. Empty: G 464 (93%), T 36 (7%), D 0. Nonce: G 434 (87%), T 66 (13%), D 0. Goals completed in the G episodes: empty, goal 3 alone (bowl on the plate) 363, goal 4 alone 29, goal 1 alone 20, goal 9 alone 17; nonce, goal 3 alone 127, goal 9 alone 81, goal 4 alone 70, goals 3 and 6 35.
+- Other goals in the A failures. Paraphrase: goal 4 alone (bowl on the stove) 74, goal 3 alone 66, goal 5 40, goal 8 33, goal 9 alone 27, goals 4 and 9 together 14. Canonicalized: goal 8 (74), goal 2 (45), goal 5 (28), goal 9 (13).
+- Trajectory classes (`scripts/traj_labels.py`, reference paths from the successful canonical episodes, 10 s): of 347 failed paraphrase episodes, 1 is Near-GT (C 1), 79 Cross-NearGT (A 77, B 2) and 267 Far-GT (A 210, B 32, C 25). Envelope thresholds per task 0.0320 to 0.0726. Written to `results/pi05/traj_labels.csv` and `traj_vs_state.json`.
+- Step 3: done (target November 30). All seven plans complete, labels and tables written, no mismatch flags.
+
+## 2026-11-27, CARC Discovery, step 5 tables 3 and 5 for pi0.5
+
+From `results/pi05/labels.csv` with `vladiag.analysis.read_rows` and `vladiag.stats.wilson`, run inline (no new code in the repository). Counts are unweighted. The same script, run on `results/oft_goal/labels.csv`, gives the OpenVLA-OFT tables above.
+
+Table 3, the 1,288 paraphrase episodes by LIBERO-Para axis:
+
+| Axis | Episodes | Success (Wilson) | Failures | A | B | C | D | U |
+|---|---|---|---|---|---|---|---|---|
+| action only (`act`) | 298 | 93.6% (90.3 to 95.9) | 19 | 15 | 1 | 3 | 0 | 0 |
+| object only (`obj`) | 90 | 78.9% (69.4 to 86.0) | 19 | 11 | 4 | 4 | 0 | 0 |
+| both (`comp`) | 900 | 65.7% (62.5 to 68.7) | 309 | 261 (84%) | 29 (9%) | 19 (6%) | 0 | 0 |
+
+By the change to the object words: unchanged (the action-only episodes) 93.6%, words added or deleted 89.4% (85.6 to 92.3), contextual synonyms 52.7% (47.3 to 58.1), habitual synonyms 58.5% (53.1 to 63.7). Failures after an object synonym are mostly A (130 of 156 and 121 of 137). By the change to the action words: lexical 79.4% (75.0 to 83.3), pragmatic 68.2% (64.3 to 71.8), structural 73.5% (67.6 to 78.7), unchanged (object-only episodes) 78.9%. No paraphrase failure is D.
+
+Table 5, the 1,288 canonicalized episodes by whether the lookup returned the right training instruction (plan note `correct`):
+
+| Lookup | Episodes | Success (Wilson) | Failures | A | B | C | D | U |
+|---|---|---|---|---|---|---|---|---|
+| right | 1,103 | 1,069 = 96.9% (95.7 to 97.8) | 34 | 1 | 16 | 17 | 0 | 0 |
+| wrong | 185 | 0 = 0.0% (0.0 to 2.0) | 185 | 177 | 7 | 1 | 0 | 0 |
+
+All 177 A failures with a wrong lookup completed the retrieved task and no other goal. With the right lookup, success is at the canonical level (97.6%).
+
+## 2026-11-27, CARC Discovery, step 5 item 7 (example videos)
+
+Jobs 14977779 (`oft_goal`, 8 episodes) and 14977780 (`pi05`, 6 episodes), `scripts/carc/render_clips.sbatch` with `--episodes` and `--last-steps 301`, so each clip shows the whole episode. Commit `e91a69b`, Tesla P100-PCIE-16GB (nodes e21-01 and e21-04), started 2026-11-27 14:27 PST, 52 s and 42 s, both COMPLETED. The clips are not in git.
+
+The episodes are two paraphrase failures per label and model, drawn at random with seed 645 from the failures that are not in the audit sample, so that the December 5 relabel stays blind. pi0.5 has no D failure, so it has 6 clips. All 14 episodes ran the full 300 steps.
+
+| Model | Label | Task | Instruction | Logged behavior |
+|---|---|---|---|---|
+| OpenVLA-OFT | A | 3 | May I have the vessel put on the platter? | goals 4 and 9 (bowl on the stove, stove on) |
+| OpenVLA-OFT | A | 7 | Pick up the wine container and then put it on the shelf | goal 0 (middle drawer open), first contact the cabinet |
+| OpenVLA-OFT | B | 2 | Is there room for the platter at the front of the cooker? | first contact the bowl |
+| OpenVLA-OFT | B | 8 | quickly put the wine container on top of the locker | first contact the rack |
+| OpenVLA-OFT | C | 1 | Could you open the top compartment and put the container inside? | first contact the cabinet |
+| OpenVLA-OFT | C | 5 | The top of the storage unit is where the bowl goes | first contact the bowl |
+| OpenVLA-OFT | D | 2 | Go to the dinner plate. Push it to the front of the cooking stove | motion without contact |
+| OpenVLA-OFT | D | 8 | First, get the drink bottle. Then, put it on top of the cabinet | motion without contact |
+| pi0.5 | A | 2 | Can the platter be situated at the front of the range? | goal 3 (bowl on the plate) |
+| pi0.5 | A | 4 | put the bowl on the hotplate | goal 3 (bowl on the plate) |
+| pi0.5 | B | 2 | To move the platter to the front of the cooking surface, push it | first contact the cabinet |
+| pi0.5 | B | 8 | May I get the cooking wine bottle placed on top of the display cabinet? | first contact the rack |
+| pi0.5 | C | 1 | In order to put the vessel inside, open the top receptacle | first contact the cabinet |
+| pi0.5 | C | 1 | Could I have the top cabinet drawer opened and the serving bowl put inside? | first contact the cabinet |
+
+## 2026-11-27, step 4, extra label check with three multimodal models (post hoc)
+
+This check is not in the protocol and was added after the first labeling pass, so it is exploratory. Nima gave each model one PDF with the 200 audit clips, 5 per page. Each row shows the clip id, the training instruction of the clip's task (not the reworded instruction) and 4 frames, at 0 s, 2 s, 4 s and the end. One prompt in a new chat (one shot) asked for yes, no or unsure for each clip, with a confidence, under rules close to the human labeling guide. The models saw no checker outcome and no human label. Models, as named in their apps: ChatGPT 6.1 Astra, Gemini 4 Neon and Claude Opus 5.5.
+
+- All three labeled all 200 clips: 101 yes, 99 no and 0 unsure each. They gave the same label to every clip.
+- Against the checker, and so against Nima, who matches the checker on all 200, each model agrees on 199 of 200 clips. All three call clip_0012 (task 0, open the middle drawer, checker failure) yes, with the reason that the middle drawer is open. The episode record shows that the bottom drawer opened, not the middle one (label B, flag `wrong_drawer:open_bottom_drawer`). So this is a model error, and the checker and Nima are right.
+- Confidence: ChatGPT high 196 and medium 4, Gemini high 200, Claude high 94, medium 98 and low 8.
+- Limits: still frames instead of video, the training instruction instead of the reworded one, and three raters that can share the same error (all three made the same one). This does not replace a second human rater.
+- The same three models also read a summary of the logged results and listed possible problems. The checks that followed from this are marked exploratory where they are logged.
+
+## 2026-11-28, CARC Discovery, check of the analysis against the protocol
+
+`taxonomy.py`, `analysis.py`, `stats.py` and `audit.py` were read against `docs/PROTOCOL.md`, and the results were recomputed from the stored records and the plans. No jobs. One error and one gap were found and fixed, and three slips in this log were corrected. The other findings change no number.
+
+1. Weights of the reused pilot records (error, fixed).
+
+- `run_eval.py` skips episodes that already have a record, so the 430 `paraphrase_pilot` records of OpenVLA-OFT stayed in its `paraphrase_main` run, as planned. But `label_runs.py` took each weight from the record, so these 430 kept the pilot weight (stratum size over one draw). For 429 of them this is three times the main-plan weight. The 430th is the one stratum with a single paraphrase. The weights of the OpenVLA-OFT paraphrase condition summed to 6,819.3 instead of 4,092.
+- Fix: `label_runs.py` now takes the weights from the plan whose episodes make up each condition (new `analysis.plan_weights`, option `--plans`, default `plans/`) and prints for each condition which plan it used and how many record weights it replaced. A condition that matches no plan keeps its record weights. New unit test in `tests/test_analysis.py`.
+- Effect: OpenVLA-OFT paraphrase weighted 64.6% (62.1 to 67.1), not 63.8% (60.9 to 66.7). The reused pilot episodes succeeded less often (271 of 430, against 568 of the 858 new ones), so they pulled the estimate down. Corrected in the step 2 entry and in the gate 1 line. Unchanged: OpenVLA-OFT canonicalized (all 1,288 ran new), the step 1 pilot and replication numbers (each was labeled alone), all pi0.5 numbers (no reused records) and every unweighted number.
+
+2. Bootstrap over keys and Holm correction (gap, added).
+
+- Section 9 of the protocol asks for a bootstrap over initial-state keys when one canonical episode pairs with several paraphrase episodes, and for Holm correction when one table has several tests. Section 3 asks for intervals on the paired comparisons of pi0.5. No code computed them.
+- `analysis.paired_success` now also returns the number of keys and a 95% interval of the success difference from resampling keys, with all their pairs, within each task (2,000 resamples, seed 0). `label_runs.py` adds Holm-adjusted p-values over the comparisons of each run to `paired.json`. New unit test in `tests/test_analysis.py`.
+
+| Model | Comparison | Pairs | Keys | Only first / only second | Difference (points) | Key bootstrap 95% | Exact p | Holm p |
+|---|---|---|---|---|---|---|---|---|
+| OpenVLA-OFT | canonical vs paraphrase | 1,288 | 497 | 408 / 27 | 29.6 | 26.7 to 32.5 | 1.7e-88 | 8.4e-88 |
+| OpenVLA-OFT | canonical vs canonicalized | 1,288 | 497 | 173 / 8 | 12.8 | 11.1 to 14.7 | 1.7e-41 | 6.7e-41 |
+| OpenVLA-OFT | canonicalized vs paraphrase | 1,288 | 497 | 312 / 96 | 16.8 | 13.8 to 19.7 | 9.6e-28 | 1.9e-27 |
+| OpenVLA-OFT | canonical vs BDDL wording | 250 | 250 | 67 / 10 | 22.8 | 17.6 to 28.0 | 1.7e-11 | 1.7e-11 |
+| OpenVLA-OFT | canonical vs replication pilot | 430 | 10 | 136 / 9 | 29.5 | none (one key per task) | 2.9e-30 | 8.7e-30 |
+| pi0.5 | canonical vs paraphrase | 1,288 | 497 | 333 / 18 | 24.5 | 21.8 to 27.2 | 3e-76 | 1.2e-75 |
+| pi0.5 | canonical vs canonicalized | 1,288 | 497 | 210 / 23 | 14.5 | 12.4 to 16.7 | 5.8e-39 | 1.7e-38 |
+| pi0.5 | canonicalized vs paraphrase | 1,288 | 497 | 230 / 102 | 9.9 | 7.4 to 12.5 | 1.7e-12 | 3.4e-12 |
+| pi0.5 | canonical vs case | 500 | 500 | 10 / 7 | 0.6 | -1.0 to 2.2 | 0.63 | 0.63 |
+
+- The canonical rates in the paired lines are over the pairs: 94.7% and 97.5%, against 94.8% and 97.6% over the 500 canonical episodes.
+- The replication pilot pairs 430 episodes with only 10 canonical episodes, one per task, so there is no key interval and the pair p-value overstates the evidence. At the key level canonical is better on 9 of the 10 keys and worse on 1 (exact sign test p = 0.021, exploratory).
+
+3. Wording (fixed). In the paired lines of the step 2 entry and of the pi0.5 entry, "keys" meant pairs. The pi0.5 jobs of 2026-11-26 were submitted at 18:21 PST (`sacct` Submit 18:20:53), not 18:30.
+
+4. Label code against the protocol text (no label changes). Four details of `taxonomy.py` are not written in section 6 of the protocol:
+
+- A reference goal that holds at row 0 gives S. This follows LIBERO's rule in section 2, but section 6 says that a goal that holds at row 0 is ignored.
+- A wrong drawer gives B only if the instructed drawer never opens (`taxonomy.py:202`, as `tests/test_taxonomy.py` expects).
+- A wrong drawer counts only if it stays open 5 steps in a row or is open at the last step.
+- A tie for the first sustained contact is always U, before B and C.
+- None of them changes a label in either run. No record has a goal true at row 0 (no `goal<j>_true_at_start` flag). None of the cabinet-task failures that are not A or wrong-drawer B (146 for OpenVLA-OFT, 41 for pi0.5) has a drawer open at row 0 or a wrong drawer open at any step. The 3 U episodes (OpenVLA-OFT, task 2) are ties between the instructed plate and the bowl.
+- Also for the report: a first sustained contact with the destination (the plate in "put the bowl on the plate") is B by the rule order. This is 10 of the 65 B paraphrase failures of OpenVLA-OFT and 6 of the 34 of pi0.5.
+
+5. Audit, for the report (no change).
+
+- 5.2% and 11.4% are the upper ends of two-sided 95% Wilson intervals. One-sided 95% bounds are 3.7% and 8.3%.
+- 79 of the 1,313 OpenVLA-OFT successes in `canonical` and `paraphrase` have the goal false at the last recorded step (`goal_held` false), 50 of them in task 7 and 22 in task 2. 7 of the 100 audited success clips are such episodes, and all 7 were labeled yes.
+- The clips are not fully blind to the outcome. A clip shows the last 120 recorded rows, so an episode with at most 120 rows (119 policy steps) is shown from row 0, the scene before any motion, and a shorter one also holds its last frame for more than 20 frames. This holds for 36 of the 100 success clips (34 with the longer hold) and for none of the failure clips, which all start at row 181. The December 5 relabel uses the same clips.
+
+6. Unweighted tables (no change). Label shares and tables 3 and 5 stay unweighted, as logged. With the plan weights, the failure label shares of the paraphrase condition move by at most 0.2 points. In table 3 the object-only row moves from 74.4% to 77.0% (OpenVLA-OFT) and from 78.9% to 81.0% (pi0.5), and the other two rows by at most 0.3 points.
+
+7. Rerun with the new code: `scripts/label_runs.py --run $VLADIAG_STORE/runs/oft_goal --out results/oft_goal` (167 s) and the same for `pi05` (178 s). Every condition took its weights from its plan, and only the OpenVLA-OFT paraphrase condition changed (429 weights replaced, sum now 4,092.0). Against the files before, the labels of all 10,332 records are the same. `labels.csv` differs only in those 429 weights, `success.csv` only in the weighted OpenVLA-OFT paraphrase rate, `shares.csv` not at all, and `paired.json` keeps every old field and adds `keys`, `diff_lo`, `diff_hi` and `p_holm`. Rerunning `traj_labels.py` for OpenVLA-OFT and `audit.py sample` into a scratch folder gives the same `traj_labels.csv`, `traj_vs_state.json` and `key.csv`. Unit tests: 55 passed and 1 skipped (it needs the LIBERO task files) in both environments, and `ruff check` is clean. Not committed.

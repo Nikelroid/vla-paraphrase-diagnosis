@@ -1,0 +1,55 @@
+{
+  "strata": {
+    "failure/focus": {
+      "population": 79,
+      "labeled": 30,
+      "unsure": 0,
+      "human_yes": 0,
+      "checker_errors": 0,
+      "error_rate": 0.0,
+      "lo": 0.0,
+      "hi": 0.11351339317396872
+    },
+    "failure/other": {
+      "population": 396,
+      "labeled": 70,
+      "unsure": 0,
+      "human_yes": 0,
+      "checker_errors": 0,
+      "error_rate": 0.0,
+      "lo": 0.0,
+      "hi": 0.05202306241026691
+    },
+    "success/focus": {
+      "population": 100,
+      "labeled": 30,
+      "unsure": 0,
+      "human_yes": 30,
+      "checker_errors": 0,
+      "error_rate": 0.0,
+      "lo": 0.0,
+      "hi": 0.11351339317396872
+    },
+    "success/other": {
+      "population": 1213,
+      "labeled": 70,
+      "unsure": 0,
+      "human_yes": 70,
+      "checker_errors": 0,
+      "error_rate": 0.0,
+      "lo": 0.0,
+      "hi": 0.05202306241026691
+    }
+  },
+  "question": "At the end of the clip, has the robot completed the task in the instruction?",
+  "precision": 1.0,
+  "recall": 1.0,
+  "precision_ci": [
+    1.0,
+    1.0
+  ],
+  "recall_ci": [
+    1.0,
+    1.0
+  ]
+}

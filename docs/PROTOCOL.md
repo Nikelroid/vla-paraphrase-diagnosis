@@ -86,6 +86,16 @@ The labels describe behavior. They are evidence about which task the robot acted
 
 How the two explanations differ in what they predict. If paraphrases make the model pick the wrong task, failures should be mostly A and B, and should look like the empty and nonce episodes. If the model keeps the right task and the action pathway breaks, failures should be mostly C and D with the right object.
 
+Note added on 2026-11-28. It writes down how `src/vladiag/taxonomy.py` decides five cases that the table above leaves open. No rule changed: `taxonomy.py`, `protocol.py` and `tasks.py` are unchanged since the first commit (`8eb8649`, 2026-11-10), before any episode ran, and `tests/test_taxonomy.py` tests all five cases.
+
+- A reference goal that already holds at row 0 gives S, by LIBERO's success rule (section 2). The row-0 rule above applies to the other goals (A) and to the drawers.
+- A drawer counts as opened in the same way as a goal: open for 5 steps in a row or at the last step, and not open at row 0.
+- A cabinet task gets B for a wrong drawer only if the instructed drawer never opens. If the instructed drawer opens as well, the wrong-drawer rule does not apply.
+- A tie for the earliest sustained contact gives U, whatever the roles of the tied objects.
+- A first sustained contact with the destination of the task (the plate in "put the bowl on the plate") gives B, because B comes before C.
+
+A check on 2026-11-28 found that the first four cases change no label in the OpenVLA-OFT and pi0.5 runs (`docs/LOG.md`, entry of 2026-11-28). The fifth case gives 10 of the 65 B paraphrase failures of OpenVLA-OFT and 6 of the 34 of pi0.5.
+
 ## 7. Trajectory classes
 
 `scripts/traj_labels.py` reproduces the trajectory rule of LIBERO-Para and CALVIN-Para on our episodes: resample the end-effector path to 50 points, build a reference path and a threshold per task from successful canonical episodes, and call a failure Near-GT, Cross-NearGT (inside another task's envelope) or Far-GT. The cross table with the labels of section 6 shows what a far trajectory means in behavior.
