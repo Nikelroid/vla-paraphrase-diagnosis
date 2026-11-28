@@ -70,6 +70,32 @@ def write_rows(path: str, rows: Iterable[Dict], fields: Sequence[str] = ROW_FIEL
     return len(rows)
 
 
+def plan_weights(rows: Sequence[Dict], plans: Dict[str, Sequence]) -> Dict[str, Optional[str]]:
+    """Set the weight of every row from the plan that its condition consists of. Returns {condition: plan name}.
+
+    A record keeps the weight of the plan it was run under. Plans can be nested: the pilot episodes are part of
+    `paraphrase_main` and are not run twice, so in a folder that holds both plans the reused records carry the pilot
+    weight (one draw per stratum), not the main weight (three draws). The design weight depends on all draws of a
+    stratum, so it is taken from the plan whose episode ids are exactly those of the condition. A condition that
+    matches no plan keeps the weights of its records (name None).
+    """
+    weights = {name: {s.episode_id: float(s.weight) for s in specs} for name, specs in plans.items()}
+    episodes: Dict[str, set] = {}
+    for r in rows:
+        episodes.setdefault(r["condition"], set()).add(r["episode_id"])
+    source: Dict[str, Optional[str]] = {}
+    for condition, ids in episodes.items():
+        matches = sorted(name for name, w in weights.items() if set(w) == ids)
+        if len({tuple(sorted(weights[m].items())) for m in matches}) > 1:
+            raise ValueError("plans %s hold the same episodes with different weights" % ", ".join(matches))
+        source[condition] = matches[0] if matches else None
+    for r in rows:
+        name = source[r["condition"]]
+        if name is not None:
+            r["weight"] = weights[name][r["episode_id"]]
+    return source
+
+
 def read_rows(path: str) -> List[Dict]:
     with open(path, newline="") as f:
         rows = list(csv.DictReader(f))
@@ -120,27 +146,47 @@ def label_shares(rows: Sequence[Dict], condition: str, failures_only: bool = Tru
     return share_table([r["code"] for r in sub], ("S",) + FAILURE_ORDER)
 
 
-def paired_success(rows: Sequence[Dict], cond_a: str, cond_b: str, with_pid: bool = False) -> Dict:
-    """Exact paired comparison of two conditions.
+def paired_success(
+    rows: Sequence[Dict], cond_a: str, cond_b: str, with_pid: bool = False, n_boot: int = 2000, seed: int = 0
+) -> Dict:
+    """Exact paired comparison of two conditions, with a bootstrap over initial-state keys.
 
     Episodes pair on the initial-state key, plus the paraphrase id when `with_pid` is set (paraphrase against its
     canonicalized version). When condition a has one episode per key and b has several, each b episode is compared
-    with that one a episode, so the pairs share a episodes and the p-value is a first look, not a final test.
+    with that one a episode, so the pairs share a episodes and the McNemar p-value is a first look, not a final test.
+    PROTOCOL.md section 9 therefore also asks for a bootstrap over keys: `keys` counts the keys of the pairs, and
+    `diff_lo` to `diff_hi` is a 95% interval of `diff_a_minus_b` from resampling keys, with all their pairs, within
+    each task. It is None when every task has a single key (the replication pilot pairs 430 episodes with ten).
     """
-
-    def key(r):
-        return (r["init_key"], r["source_pid"]) if with_pid else r["init_key"]
-
-    a = {key(r): bool(r["success"]) for r in rows if r["condition"] == cond_a}
+    pairs = []  # (init key, init task, success in a, success in b)
     if with_pid:
-        b = {key(r): bool(r["success"]) for r in rows if r["condition"] == cond_b}
-        return paired_table(a, b)
-    a_pairs, b_pairs = {}, {}
-    for r in rows:
-        if r["condition"] == cond_b and r["init_key"] in a:
-            a_pairs[r["episode_id"]] = a[r["init_key"]]
-            b_pairs[r["episode_id"]] = bool(r["success"])
-    return paired_table(a_pairs, b_pairs)
+        a = {(r["init_key"], r["source_pid"]): bool(r["success"]) for r in rows if r["condition"] == cond_a}
+        for r in rows:
+            if r["condition"] == cond_b and (r["init_key"], r["source_pid"]) in a:
+                pairs.append((r["init_key"], r["init_task"], a[(r["init_key"], r["source_pid"])], bool(r["success"])))
+    else:
+        a = {r["init_key"]: bool(r["success"]) for r in rows if r["condition"] == cond_a}
+        for r in rows:
+            if r["condition"] == cond_b and r["init_key"] in a:
+                pairs.append((r["init_key"], r["init_task"], a[r["init_key"]], bool(r["success"])))
+    table = paired_table({i: p[2] for i, p in enumerate(pairs)}, {i: p[3] for i, p in enumerate(pairs)})
+
+    keys = sorted({p[0] for p in pairs})
+    pos = {k: i for i, k in enumerate(keys)}
+    diff, count, task = np.zeros(len(keys)), np.zeros(len(keys)), [None] * len(keys)
+    for k, t, in_a, in_b in pairs:
+        diff[pos[k]] += int(in_a) - int(in_b)
+        count[pos[k]] += 1
+        task[pos[k]] = t
+    lo = hi = None
+    if keys and len(set(task)) < len(keys):
+
+        def key_diff(idx):
+            return float(diff[idx].sum() / count[idx].sum())
+
+        lo, hi = bootstrap_ci(len(keys), key_diff, n_boot=n_boot, seed=seed, strata=task)
+    table.update(keys=len(keys), diff_lo=lo, diff_hi=hi)
+    return table
 
 
 def cross_tab(rows: Sequence[Dict], row_field: str, col_field: str = "code", condition: Optional[str] = None) -> Dict:

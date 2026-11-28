@@ -8,7 +8,11 @@
     "rate_a": 0.912,
     "rate_b": 0.684,
     "diff_a_minus_b": 0.228,
-    "p_mcnemar_exact": 1.696740832819895e-11
+    "p_mcnemar_exact": 1.696740832819895e-11,
+    "keys": 250,
+    "diff_lo": 0.176,
+    "diff_hi": 0.28,
+    "p_holm": 1.696740832819895e-11
   },
   "canonical_vs_canonicalized": {
     "n": 1288,
@@ -19,7 +23,11 @@
     "rate_a": 0.9472049689440993,
     "rate_b": 0.8190993788819876,
     "diff_a_minus_b": 0.1281055900621118,
-    "p_mcnemar_exact": 1.6698959111277125e-41
+    "p_mcnemar_exact": 1.6698959111277125e-41,
+    "keys": 497,
+    "diff_lo": 0.1112795847244045,
+    "diff_hi": 0.14674771052723035,
+    "p_holm": 6.67958364451085e-41
   },
   "canonical_vs_paraphrase": {
     "n": 1288,
@@ -30,7 +38,11 @@
     "rate_a": 0.9472049689440993,
     "rate_b": 0.6513975155279503,
     "diff_a_minus_b": 0.29580745341614906,
-    "p_mcnemar_exact": 1.686601135922401e-88
+    "p_mcnemar_exact": 1.686601135922401e-88,
+    "keys": 497,
+    "diff_lo": 0.26734843143525855,
+    "diff_hi": 0.3249051789894526,
+    "p_holm": 8.433005679612006e-88
   },
   "canonical_vs_replication": {
     "n": 430,
@@ -41,7 +53,11 @@
     "rate_a": 0.9,
     "rate_b": 0.6046511627906976,
     "diff_a_minus_b": 0.29534883720930233,
-    "p_mcnemar_exact": 2.907347193787138e-30
+    "p_mcnemar_exact": 2.907347193787138e-30,
+    "keys": 10,
+    "diff_lo": null,
+    "diff_hi": null,
+    "p_holm": 8.722041581361414e-30
   },
   "canonicalized_vs_paraphrase": {
     "n": 1288,
@@ -52,6 +68,10 @@
     "rate_a": 0.8190993788819876,
     "rate_b": 0.6513975155279503,
     "diff_a_minus_b": 0.16770186335403728,
-    "p_mcnemar_exact": 9.581746786863445e-28
+    "p_mcnemar_exact": 9.581746786863445e-28,
+    "keys": 497,
+    "diff_lo": 0.13822330871243915,
+    "diff_hi": 0.19677520113723032,
+    "p_holm": 1.916349357372689e-27
   }
 }
