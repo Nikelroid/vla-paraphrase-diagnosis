@@ -283,3 +283,52 @@ This check is not in the protocol and was added after the first labeling pass, s
 6. Unweighted tables (no change). Label shares and tables 3 and 5 stay unweighted, as logged. With the plan weights, the failure label shares of the paraphrase condition move by at most 0.2 points. In table 3 the object-only row moves from 74.4% to 77.0% (OpenVLA-OFT) and from 78.9% to 81.0% (pi0.5), and the other two rows by at most 0.3 points.
 
 7. Rerun with the new code: `scripts/label_runs.py --run $VLADIAG_STORE/runs/oft_goal --out results/oft_goal` (167 s) and the same for `pi05` (178 s). Every condition took its weights from its plan, and only the OpenVLA-OFT paraphrase condition changed (429 weights replaced, sum now 4,092.0). Against the files before, the labels of all 10,332 records are the same. `labels.csv` differs only in those 429 weights, `success.csv` only in the weighted OpenVLA-OFT paraphrase rate, `shares.csv` not at all, and `paired.json` keeps every old field and adds `keys`, `diff_lo`, `diff_hi` and `p_holm`. Rerunning `traj_labels.py` for OpenVLA-OFT and `audit.py sample` into a scratch folder gives the same `traj_labels.csv`, `traj_vs_state.json` and `key.csv`. Unit tests: 55 passed and 1 skipped (it needs the LIBERO task files) in both environments, and `ruff check` is clean. Not committed.
+
+## 2026-11-28, CARC Discovery, exploratory checks 1 to 3 (post hoc)
+
+These checks were added after the results were seen (Nima's yes, 2026-11-28), so they are exploratory. New `scripts/exploratory_checks.py`, outputs in `results/oft_goal/exploratory.json` (79 s) and `results/pi05/exploratory.json` (94 s). CPU only, read only. Weights come from the plans.
+
+Check 1, wrong task or default. For each A failure of the paraphrase condition, the goals it completed are compared with the goals of the empty and the nonce episode on the same initial-state key, and with the task that the sentence encoder retrieved for the paraphrase. As a placebo, the same goals are compared with the empty and nonce episodes on the other 49 keys of the same task (expected count).
+
+| | OpenVLA-OFT | pi0.5 |
+|---|---|---|
+| A failures | 264 | 287 |
+| same goals as the empty or the nonce episode on the same key | 68 (26%) | 103 (36%) |
+| expected from the other keys of the same task (placebo) | 71.1 | 75.3 |
+| same goals as the empty episode, same key (placebo) | 32 (34.8) | 73 (58.0) |
+| same goals as the nonce episode, same key (placebo) | 65 (63.9) | 67 (34.8) |
+| the encoder retrieved the right training instruction | 188 (71%) | 195 (68%) |
+| the encoder retrieved a wrong one | 76 | 92 |
+| of these, the robot completed the retrieved task | 8 | 40 |
+
+- OpenVLA-OFT: a quarter of the A failures repeat the language-free outcome of their state, but as many would match on another state of the same task. So the match reflects the model's general default (most often the bowl on the stove and the stove on, 135 of 264), not the state.
+- pi0.5: the match on the same state is above the placebo (103 against 75.3), most clearly for the nonce episodes (67 against 34.8).
+- In both models about 70% of the A failures come from paraphrases that the encoder maps to the right training instruction. With a wrong lookup, pi0.5 often completes the retrieved task (40 of 92), OpenVLA-OFT rarely (8 of 76).
+- The empty and nonce outcome of a key is one episode, and pi0.5 is stochastic, so the per-key match is noisy.
+
+Check 2, weighted label shares with a bootstrap over keys. Paraphrase condition, 1,288 episodes on 497 keys, weight sum 4,092. Keys are resampled within tasks with all their episodes (2,000 resamples, seed 0).
+
+| | OpenVLA-OFT, unweighted (Wilson) | OpenVLA-OFT, weighted (key bootstrap) | pi0.5, unweighted (Wilson) | pi0.5, weighted (key bootstrap) |
+|---|---|---|---|---|
+| success | 65.1% (62.5 to 67.7) | 64.6% (62.0 to 67.2) | 73.1% (70.6 to 75.4) | 72.8% (70.2 to 75.1) |
+| A among failures | 58.8% (54.2 to 63.3) | 58.7% (54.0 to 63.3) | 82.7% (78.4 to 86.3) | 82.5% (78.1 to 86.8) |
+| B | 14.5% (11.5 to 18.0) | 14.7% (11.4 to 18.1) | 9.8% (7.1 to 13.4) | 9.9% (6.6 to 13.3) |
+| C | 19.6% (16.2 to 23.5) | 19.5% (15.6 to 23.2) | 7.5% (5.2 to 10.8) | 7.6% (4.7 to 10.7) |
+| D | 6.7% (4.7 to 9.4) | 6.7% (4.6 to 9.1) | 0 | 0 |
+| U | 0.4% (0.1 to 1.6) | 0.5% (0.0 to 1.1) | 0 | 0 |
+
+- Weights and clustering by key move the shares by at most 0.3 points and the interval ends by at most 0.6 points. No conclusion changes. The key bootstrap of the weighted success rate is close to the episode bootstrap of the protocol (62.1 to 67.1 and 70.5 to 75.0).
+
+Check 3, trajectory classes of the successful paraphrase episodes, with the envelopes of `scripts/traj_labels.py`. The path ends at the success step, as the reference paths do.
+
+| | OpenVLA-OFT | pi0.5 |
+|---|---|---|
+| successful paraphrase episodes | 839 | 941 |
+| Near-GT | 775 (92.4%) | 906 (96.3%) |
+| Far-GT | 64 (7.6%) | 35 (3.7%) |
+| Cross-NearGT | 0 | 0 |
+| Far-GT with the full recorded path (20 more steps) | 119 | 44 |
+| tasks with the most Far-GT successes | 0 (16 of 115), 9 (16 of 108), 2 (13 of 78) | 9 (14 of 107), 4 (7 of 98), 6 (7 of 110) |
+| for comparison, failed paraphrase episodes that are Far-GT | 442 of 449 | 267 of 347 |
+
+- The rule calls most successes Near-GT, so it works as intended, but Far-GT is not a pure failure signal: 7.6% and 3.7% of the successes are Far-GT.

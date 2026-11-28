@@ -1,0 +1,204 @@
+{
+  "check1_default_and_retrieval": {
+    "a_failures": 264,
+    "a_goal_sets": {
+      "0": 17,
+      "2": 12,
+      "4": 18,
+      "4|9": 135,
+      "5": 35,
+      "6": 12,
+      "7": 13,
+      "9": 12
+    },
+    "either_same": {
+      "placebo_other_keys": 71.08163265306122,
+      "same_key": 68
+    },
+    "empty_keys": 500,
+    "empty_overlap": {
+      "placebo_other_keys": 97.46938775510205,
+      "same_key": 96
+    },
+    "empty_same": {
+      "placebo_other_keys": 34.816326530612244,
+      "same_key": 32
+    },
+    "lookup_by_default": {
+      "lookup_did,default_other": 7,
+      "lookup_did,default_same": 1,
+      "lookup_other,default_other": 42,
+      "lookup_other,default_same": 26,
+      "lookup_right,default_other": 147,
+      "lookup_right,default_same": 41
+    },
+    "nonce_keys": 500,
+    "nonce_overlap": {
+      "placebo_other_keys": 112.08163265306122,
+      "same_key": 114
+    },
+    "nonce_same": {
+      "placebo_other_keys": 63.93877551020408,
+      "same_key": 65
+    },
+    "paraphrases_with_wrong_lookup": {
+      "a_retrieved_goal_only": 6,
+      "a_with_retrieved_goal": 8,
+      "codes": {
+        "A": 76,
+        "B": 12,
+        "C": 20,
+        "D": 3,
+        "S": 74
+      },
+      "episodes": 185,
+      "success": 74
+    }
+  },
+  "check2_key_bootstrap": {
+    "episodes": 1288,
+    "keys": 497,
+    "shares": {
+      "A": {
+        "count": 264,
+        "key_ci": [
+          0.5403051694273691,
+          0.6331586537236445
+        ],
+        "unweighted": 0.5879732739420935,
+        "weighted": 0.5870566559189314,
+        "wilson": [
+          0.5418876419372062,
+          0.6325663495452315
+        ]
+      },
+      "B": {
+        "count": 65,
+        "key_ci": [
+          0.113763541161704,
+          0.1806523525833918
+        ],
+        "unweighted": 0.1447661469933185,
+        "weighted": 0.14647627821280515,
+        "wilson": [
+          0.11523189343269064,
+          0.18032730551797266
+        ]
+      },
+      "C": {
+        "count": 88,
+        "key_ci": [
+          0.15617434045431555,
+          0.2322894713675559
+        ],
+        "unweighted": 0.19599109131403117,
+        "weighted": 0.1948410870566559,
+        "wilson": [
+          0.1619176958787113,
+          0.23522230823894097
+        ]
+      },
+      "D": {
+        "count": 30,
+        "key_ci": [
+          0.04623306763303742,
+          0.09078245917628956
+        ],
+        "unweighted": 0.066815144766147,
+        "weighted": 0.06701980654076461,
+        "wilson": [
+          0.04719980099224744,
+          0.09377991183473697
+        ]
+      },
+      "U": {
+        "count": 2,
+        "key_ci": [
+          0.0,
+          0.011405109489051095
+        ],
+        "unweighted": 0.004454342984409799,
+        "weighted": 0.004606172270842929,
+        "wilson": [
+          0.0012223926320581733,
+          0.01609373129598307
+        ]
+      }
+    },
+    "success": {
+      "key_ci": [
+        0.620439600977671,
+        0.6723520451094219
+      ],
+      "weighted": 0.6463017269468883
+    },
+    "weight_sum": 4092.0
+  },
+  "check3_success_trajectories": {
+    "by_task_cut": {
+      "0": {
+        "far": 16,
+        "near": 99
+      },
+      "1": {
+        "far": 6,
+        "near": 55
+      },
+      "2": {
+        "far": 13,
+        "near": 65
+      },
+      "3": {
+        "near": 63
+      },
+      "4": {
+        "far": 2,
+        "near": 100
+      },
+      "5": {
+        "far": 10,
+        "near": 75
+      },
+      "6": {
+        "near": 80
+      },
+      "7": {
+        "far": 1,
+        "near": 84
+      },
+      "8": {
+        "near": 62
+      },
+      "9": {
+        "far": 16,
+        "near": 92
+      }
+    },
+    "classes_cut_at_success": {
+      "far": 64,
+      "near": 775
+    },
+    "classes_full_path": {
+      "far": 119,
+      "near": 720
+    },
+    "dtw_over_tau_cut": {
+      "0.5": 0.5572271276109615,
+      "0.9": 0.9447667833018538,
+      "0.99": 3.6902571356174776
+    },
+    "successes": 839,
+    "tau": {
+      "0": 0.03152156760012844,
+      "1": 0.021918292968500907,
+      "2": 0.023738343970211274,
+      "3": 0.02153167923560877,
+      "4": 0.032082823644642704,
+      "5": 0.03342151179993749,
+      "6": 0.05053385797341635,
+      "7": 0.04772546516335141,
+      "8": 0.02889331434958983,
+      "9": 0.030873063631957222
+    }
+  }
+}

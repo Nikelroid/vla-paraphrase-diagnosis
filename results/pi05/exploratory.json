@@ -1,0 +1,204 @@
+{
+  "check1_default_and_retrieval": {
+    "a_failures": 287,
+    "a_goal_sets": {
+      "1": 13,
+      "3": 66,
+      "3|6": 9,
+      "4": 74,
+      "4|9": 14,
+      "5": 40,
+      "8": 33,
+      "9": 27
+    },
+    "either_same": {
+      "placebo_other_keys": 75.32653061224491,
+      "same_key": 103
+    },
+    "empty_keys": 500,
+    "empty_overlap": {
+      "placebo_other_keys": 68.65306122448979,
+      "same_key": 83
+    },
+    "empty_same": {
+      "placebo_other_keys": 58.04081632653062,
+      "same_key": 73
+    },
+    "lookup_by_default": {
+      "lookup_did,default_other": 34,
+      "lookup_did,default_same": 6,
+      "lookup_other,default_other": 23,
+      "lookup_other,default_same": 29,
+      "lookup_right,default_other": 127,
+      "lookup_right,default_same": 68
+    },
+    "nonce_keys": 500,
+    "nonce_overlap": {
+      "placebo_other_keys": 54.63265306122449,
+      "same_key": 93
+    },
+    "nonce_same": {
+      "placebo_other_keys": 34.775510204081634,
+      "same_key": 67
+    },
+    "paraphrases_with_wrong_lookup": {
+      "a_retrieved_goal_only": 39,
+      "a_with_retrieved_goal": 40,
+      "codes": {
+        "A": 92,
+        "B": 7,
+        "C": 5,
+        "S": 81
+      },
+      "episodes": 185,
+      "success": 81
+    }
+  },
+  "check2_key_bootstrap": {
+    "episodes": 1288,
+    "keys": 497,
+    "shares": {
+      "A": {
+        "count": 287,
+        "key_ci": [
+          0.7813969385727605,
+          0.8678496777424493
+        ],
+        "unweighted": 0.8270893371757925,
+        "weighted": 0.8247607655502394,
+        "wilson": [
+          0.783774963767228,
+          0.8632409298589974
+        ]
+      },
+      "B": {
+        "count": 34,
+        "key_ci": [
+          0.0663924324064615,
+          0.1325518004905409
+        ],
+        "unweighted": 0.09798270893371758,
+        "weighted": 0.0992822966507177,
+        "wilson": [
+          0.07096642974417153,
+          0.13380258205443238
+        ]
+      },
+      "C": {
+        "count": 26,
+        "key_ci": [
+          0.04659152108170968,
+          0.10732271695596887
+        ],
+        "unweighted": 0.07492795389048991,
+        "weighted": 0.07595693779904306,
+        "wilson": [
+          0.05164301635531253,
+          0.10752135095862352
+        ]
+      },
+      "D": {
+        "count": 0,
+        "key_ci": [
+          0.0,
+          0.0
+        ],
+        "unweighted": 0.0,
+        "weighted": 0.0,
+        "wilson": [
+          0.0,
+          0.01094927273876544
+        ]
+      },
+      "U": {
+        "count": 0,
+        "key_ci": [
+          0.0,
+          0.0
+        ],
+        "unweighted": 0.0,
+        "weighted": 0.0,
+        "wilson": [
+          0.0,
+          0.01094927273876544
+        ]
+      }
+    },
+    "success": {
+      "key_ci": [
+        0.7020659844256135,
+        0.7506959696773626
+      ],
+      "weighted": 0.7275985663082437
+    },
+    "weight_sum": 4092.0
+  },
+  "check3_success_trajectories": {
+    "by_task_cut": {
+      "0": {
+        "near": 110
+      },
+      "1": {
+        "near": 81
+      },
+      "2": {
+        "far": 2,
+        "near": 50
+      },
+      "3": {
+        "far": 1,
+        "near": 82
+      },
+      "4": {
+        "far": 7,
+        "near": 91
+      },
+      "5": {
+        "far": 2,
+        "near": 105
+      },
+      "6": {
+        "far": 7,
+        "near": 103
+      },
+      "7": {
+        "far": 1,
+        "near": 88
+      },
+      "8": {
+        "far": 1,
+        "near": 103
+      },
+      "9": {
+        "far": 14,
+        "near": 93
+      }
+    },
+    "classes_cut_at_success": {
+      "far": 35,
+      "near": 906
+    },
+    "classes_full_path": {
+      "far": 44,
+      "near": 897
+    },
+    "dtw_over_tau_cut": {
+      "0.5": 0.42013723652977386,
+      "0.9": 0.7691262063475915,
+      "0.99": 2.3677547591029797
+    },
+    "successes": 941,
+    "tau": {
+      "0": 0.05242100323736731,
+      "1": 0.0695853675818015,
+      "2": 0.05005090826638823,
+      "3": 0.04133546622261464,
+      "4": 0.04253205740735682,
+      "5": 0.07007485877958869,
+      "6": 0.0324713379481218,
+      "7": 0.0463595332140319,
+      "8": 0.07257778962540297,
+      "9": 0.03201152432035852
+    }
+  }
+}
