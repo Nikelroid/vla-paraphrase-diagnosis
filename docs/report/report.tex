@@ -36,13 +36,13 @@ In this work, we measure the behavior directly. We evaluate the goal predicates 
 We find four things. First, for both models most paraphrase failures complete another task, 58.8\% for OpenVLA-OFT and 82.7\% for $\pi_{0.5}$, and the robot behaves the same way with no usable instruction. Second, trajectory classes call almost every failure far from success, including the failures that reach the right object, so a far trajectory is not evidence of a wrong task. Third, the lookup recovers 16.8 and 9.9 points of success in closed loop, with success at the training-instruction level whenever the lookup is right. Fourth, the success check matched the human label on all 200 audited clips. \need{one sentence on the step 6 fix once its results exist}
 
 \section{Related Work}
-LIBERO-Para measures the drop over seven VLA configurations and classifies failed trajectories by their distance to successful ones~\cite{kim2026liberopara}. Q-DIG searches for natural rewordings that break a policy~\cite{srikanth2026qdig}. GSR probes the internal task identity and proposes a fix in the action pathway~\cite{yin2026gsr}. Li \emph{et al.} show that a single paraphrase costs OpenVLA-OFT 10.4 points on LIBERO-Goal with their paraphrases and that LoRA training on paraphrases removes this cost~\cite{li2026consensus}. None of these reports which task or object the robot acted on in the failed episodes. Two recent papers come closer. Kurihara and Sunamoto separate the choice of object from completion for GR00T N1.7 on two LIBERO-Spatial tasks that differ only in a landmark word, and find that synonyms send the policy to the named bowl but on one task complete only 67.6\% of the episodes, against 100\% with the training word~\cite{kurihara2026landmark}. CoBoVLA passes the instruction through discrete step codes, and its own codes show that 181 LIBERO-Para episodes selected another LIBERO-Goal task, after which the policy followed the action chain of that task in 175~\cite{arora2026cobovla}. We read the executed task from the simulator state, for two end-to-end VLAs that have no such codes.
+LIBERO-Para measures the drop over seven VLA configurations and classifies failed trajectories by their distance to successful ones~\cite{kim2026liberopara}. Q-DIG searches for natural rewordings that break a policy~\cite{srikanth2026qdig}. GSR probes the internal task identity and proposes a fix in the action pathway~\cite{yin2026gsr}. Li \emph{et al.} show that a single paraphrase costs OpenVLA-OFT 10.4 points on LIBERO-Goal with their paraphrases and that LoRA training on paraphrases removes this cost~\cite{li2026consensus}. None of these reports which task or object the robot acted on in the failed episodes. Recent papers come closer. Chen \emph{et al.} find that failed rollouts of $\pi_{0.5}$ and GR00T N1.7 under counterfactual changes on LIBERO-PRO often keep the source behavior or switch to another demonstrated task~\cite{chen2026retrieve}. Kurihara and Sunamoto separate the choice of object from completion for GR00T N1.7 on two LIBERO-Spatial tasks that differ only in a landmark word, and find that synonyms send the policy to the named bowl but on one task complete only 67.6\% of the episodes, against 100\% with the training word~\cite{kurihara2026landmark}. CoBoVLA passes the instruction through discrete step codes, and its own codes show that 181 LIBERO-Para episodes selected another LIBERO-Goal task, after which the policy followed the action chain of that task in 175~\cite{arora2026cobovla}. We read the executed task from the simulator state, for two end-to-end VLAs that have no such codes.
 
-Jang \emph{et al.} log the goals of all LIBERO-Goal tasks and gripper contact at every step for prompts without a task~\cite{jang2026start}. Xie and Alanwar report instruction swaps and degradations for OpenVLA-OFT and $\pi_{0.5}$~\cite{xie2026language}. We use the same logging for paraphrase failures and use the prompts without a task only as reference classes.
+Jang \emph{et al.} log the goals of all LIBERO-Goal tasks and gripper contact at every step for prompts without a task~\cite{jang2026start}. Srivastava and Aqlan use all ten goal predicates in the same way to label which task OpenVLA executes under negated instructions, and find the forbidden task in 79\% of the negated rollouts~\cite{srivastava2026goal}. Xie and Alanwar report instruction swaps and degradations for OpenVLA-OFT and $\pi_{0.5}$~\cite{xie2026language}. Kwon \emph{et al.} sort the failing LIBERO-90 tasks of OpenVLA-OFT and $\pi_{0.5}$ into four failure modes~\cite{kwon2026sentence}. We use the same logging for paraphrase failures and use the prompts without a task only as reference classes.
 
-Li \emph{et al.} measure how often a paraphrase can be mapped to its training instruction, as retrieval accuracy only~\cite{li2026consensus}. CoBoVLA succeeds in 91.0\% of the LIBERO-Para episodes in which its language stage produces the canonical step codes and in 27.2\% of the others~\cite{arora2026cobovla}, but that stage is trained on 27,222 paraphrases and is part of a new architecture. Watts and Cui rewrite instructions with rules that a language model distills from scored rollouts~\cite{watts2026rephrase}. Our lookup uses a frozen sentence encoder~\cite{reimers2019sbert}, needs no rollouts and no training, runs in front of unchanged policies, and is evaluated in closed loop on LIBERO-Para. \need{CIA-SmolVLA (IEEE ICIA 2026, DOI 10.1109/ICIA69307.2026.11780076) normalizes object and action aliases in front of a frozen SmolVLA, in closed loop; read the paper, then cite it here and say how our lookup differs}
+Li \emph{et al.} measure how often a paraphrase can be mapped to its training instruction, as retrieval accuracy only~\cite{li2026consensus}. CoBoVLA succeeds in 91.0\% of the LIBERO-Para episodes in which its language stage produces the canonical step codes and in 27.2\% of the others~\cite{arora2026cobovla}, but that stage is trained on 27,222 paraphrases and is part of a new architecture. Watts and Cui rewrite instructions with rules that a language model distills from scored rollouts~\cite{watts2026rephrase}. CIA-SmolVLA is closest to our lookup. It rewrites known object and action aliases into canonical forms with a predefined, task-specific map in front of a frozen SmolVLA. On a filtered set of 10 LIBERO-Para episodes it succeeds in 2, against 0 with the paraphrase and 5 with the training instruction~\cite{zhang2026cia}. Our lookup uses a frozen sentence encoder~\cite{reimers2019sbert} instead of an alias map, maps the whole instruction, needs no rollouts and no training, and is evaluated in closed loop on 1,288 LIBERO-Para episodes for each of two models.
 
-For success checks, LIBERO-X notes that LIBERO's \texttt{In} predicate fires once an object crosses a region boundary~\cite{wang2026liberox}. Chen \emph{et al.} audit seven benchmarks, among them LIBERO-PRO and LIBERO-Plus, report 22 bugs and 4 design limitations, and revise permissive success checkers~\cite{chen2026faster}. SimAudit uses a language model to find scenes in which a checker and its instruction may disagree, rebuilds them in simulation, and two annotators confirm 61 defects in RoboTwin 2.0, RoboCasa365 and RoboDojo~\cite{song2026simaudit}. We are not aware of a published estimate of the precision and recall of LIBERO's success check against blind human labels of policy episodes.
+For success checks, LIBERO-X notes that LIBERO's \texttt{In} predicate fires once an object crosses a region boundary~\cite{wang2026liberox}. Chen \emph{et al.} audit seven benchmarks, among them LIBERO-PRO and LIBERO-Plus, report 22 bugs and 4 design limitations, and revise permissive success checkers~\cite{chen2026faster}. SimAudit uses a language model to find scenes in which a checker and its instruction may disagree, rebuilds them in simulation, and two annotators confirm 61 defects in RoboTwin 2.0, RoboCasa365 and RoboDojo~\cite{song2026simaudit}. SimuGuard flags contact artifacts, object motion that neither the robot nor gravity explains, and finds them in 2 of 400 $\pi_{0.5}$ episodes on LIBERO~\cite{zhou2026simuguard}. A survey of verifiers for robot policies notes that benchmarks report the success rate far more often than the error rate of the check behind it~\cite{wan2026checker}. We are not aware of a published estimate of the precision and recall of LIBERO's success check against blind human labels of policy episodes.
 
 \section{Method}
 \subsection{Setup}
@@ -123,7 +123,7 @@ Table~\ref{tab:audit} shows the audit. The human label matched LIBERO's outcome 
 \need{step 6: augmentation against the matched control on the 430 pilot paraphrases and the 500 training-instruction episodes, with the labels of the remaining failures}
 
 \section{Discussion and Limitations}
-The labels separate two cases that trajectory distance merges. For both models, a paraphrase failure is usually a clean execution of another task, and the language input decides the task in this scene. This supports a fix on the language side, and the lookup gives such a fix without any training. The evidence is behavioral, so it does not show where inside the model the instruction is lost, and it does not contradict an internal probe that finds the task identity in the representation~\cite{yin2026gsr}. Kurihara and Sunamoto see the other pattern for GR00T N1.7 on two LIBERO-Spatial tasks, where landmark synonyms reach the named bowl and fall short at completion~\cite{kurihara2026landmark}, so the answer can depend on the model, the suite and the kind of rewording.
+The labels separate two cases that trajectory distance merges. For both models, a paraphrase failure is usually a clean execution of another task, and the language input decides the task in this scene. This supports a fix on the language side, and the lookup gives such a fix without any training. The evidence is behavioral, so it does not show where inside the model the instruction is lost, and it does not contradict an internal probe that finds the task identity in the representation~\cite{yin2026gsr}. Jiang \emph{et al.} report such a split for target substitutions on LIBERO-Object and a real robot, where linear probes recover the instructed target while the policies mostly grasp the original one~\cite{jiang2026encoded}. Kurihara and Sunamoto see the other pattern for GR00T N1.7 on two LIBERO-Spatial tasks, where landmark synonyms reach the named bowl and fall short at completion~\cite{kurihara2026landmark}, so the answer can depend on the model, the suite and the kind of rewording.
 
 Our results have clear limits. We use one benchmark with one scene, two models and simulation only, and all paraphrases come from LIBERO-Para. Each paraphrase runs from one initial state, and $\pi_{0.5}$ samples noise at every call, so its episodes do not repeat exactly. The first-sustained-contact rule can label a failed grasp of the instructed object as B when the gripper then touches another object. The audit has one rater, covers OpenVLA-OFT only, and its clips start before any motion when the episode is short, which only successful episodes are. OpenVLA-OFT stays 3.1 points under its published success with the training instruction.
 
@@ -159,17 +159,29 @@ M.~Jang, J.-W.~Choi, Y.~Yoon, and D.~Kim, ``VLA policies do not know when not to
 \bibitem{li2026consensus}
 H.~Li, S.~Tan, T.~Ashizawa, B.~Yen, and K.~Nakadai, ``Paraphrase consensus is not self-consistency: Instruction reliance and robustness in VLA policies,'' \emph{arXiv preprint arXiv:2610.19438}, 2026.
 
+\bibitem{chen2026retrieve}
+H.-J.~Chen \emph{et al.}, ``When instructions retrieve trajectories: Diagnosing and mitigating generalization failures in VLA models,'' \emph{arXiv preprint arXiv:2609.39971}, 2026.
+
 \bibitem{kurihara2026landmark}
 R.~Kurihara and K.~Sunamoto, ``Meaning reaches object choice but not completion: Where is a VLA vulnerable to landmark synonyms?'' in \emph{CoRL 2026 Workshop on The Action Gap}, 2026, arXiv:2611.24076.
 
 \bibitem{arora2026cobovla}
 M.~Arora, D.~Agarwal, and A.~Agrawal, ``CoBoVLA: Decoupling language from action with discrete codes for robust and interpretable robot manipulation,'' \emph{arXiv preprint arXiv:2611.22395}, 2026.
 
+\bibitem{srivastava2026goal}
+S.~Srivastava and F.~Aqlan, ``Localizing and editing the goal representation of a vision-language-action model,'' in \emph{SPAIS Workshop at CoRL}, 2026, arXiv:2611.08895.
+
 \bibitem{xie2026language}
 P.~Xie and A.~Alanwar, ``Where should language sit in a multimodal model? Lessons from what language does to human perception and cognition,'' \emph{arXiv preprint arXiv:2609.07474}, 2026.
 
+\bibitem{kwon2026sentence}
+O.~Kwon, P.~Ortega-Kral, A.~Bucker, and J.~Oh, ``What can one sentence fix? A failure taxonomy and a minimal language correction for frozen VLA policies,'' \emph{arXiv preprint arXiv:2608.29967}, 2026.
+
 \bibitem{watts2026rephrase}
 M.~Watts and Y.~Cui, ``Rephrase before you act: Characterizing and mitigating language sensitivity in vision-language-action models,'' \emph{arXiv preprint arXiv:2610.10526}, 2026.
+
+\bibitem{zhang2026cia}
+Y.~Zhang, ``CIA-SmolVLA: Canonical instruction alias normalization for lexical robustness recovery in SmolVLA,'' in \emph{Proc. Int. Conf. Information and Automation (ICIA)}, 2026, doi: 10.1109/ICIA69307.2026.11780076.
 
 \bibitem{reimers2019sbert}
 N.~Reimers and I.~Gurevych, ``Sentence-BERT: Sentence embeddings using Siamese BERT-networks,'' in \emph{Proc. EMNLP-IJCNLP}, 2019.
@@ -182,6 +194,15 @@ Q.~Chen, K.~Zhou, N.~Shi, Z.~Li, Y.~Feng, and J.~Gu, ``Faster and better? Benchm
 
 \bibitem{song2026simaudit}
 Z.~Song, J.~Zhang, Z.~Lu, X.~Ma, X.~Chang, and X.~Chen, ``Phantom success, silent failure: Auditing the success checkers of simulated manipulation benchmarks,'' \emph{arXiv preprint arXiv:2611.25179}, 2026.
+
+\bibitem{zhou2026simuguard}
+A.~Zhou \emph{et al.}, ``When the simulator fails, not the policy: Auditing contact artifacts in simulated robot benchmarks,'' \emph{arXiv preprint arXiv:2610.41857}, 2026.
+
+\bibitem{wan2026checker}
+Y.~Wan \emph{et al.}, ``No free checker: A survey of verifiers for robot policies,'' \emph{arXiv preprint arXiv:2609.09250}, 2026.
+
+\bibitem{jiang2026encoded}
+S.~Jiang \emph{et al.}, ``Encoded but not in control: Revealing the grounding gap in vision-language robot policies,'' \emph{arXiv preprint arXiv:2610.06235}, 2026.
 
 \end{thebibliography}
 
