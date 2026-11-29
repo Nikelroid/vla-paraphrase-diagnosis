@@ -1,0 +1,16 @@
+\begin{tabular}{llrrrll}
+\toprule
+Model & Comparison & Pairs & Keys & Only first / second & Difference [key CI] & Holm $p$ \\
+\midrule
+OpenVLA-OFT & Training instr. vs paraphrase & 1288 & 497 & 408 / 27 & 29.6 [26.7, 32.5] & 8.4e-88 \\
+ & Training instr. vs nearest instr. & 1288 & 497 & 173 / 8 & 12.8 [11.1, 14.7] & 6.7e-41 \\
+ & Nearest instr. vs paraphrase & 1288 & 497 & 312 / 96 & 16.8 [13.8, 19.7] & 1.9e-27 \\
+ & Training instr. vs task-file wording & 250 & 250 & 67 / 10 & 22.8 [17.6, 28.0] & 1.7e-11 \\
+ & Training instr. vs state-0 paraphrase & 430 & 10 & 136 / 9 & 29.5 (one key per task) & 8.7e-30 \\
+\midrule
+$\pi_{0.5}$ & Training instr. vs paraphrase & 1288 & 497 & 333 / 18 & 24.5 [21.8, 27.2] & 1.2e-75 \\
+ & Training instr. vs nearest instr. & 1288 & 497 & 210 / 23 & 14.5 [12.4, 16.7] & 1.7e-38 \\
+ & Nearest instr. vs paraphrase & 1288 & 497 & 230 / 102 & 9.9 [7.4, 12.5] & 3.4e-12 \\
+ & Training instr. vs capitalized & 500 & 500 & 10 / 7 & 0.6 [-1.0, 2.2] & 0.63 \\
+\bottomrule
+\end{tabular}

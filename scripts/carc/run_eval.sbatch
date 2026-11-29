@@ -32,6 +32,11 @@ if [ "$POLICY" = "openpi" ]; then
   source scripts/carc/start_openpi_server.sh
   EXTRA=(--policy-arg "port=$OPENPI_PORT")
 fi
+# Extra policy arguments, separated by spaces, for example a local checkpoint (step 6):
+#     VD_POLICY_ARGS="checkpoint=$VLADIAG_STORE/step6/runs/oft_aug--52000_chkpt" sbatch --array=0-3 scripts/carc/run_eval.sbatch ...
+for kv in ${VD_POLICY_ARGS:-}; do
+  EXTRA+=(--policy-arg "$kv")
+done
 # shellcheck disable=SC1091
 source "$SIM_VENV/bin/activate"
 python scripts/run_eval.py --plan "$PLAN" --policy "$POLICY" ${EXTRA[@]+"${EXTRA[@]}"} --out "$VLADIAG_STORE/runs/$RUN" --shard "$INDEX/$COUNT"

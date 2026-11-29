@@ -102,6 +102,16 @@ class OpenVLAOFTPolicy:
 
         self._openvla_utils, self._robot_utils, self._libero_utils = openvla_utils, robot_utils, libero_utils
 
+        # A local checkpoint (step 6) is prepared once after training: scripts/carc/finetune_oft.sbatch writes its auto
+        # map and model files. OpenVLA-OFT's loader would rewrite config.json in every process, and parallel shards could
+        # read a half-written file, so its two rewriting helpers are skipped for local checkpoints.
+        if os.path.isdir(checkpoint):
+            for name in ("config.json", "modeling_prismatic.py", "configuration_prismatic.py"):
+                if not os.path.exists(os.path.join(checkpoint, name)):
+                    raise RuntimeError("local checkpoint %s is not prepared, %s is missing" % (checkpoint, name))
+            openvla_utils.update_auto_map = lambda path: None
+            openvla_utils.check_model_logic_mismatch = lambda path: None
+
         cfg = _Config(checkpoint, unnorm_key, seed)
         robot_utils.set_seed_everywhere(seed)
         self.model = robot_utils.get_model(cfg)
