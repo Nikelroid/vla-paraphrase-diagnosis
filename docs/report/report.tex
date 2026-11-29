@@ -60,6 +60,9 @@ We reproduce the trajectory rule of LIBERO-Para~\cite{kim2026liberopara}. End-ef
 \subsection{Nearest-instruction lookup}
 A frozen sentence encoder (all-mpnet-base-v2~\cite{reimers2019sbert}, fixed before any result) maps each paraphrase to the training instruction with the highest cosine similarity, and the unchanged policy runs that instruction. Success is still scored against the task the paraphrase was written for.
 
+\subsection{Training on paraphrases}
+To test a fix on the language side that needs training, we continue training the released OpenVLA-OFT checkpoint with its own trainer and the recipe of Li \emph{et al.}~\cite{li2026consensus}. Training starts from step 50,000 with the released action head and proprioception projector and runs 2,000 steps with LoRA rank 32, learning rate $10^{-4}$ and an effective batch of 8, on the 428 LIBERO-Goal training demonstrations. In the augmentation arm, every training sample gets a random LIBERO-Para paraphrase of its task in place of the training instruction. The pool holds 2,218 paraphrases and excludes every paraphrase of our test plans, by identifier and by text. The control arm trains in the same way on the training instructions. Both arms run the paraphrase pilot (one paraphrase per stratum, 430 episodes), the extension plan (a fourth paraphrase per stratum, 429 episodes) and the 500 training-instruction episodes, which pair with the same episodes of the released checkpoint.
+
 \subsection{Success-check audit}
 We sampled 100 episodes that LIBERO marks as success and 100 that it marks as failure from the OpenVLA-OFT training-instruction and paraphrase runs, with task 1 at 30\% because its goal uses \texttt{In}, which has no contact term. The clips were re-rendered from the saved simulator states, cut to the same length, named by random identifiers, and labeled by the author without the checker's outcome.
 
@@ -120,7 +123,7 @@ Table~\ref{tab:audit} shows the audit. The human label matched LIBERO's outcome 
 \end{table}
 
 \subsection{Training on paraphrases}
-\need{step 6: augmentation against the matched control on the 430 pilot paraphrases and the 500 training-instruction episodes, with the labels of the remaining failures}
+\need{step 6: augmentation against the matched control on the 430 pilot paraphrases, the 429 extension paraphrases and the 500 training-instruction episodes, with the labels of the remaining failures}
 
 \section{Discussion and Limitations}
 The labels separate two cases that trajectory distance merges. For both models, a paraphrase failure is usually a clean execution of another task, and the language input decides the task in this scene. This supports a fix on the language side, and the lookup gives such a fix without any training. The evidence is behavioral, so it does not show where inside the model the instruction is lost, and it does not contradict an internal probe that finds the task identity in the representation~\cite{yin2026gsr}. Jiang \emph{et al.} report such a split for target substitutions on LIBERO-Object and a real robot, where linear probes recover the instructed target while the policies mostly grasp the original one~\cite{jiang2026encoded}. Kurihara and Sunamoto see the other pattern for GR00T N1.7 on two LIBERO-Spatial tasks, where landmark synonyms reach the named bowl and fall short at completion~\cite{kurihara2026landmark}, so the answer can depend on the model, the suite and the kind of rewording.

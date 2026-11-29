@@ -27,6 +27,17 @@ def test_plan_weights_take_the_plan_of_the_whole_condition():
         analysis.plan_weights(only_pilot, {"pilot": pilot, "copy": [_spec("p/a", 2.0)]})
 
 
+def test_extension_plan_is_its_own_condition():
+    main = [_spec("p/a", 2.0), _spec("p/b", 2.0)]
+    ext = [_spec("p/c", 4.0)]
+    rows = [{"condition": "p", "episode_id": e, "weight": 9.0} for e in ("p/a", "p/b", "p/c")]
+    assert analysis.split_condition(rows, ext, "p_ext") == 1
+    assert [r["condition"] for r in rows] == ["p", "p", "p_ext"]
+    # without the split, condition p would hold p/a, p/b and p/c, which no plan matches
+    assert analysis.plan_weights(rows, {"main": main, "ext": ext}) == {"p": "main", "p_ext": "ext"}
+    assert [r["weight"] for r in rows] == [2.0, 2.0, 4.0]
+
+
 def _row(condition, key, task, success, pid=""):
     return {"condition": condition, "episode_id": "%s/%s__%s" % (condition, key, pid), "init_key": key,
             "init_task": task, "success": success, "source_pid": pid}  # fmt: skip

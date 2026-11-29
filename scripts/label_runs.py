@@ -38,6 +38,10 @@ def main() -> None:
     if not rows:
         raise SystemExit("no episode records under %s" % args.run)
     plans = {os.path.basename(p)[: -len(".jsonl")]: read_plan(p) for p in sorted(glob.glob(os.path.join(args.plans, "*.jsonl")))}
+    if "paraphrase_ext" in plans:
+        renamed = analysis.split_condition(rows, plans["paraphrase_ext"], "paraphrase_ext")
+        if renamed:
+            print("%d records of plan paraphrase_ext are reported as condition paraphrase_ext" % renamed)
     before = [r["weight"] for r in rows]
     source = analysis.plan_weights(rows, plans)
     print("episode weights per condition")

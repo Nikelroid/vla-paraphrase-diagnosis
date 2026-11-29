@@ -70,6 +70,22 @@ def write_rows(path: str, rows: Iterable[Dict], fields: Sequence[str] = ROW_FIEL
     return len(rows)
 
 
+def split_condition(rows: Sequence[Dict], specs: Sequence, name: str) -> int:
+    """Report the episodes of one plan as their own condition `name`. Returns the number of rows renamed.
+
+    `paraphrase_ext` stores the condition name `paraphrase`, like `paraphrase_main`. In a run folder that holds both,
+    its episodes would join the main condition, and no plan would then match the condition (see plan_weights). The
+    extension is reported on its own, so the main paraphrase condition stays exactly the episodes of its plan.
+    """
+    ids = {s.episode_id for s in specs}
+    renamed = 0
+    for r in rows:
+        if r["episode_id"] in ids:
+            r["condition"] = name
+            renamed += 1
+    return renamed
+
+
 def plan_weights(rows: Sequence[Dict], plans: Dict[str, Sequence]) -> Dict[str, Optional[str]]:
     """Set the weight of every row from the plan that its condition consists of. Returns {condition: plan name}.
 
