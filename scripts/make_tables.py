@@ -205,6 +205,9 @@ STEP6_PAIRS = {"aug:paraphrase_vs_ctrl:paraphrase": "Paraphrase: augmentation vs
                "aug:paraphrase_ext_vs_ctrl:paraphrase_ext": "Paraphrase ext.: augmentation vs control", "aug:paraphrase_ext_vs_base:paraphrase_ext": "Paraphrase ext.: augmentation vs released",
                "ctrl:paraphrase_ext_vs_base:paraphrase_ext": "Paraphrase ext.: control vs released", "aug:canonical_vs_ctrl:canonical": "Training instr.: augmentation vs control",
                "aug:canonical_vs_base:canonical": "Training instr.: augmentation vs released", "ctrl:canonical_vs_base:canonical": "Training instr.: control vs released"}  # fmt: skip
+# added after the step 6 results were known, with its own Holm family (scripts/step6_compare.py, "paired_added")
+STEP6_ADDED = {"aug:bddl_wording_vs_ctrl:bddl_wording": "Task-file wording: augmentation vs control", "aug:bddl_wording_vs_base:bddl_wording": "Task-file wording: augmentation vs released",
+               "ctrl:bddl_wording_vs_base:bddl_wording": "Task-file wording: control vs released"}  # fmt: skip
 
 
 def step6_table(out):
@@ -217,10 +220,11 @@ def step6_table(out):
         res = json.load(f)
     succ = {s["condition"]: s for s in res["success"]}
     ext = any(k.endswith(":paraphrase_ext") for k in succ)  # the second held-out set (plans/paraphrase_ext.jsonl)
-    lines = ["\\begin{tabular}{lllrrrrr%s}" % ("ll" if ext else ""), "\\toprule",
-             " & Training instr. & \\multicolumn{6}{c}{Paraphrase pilot}%s \\\\" % (" & \\multicolumn{2}{c}{Paraphrase ext.}" if ext else ""),
+    bddl = any(k.endswith(":bddl_wording") for k in succ)  # added later: the wording inside the LIBERO task files
+    lines = ["\\begin{tabular}{lllrrrrr%s%s}" % ("ll" if ext else "", "l" if bddl else ""), "\\toprule",
+             " & Training instr. & \\multicolumn{6}{c}{Paraphrase pilot}%s%s \\\\" % (" & \\multicolumn{2}{c}{Paraphrase ext.}" if ext else "", " & Task-file wording" if bddl else ""),
              "\\cmidrule(lr){3-8}" + ("\\cmidrule(lr){9-10}" if ext else ""),
-             "Model & Success & Success & Weighted & A & B & C & D%s \\\\" % (" & Success & Weighted" if ext else ""), "\\midrule"]  # fmt: skip
+             "Model & Success & Success & Weighted & A & B & C & D%s%s \\\\" % (" & Success & Weighted" if ext else "", " & Success" if bddl else ""), "\\midrule"]  # fmt: skip
     for model, name in STEP6_MODELS:
         c, p = succ.get(model + ":canonical"), succ.get(model + ":paraphrase")
         shares = {s["code"]: s for s in res["shares"].get(model + ":paraphrase", [])}
@@ -230,6 +234,9 @@ def step6_table(out):
         if ext:
             e = succ.get(model + ":paraphrase_ext")
             cells += [rate_ci(int(e["successes"]), int(e["n"])) if e else "", "%s %s" % (pct(e["weighted_rate"]), ci(e["weighted_lo"], e["weighted_hi"])) if e else ""]
+        if bddl:
+            w = succ.get(model + ":bddl_wording")
+            cells.append(rate_ci(int(w["successes"]), int(w["n"])) if w else "")
         lines.append(" & ".join(cells) + " \\\\")
     lines += ["\\bottomrule", "\\end{tabular}"]
     write(out, "step6.tex", lines)
@@ -238,6 +245,13 @@ def step6_table(out):
         t = res["paired"].get(key)
         if t is None:
             continue
+        diff = "%s %s" % (pct(t["diff_a_minus_b"]), ci(t["diff_lo"], t["diff_hi"]) if t["diff_lo"] is not None else "")
+        lines.append("%s & %d & %d & %d / %d & %s & %.2g \\\\" % (name, t["n"], t["keys"], t["only_a"], t["only_b"], diff, t["p_holm"]))
+    added = [(k, n) for k, n in STEP6_ADDED.items() if k in res.get("paired_added", {})]
+    if added:
+        lines += ["\\midrule", "\\multicolumn{6}{l}{Added after the results above, with its own Holm correction:} \\\\"]
+    for key, name in added:
+        t = res["paired_added"][key]
         diff = "%s %s" % (pct(t["diff_a_minus_b"]), ci(t["diff_lo"], t["diff_hi"]) if t["diff_lo"] is not None else "")
         lines.append("%s & %d & %d & %d / %d & %s & %.2g \\\\" % (name, t["n"], t["keys"], t["only_a"], t["only_b"], diff, t["p_holm"]))
     lines += ["\\bottomrule", "\\end{tabular}"]

@@ -70,7 +70,7 @@ def test_step6_compare_pairs_the_same_episodes():
             rows.append(_labels("canonical", "canonical/" + key, key, task, True, "S"))
     base.append(_labels("paraphrase", "paraphrase/t0_i99__x", "t0_i99", 0, False, "A", "x"))  # not run by the arms
     out = compare(base, {"aug": aug, "ctrl": ctrl})
-    assert out["episodes"] == {"paraphrase": 20, "paraphrase_ext": 0, "canonical": 20}
+    assert out["episodes"] == {"paraphrase": 20, "paraphrase_ext": 0, "canonical": 20, "bddl_wording": 0}
     t = out["paired"]["aug:paraphrase_vs_ctrl:paraphrase"]
     assert (t["n"], t["only_a"], t["only_b"]) == (20, 8, 0)
     assert out["transitions"]["paraphrase"]["aug"]["A"] == {"S": 8, "A": 0, "B": 0, "C": 2, "D": 0, "U": 0}
@@ -90,14 +90,34 @@ def test_step6_compare_extension_set_and_weights():
             for rows, ok, w in ((base, i < 2, 5.0 if i == 0 else 1.0), (aug, i < 6, 1.0 + i), (ctrl, i < 4, 1.0 + i)):
                 rows.append(dict(_labels(cond, eid, key, task, ok, "S" if ok else "A", pid), weight=w))
     out = compare(base, {"aug": aug, "ctrl": ctrl})
-    assert out["episodes"] == {"paraphrase": 8, "paraphrase_ext": 8, "canonical": 0}
+    assert out["episodes"] == {"paraphrase": 8, "paraphrase_ext": 8, "canonical": 0, "bddl_wording": 0}
     t = out["paired"]["aug:paraphrase_ext_vs_ctrl:paraphrase_ext"]
     assert (t["n"], t["only_a"], t["only_b"]) == (8, 2, 0)
     succ = {s["condition"]: s for s in out["success"]}
     # the released checkpoint's rows take the arms' weights: its successes i = 0 and 1 weigh 1 and 2 of 36
     assert succ["base:paraphrase"]["weighted_rate"] == pytest.approx(3 / 36)
-    assert set(out["transitions"]) == {"paraphrase", "paraphrase_ext"}
+    assert set(out["transitions"]) == {"paraphrase", "paraphrase_ext", "bddl_wording"}
     assert out["transitions"]["paraphrase_ext"]["aug"]["A"]["S"] == 4
+
+
+def test_step6_added_condition_keeps_the_fixed_family():
+    compare = _load("step6_compare").compare
+    rows = {m: [] for m in ("base", "aug", "ctrl")}
+    for i in range(16):
+        key, task, pid = "t%d_i%02d" % (i % 2, i), i % 2, "p%d" % i
+        for m, ok in (("base", i < 8), ("aug", i < 14), ("ctrl", i < 7)):
+            rows[m].append(_labels("paraphrase", "paraphrase/%s__%s" % (key, pid), key, task, ok, "S" if ok else "A", pid))
+    fixed = compare(rows["base"], {"aug": rows["aug"], "ctrl": rows["ctrl"]})
+    for i in range(10):
+        key, task = "t%d_i%02d" % (i % 2, i), i % 2
+        for m, ok in (("base", i < 5), ("aug", i < 9), ("ctrl", i < 4)):
+            rows[m].append(_labels("bddl_wording", "bddl_wording/" + key, key, task, ok, "S" if ok else "B"))
+    both = compare(rows["base"], {"aug": rows["aug"], "ctrl": rows["ctrl"]})
+    assert {k: v["p_holm"] for k, v in both["paired"].items()} == {k: v["p_holm"] for k, v in fixed["paired"].items()}
+    assert fixed["paired_added"] == {} and both["episodes"]["bddl_wording"] == 10
+    t = both["paired_added"]["aug:bddl_wording_vs_ctrl:bddl_wording"]
+    assert (t["n"], t["only_a"], t["only_b"]) == (10, 5, 0) and "p_holm" in t
+    assert both["transitions"]["bddl_wording"]["aug"]["B"]["S"] == 4
 
 def test_step6_tables_from_compare(tmp_path):
     compare, tables = _load("step6_compare").compare, _load("make_tables")

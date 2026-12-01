@@ -19,6 +19,9 @@ Added on 2026-11-29, before any step 6 episode ran: both arms also run plans/par
 their paraphrases is in the training pool), reported as condition paraphrase_ext (scripts/label_runs.py), with the same
 three comparisons in the same Holm family. Every model's episodes carry the weights of the plans the arms ran, because the
 released checkpoint ran the pilot episodes under paraphrase_main, whose weights differ.
+Added on 2026-11-30, after the results above were known: both arms also run plans/bddl_wording.jsonl (250 episodes, the
+wording inside the LIBERO task files), a rewording from another source than the training pool. Its three comparisons form
+their own Holm family ("paired_added"), so the fixed family ("paired") does not change.
 """
 
 from __future__ import annotations
@@ -31,16 +34,17 @@ from typing import Dict, List, Sequence
 from vladiag import analysis
 from vladiag.stats import holm
 
-CONDITIONS = ("paraphrase", "paraphrase_ext", "canonical")
+CONDITIONS = ("paraphrase", "paraphrase_ext", "canonical")  # fixed before any step 6 episode ran
 PARAPHRASES = ("paraphrase", "paraphrase_ext")
+ADDED = ("bddl_wording",)  # added after the results of CONDITIONS were known, separate Holm family
 CODES = ("S", "A", "B", "C", "D", "U")
 
 
 def tagged(rows: Sequence[Dict], model: str, ids: set) -> List[Dict]:
-    """Copies of the rows of CONDITIONS whose episode is in `ids`, with the condition renamed to model:condition."""
+    """Copies of the rows of CONDITIONS and ADDED whose episode is in `ids`, with the condition renamed to model:condition."""
     out = []
     for r in rows:
-        if r["condition"] in CONDITIONS and r["episode_id"] in ids:
+        if r["condition"] in CONDITIONS + ADDED and r["episode_id"] in ids:
             out.append(dict(r, condition="%s:%s" % (model, r["condition"])))
     return out
 
@@ -55,23 +59,13 @@ def transitions(rows: Sequence[Dict], before: str, after: str) -> Dict[str, Dict
     return table
 
 
-def compare(base: Sequence[Dict], arms: Dict[str, Sequence[Dict]], main: Sequence[str] = ("aug", "ctrl")) -> Dict:
-    ids = set.intersection(*[{r["episode_id"] for r in rows if r["condition"] in CONDITIONS} for rows in arms.values()])
-    first = next(iter(arms.values()))
-    weight = {r["episode_id"]: r["weight"] for r in first if r["episode_id"] in ids}
-    rows = tagged(base, "base", ids)
-    for model, arm_rows in arms.items():
-        rows += tagged(arm_rows, model, ids)
-    for r in rows:
-        r["weight"] = weight[r["episode_id"]]
-    out = {"episodes": {c: sum(1 for r in first if r["condition"] == c and r["episode_id"] in ids) for c in CONDITIONS}}
-    out["success"] = analysis.success_table(rows)
-    out["shares"] = {c: analysis.label_shares(rows, c) for c in sorted(set(r["condition"] for r in rows))}
-
+def family(rows: Sequence[Dict], conditions: Sequence[str], models: Sequence[str], main: Sequence[str]) -> Dict:
+    """Per condition: the two main arms against each other and each model against the released checkpoint, with Holm
+    over all comparisons of this family."""
     pairs = []
-    for cond in CONDITIONS:
+    for cond in conditions:
         pairs.append(("%s:%s" % (main[0], cond), "%s:%s" % (main[1], cond)))
-        pairs += [("%s:%s" % (model, cond), "base:%s" % cond) for model in arms]
+        pairs += [("%s:%s" % (model, cond), "base:%s" % cond) for model in models]
     paired = {}
     for a, b in pairs:
         table = analysis.paired_success(rows, a, b, with_pid=True)
@@ -79,8 +73,25 @@ def compare(base: Sequence[Dict], arms: Dict[str, Sequence[Dict]], main: Sequenc
             paired["%s_vs_%s" % (a, b)] = table
     for name, p in zip(list(paired), holm([t["p_mcnemar_exact"] for t in paired.values()])):
         paired[name]["p_holm"] = p
-    out["paired"] = paired
-    out["transitions"] = {c: {model: transitions(rows, "base:" + c, "%s:%s" % (model, c)) for model in arms} for c in PARAPHRASES}
+    return paired
+
+
+def compare(base: Sequence[Dict], arms: Dict[str, Sequence[Dict]], main: Sequence[str] = ("aug", "ctrl")) -> Dict:
+    ids = set.intersection(*[{r["episode_id"] for r in rows if r["condition"] in CONDITIONS + ADDED} for rows in arms.values()])
+    first = next(iter(arms.values()))
+    weight = {r["episode_id"]: r["weight"] for r in first if r["episode_id"] in ids}
+    rows = tagged(base, "base", ids)
+    for model, arm_rows in arms.items():
+        rows += tagged(arm_rows, model, ids)
+    for r in rows:
+        r["weight"] = weight[r["episode_id"]]
+    out = {"episodes": {c: sum(1 for r in first if r["condition"] == c and r["episode_id"] in ids) for c in CONDITIONS + ADDED}}
+    out["success"] = analysis.success_table(rows)
+    out["shares"] = {c: analysis.label_shares(rows, c) for c in sorted(set(r["condition"] for r in rows))}
+
+    out["paired"] = family(rows, CONDITIONS, list(arms), main)
+    out["paired_added"] = family(rows, ADDED, list(arms), main)
+    out["transitions"] = {c: {model: transitions(rows, "base:" + c, "%s:%s" % (model, c)) for model in arms} for c in PARAPHRASES + ADDED}
     return out
 
 
@@ -105,7 +116,7 @@ def main() -> None:
         print("  %-18s %4d/%-4d = %.3f (Wilson %.3f to %.3f), weighted %.3f (%.3f to %.3f)" % (s["condition"], s["successes"], s["n"], s["rate"], s["lo"], s["hi"], s["weighted_rate"], s["weighted_lo"], s["weighted_hi"]))
     for cond, shares in result["shares"].items():
         print("  failures %-18s %s" % (cond, ", ".join("%s %d" % (s["code"], s["count"]) for s in shares if s["n"])))
-    for name, t in result["paired"].items():
+    for name, t in list(result["paired"].items()) + [("(added) " + k, v) for k, v in result["paired_added"].items()]:
         interval = "%.3f to %.3f" % (t["diff_lo"], t["diff_hi"]) if t["diff_lo"] is not None else "none"
         print("  %s: n=%d, rates %.3f vs %.3f, only first %d, only second %d, exact p=%.2g (Holm %.2g), difference %.3f (%s)" % (name, t["n"], t["rate_a"], t["rate_b"], t["only_a"], t["only_b"], t["p_mcnemar_exact"], t["p_holm"], t["diff_a_minus_b"], interval))
     for cond, tables in result["transitions"].items():
