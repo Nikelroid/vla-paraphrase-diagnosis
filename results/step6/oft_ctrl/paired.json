@@ -1,4 +1,19 @@
 {
+  "canonical_vs_bddl_wording": {
+    "n": 250,
+    "both": 167,
+    "only_a": 71,
+    "only_b": 4,
+    "neither": 8,
+    "rate_a": 0.952,
+    "rate_b": 0.684,
+    "diff_a_minus_b": 0.268,
+    "p_mcnemar_exact": 6.8071061652263e-17,
+    "keys": 250,
+    "diff_lo": 0.22,
+    "diff_hi": 0.316,
+    "p_holm": 6.8071061652263e-17
+  },
   "canonical_vs_paraphrase": {
     "n": 430,
     "both": 271,
@@ -12,7 +27,7 @@
     "keys": 430,
     "diff_lo": 0.29534883720930233,
     "diff_hi": 0.38372093023255816,
-    "p_holm": 1.5871106406942878e-41
+    "p_holm": 3.1742212813885756e-41
   },
   "canonical_vs_paraphrase_ext": {
     "n": 429,
@@ -27,6 +42,6 @@
     "keys": 429,
     "diff_lo": 0.317016317016317,
     "diff_hi": 0.40559440559440557,
-    "p_holm": 9.94332379027621e-42
+    "p_holm": 1.4914985685414315e-41
   }
 }

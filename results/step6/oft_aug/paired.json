@@ -1,4 +1,19 @@
 {
+  "canonical_vs_bddl_wording": {
+    "n": 250,
+    "both": 179,
+    "only_a": 59,
+    "only_b": 8,
+    "neither": 4,
+    "rate_a": 0.952,
+    "rate_b": 0.748,
+    "diff_a_minus_b": 0.204,
+    "p_mcnemar_exact": 1.016748503966658e-10,
+    "keys": 250,
+    "diff_lo": 0.156,
+    "diff_hi": 0.252,
+    "p_holm": 3.050245511899974e-10
+  },
   "canonical_vs_paraphrase": {
     "n": 430,
     "both": 365,

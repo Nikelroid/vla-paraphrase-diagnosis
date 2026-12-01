@@ -1,4 +1,254 @@
 episode_id,condition,policy,init_task,init_idx,init_key,ref_task,source_pid,weight,success,steps,code,first_contact,first_contact_step,first_contact_role,other_goals,other_goal_shares_object,ref_goal_step,aux_reached,moved,flags,env_done_mismatch,axis,obj_type,act_category,act_type,cell,instruction
+bddl_wording/t0_i00,bddl_wording,openvla_oft,0,0,t0_i00,0,,1.0,1,186,S,wooden_cabinet_1,89,acted,,,166,open_middle_drawer,,,0,,,,,,Open the middle layer of the drawer
+bddl_wording/t0_i01,bddl_wording,openvla_oft,0,1,t0_i01,0,,1.0,1,142,S,wooden_cabinet_1,87,acted,,,122,open_middle_drawer,,,0,,,,,,Open the middle layer of the drawer
+bddl_wording/t0_i02,bddl_wording,openvla_oft,0,2,t0_i02,0,,1.0,1,130,S,wooden_cabinet_1,82,acted,,,110,open_middle_drawer,,,0,,,,,,Open the middle layer of the drawer
+bddl_wording/t0_i03,bddl_wording,openvla_oft,0,3,t0_i03,0,,1.0,1,204,S,wooden_cabinet_1,93,acted,,,184,open_middle_drawer,,,0,,,,,,Open the middle layer of the drawer
+bddl_wording/t0_i04,bddl_wording,openvla_oft,0,4,t0_i04,0,,1.0,1,148,S,wooden_cabinet_1,90,acted,,,128,open_middle_drawer,,,0,,,,,,Open the middle layer of the drawer
+bddl_wording/t0_i05,bddl_wording,openvla_oft,0,5,t0_i05,0,,1.0,1,145,S,wooden_cabinet_1,95,acted,,,125,open_middle_drawer,,,0,,,,,,Open the middle layer of the drawer
+bddl_wording/t0_i06,bddl_wording,openvla_oft,0,6,t0_i06,0,,1.0,1,140,S,wooden_cabinet_1,92,acted,,,120,open_middle_drawer,,,0,,,,,,Open the middle layer of the drawer
+bddl_wording/t0_i07,bddl_wording,openvla_oft,0,7,t0_i07,0,,1.0,1,186,S,wooden_cabinet_1,87,acted,,,166,open_middle_drawer,,,0,,,,,,Open the middle layer of the drawer
+bddl_wording/t0_i08,bddl_wording,openvla_oft,0,8,t0_i08,0,,1.0,1,150,S,wooden_cabinet_1,101,acted,,,130,open_middle_drawer,,,0,,,,,,Open the middle layer of the drawer
+bddl_wording/t0_i09,bddl_wording,openvla_oft,0,9,t0_i09,0,,1.0,1,152,S,wooden_cabinet_1,96,acted,,,132,open_middle_drawer,,,0,,,,,,Open the middle layer of the drawer
+bddl_wording/t0_i10,bddl_wording,openvla_oft,0,10,t0_i10,0,,1.0,1,146,S,wooden_cabinet_1,98,acted,,,126,open_middle_drawer,,,0,,,,,,Open the middle layer of the drawer
+bddl_wording/t0_i11,bddl_wording,openvla_oft,0,11,t0_i11,0,,1.0,1,155,S,wooden_cabinet_1,101,acted,,,135,open_middle_drawer,,,0,,,,,,Open the middle layer of the drawer
+bddl_wording/t0_i12,bddl_wording,openvla_oft,0,12,t0_i12,0,,1.0,1,144,S,wooden_cabinet_1,91,acted,,,124,open_middle_drawer,,,0,,,,,,Open the middle layer of the drawer
+bddl_wording/t0_i13,bddl_wording,openvla_oft,0,13,t0_i13,0,,1.0,1,164,S,wooden_cabinet_1,89,acted,,,144,open_middle_drawer,,,0,,,,,,Open the middle layer of the drawer
+bddl_wording/t0_i14,bddl_wording,openvla_oft,0,14,t0_i14,0,,1.0,1,226,S,wooden_cabinet_1,89,acted,,,206,open_middle_drawer,,,0,,,,,,Open the middle layer of the drawer
+bddl_wording/t0_i15,bddl_wording,openvla_oft,0,15,t0_i15,0,,1.0,1,144,S,wooden_cabinet_1,96,acted,,,124,open_middle_drawer,,,0,,,,,,Open the middle layer of the drawer
+bddl_wording/t0_i16,bddl_wording,openvla_oft,0,16,t0_i16,0,,1.0,1,145,S,wooden_cabinet_1,93,acted,,,125,open_middle_drawer,,,0,,,,,,Open the middle layer of the drawer
+bddl_wording/t0_i17,bddl_wording,openvla_oft,0,17,t0_i17,0,,1.0,0,300,C,wooden_cabinet_1,88,acted,,,,,,,0,,,,,,Open the middle layer of the drawer
+bddl_wording/t0_i18,bddl_wording,openvla_oft,0,18,t0_i18,0,,1.0,1,147,S,wooden_cabinet_1,94,acted,,,127,open_middle_drawer,,,0,,,,,,Open the middle layer of the drawer
+bddl_wording/t0_i19,bddl_wording,openvla_oft,0,19,t0_i19,0,,1.0,1,236,S,wooden_cabinet_1,94,acted,,,216,open_middle_drawer,,,0,,,,,,Open the middle layer of the drawer
+bddl_wording/t0_i20,bddl_wording,openvla_oft,0,20,t0_i20,0,,1.0,1,193,S,wooden_cabinet_1,110,acted,,,173,open_middle_drawer,,,0,,,,,,Open the middle layer of the drawer
+bddl_wording/t0_i21,bddl_wording,openvla_oft,0,21,t0_i21,0,,1.0,1,151,S,wooden_cabinet_1,100,acted,,,131,open_middle_drawer,,,0,,,,,,Open the middle layer of the drawer
+bddl_wording/t0_i22,bddl_wording,openvla_oft,0,22,t0_i22,0,,1.0,1,178,S,wooden_cabinet_1,94,acted,,,158,open_middle_drawer,,,0,,,,,,Open the middle layer of the drawer
+bddl_wording/t0_i23,bddl_wording,openvla_oft,0,23,t0_i23,0,,1.0,1,158,S,wooden_cabinet_1,89,acted,,,138,open_middle_drawer,,,0,,,,,,Open the middle layer of the drawer
+bddl_wording/t0_i24,bddl_wording,openvla_oft,0,24,t0_i24,0,,1.0,1,135,S,wooden_cabinet_1,80,acted,,,115,open_middle_drawer,,,0,,,,,,Open the middle layer of the drawer
+bddl_wording/t0_i25,bddl_wording,openvla_oft,0,25,t0_i25,0,,1.0,1,143,S,wooden_cabinet_1,95,acted,,,123,open_middle_drawer,,,0,,,,,,Open the middle layer of the drawer
+bddl_wording/t0_i26,bddl_wording,openvla_oft,0,26,t0_i26,0,,1.0,0,300,C,wooden_cabinet_1,101,acted,,,,,akita_black_bowl_1,,0,,,,,,Open the middle layer of the drawer
+bddl_wording/t0_i27,bddl_wording,openvla_oft,0,27,t0_i27,0,,1.0,1,142,S,wooden_cabinet_1,90,acted,,,122,open_middle_drawer,,,0,,,,,,Open the middle layer of the drawer
+bddl_wording/t0_i28,bddl_wording,openvla_oft,0,28,t0_i28,0,,1.0,1,160,S,wooden_cabinet_1,96,acted,,,140,open_middle_drawer,,,0,,,,,,Open the middle layer of the drawer
+bddl_wording/t0_i29,bddl_wording,openvla_oft,0,29,t0_i29,0,,1.0,1,127,S,wooden_cabinet_1,77,acted,,,107,open_middle_drawer,,,0,,,,,,Open the middle layer of the drawer
+bddl_wording/t0_i30,bddl_wording,openvla_oft,0,30,t0_i30,0,,1.0,1,146,S,wooden_cabinet_1,90,acted,,,126,open_middle_drawer,,,0,,,,,,Open the middle layer of the drawer
+bddl_wording/t0_i31,bddl_wording,openvla_oft,0,31,t0_i31,0,,1.0,1,138,S,wooden_cabinet_1,91,acted,,,118,open_middle_drawer,,,0,,,,,,Open the middle layer of the drawer
+bddl_wording/t0_i32,bddl_wording,openvla_oft,0,32,t0_i32,0,,1.0,1,242,S,wooden_cabinet_1,91,acted,,,222,open_middle_drawer,,,0,,,,,,Open the middle layer of the drawer
+bddl_wording/t0_i33,bddl_wording,openvla_oft,0,33,t0_i33,0,,1.0,1,147,S,wooden_cabinet_1,96,acted,,,127,open_middle_drawer,,,0,,,,,,Open the middle layer of the drawer
+bddl_wording/t0_i34,bddl_wording,openvla_oft,0,34,t0_i34,0,,1.0,1,146,S,wooden_cabinet_1,94,acted,,,126,open_middle_drawer,,,0,,,,,,Open the middle layer of the drawer
+bddl_wording/t0_i35,bddl_wording,openvla_oft,0,35,t0_i35,0,,1.0,1,163,S,wooden_cabinet_1,81,acted,,,143,open_middle_drawer,,,0,,,,,,Open the middle layer of the drawer
+bddl_wording/t0_i36,bddl_wording,openvla_oft,0,36,t0_i36,0,,1.0,1,141,S,wooden_cabinet_1,91,acted,,,121,open_middle_drawer,,,0,,,,,,Open the middle layer of the drawer
+bddl_wording/t0_i37,bddl_wording,openvla_oft,0,37,t0_i37,0,,1.0,1,140,S,wooden_cabinet_1,96,acted,,,120,open_middle_drawer,,,0,,,,,,Open the middle layer of the drawer
+bddl_wording/t0_i38,bddl_wording,openvla_oft,0,38,t0_i38,0,,1.0,1,142,S,wooden_cabinet_1,97,acted,,,122,open_middle_drawer,,,0,,,,,,Open the middle layer of the drawer
+bddl_wording/t0_i39,bddl_wording,openvla_oft,0,39,t0_i39,0,,1.0,1,175,S,wooden_cabinet_1,92,acted,,,155,open_middle_drawer,,,0,,,,,,Open the middle layer of the drawer
+bddl_wording/t0_i40,bddl_wording,openvla_oft,0,40,t0_i40,0,,1.0,1,149,S,wooden_cabinet_1,92,acted,,,129,open_middle_drawer,,,0,,,,,,Open the middle layer of the drawer
+bddl_wording/t0_i41,bddl_wording,openvla_oft,0,41,t0_i41,0,,1.0,1,150,S,wooden_cabinet_1,94,acted,,,130,open_middle_drawer,,,0,,,,,,Open the middle layer of the drawer
+bddl_wording/t0_i42,bddl_wording,openvla_oft,0,42,t0_i42,0,,1.0,1,132,S,wooden_cabinet_1,81,acted,,,112,open_middle_drawer,,,0,,,,,,Open the middle layer of the drawer
+bddl_wording/t0_i43,bddl_wording,openvla_oft,0,43,t0_i43,0,,1.0,1,150,S,wooden_cabinet_1,98,acted,,,130,open_middle_drawer,,,0,,,,,,Open the middle layer of the drawer
+bddl_wording/t0_i44,bddl_wording,openvla_oft,0,44,t0_i44,0,,1.0,1,156,S,wooden_cabinet_1,94,acted,,,136,open_middle_drawer,,,0,,,,,,Open the middle layer of the drawer
+bddl_wording/t0_i45,bddl_wording,openvla_oft,0,45,t0_i45,0,,1.0,1,149,S,wooden_cabinet_1,90,acted,,,129,open_middle_drawer,,,0,,,,,,Open the middle layer of the drawer
+bddl_wording/t0_i46,bddl_wording,openvla_oft,0,46,t0_i46,0,,1.0,1,150,S,wooden_cabinet_1,94,acted,,,130,open_middle_drawer,,,0,,,,,,Open the middle layer of the drawer
+bddl_wording/t0_i47,bddl_wording,openvla_oft,0,47,t0_i47,0,,1.0,1,164,S,wooden_cabinet_1,93,acted,,,144,open_middle_drawer,,,0,,,,,,Open the middle layer of the drawer
+bddl_wording/t0_i48,bddl_wording,openvla_oft,0,48,t0_i48,0,,1.0,1,153,S,wooden_cabinet_1,81,acted,,,133,open_middle_drawer,,,0,,,,,,Open the middle layer of the drawer
+bddl_wording/t0_i49,bddl_wording,openvla_oft,0,49,t0_i49,0,,1.0,1,168,S,wooden_cabinet_1,81,acted,,,148,open_middle_drawer,,,0,,,,,,Open the middle layer of the drawer
+bddl_wording/t1_i00,bddl_wording,openvla_oft,1,0,t1_i00,1,,1.0,0,300,C,wooden_cabinet_1,29,acted,,,,open_top_drawer,akita_black_bowl_1,,0,,,,,,Open the top layer of the drawer and put the bowl inside
+bddl_wording/t1_i01,bddl_wording,openvla_oft,1,1,t1_i01,1,,1.0,1,200,S,wooden_cabinet_1,31,acted,,,180,open_top_drawer,akita_black_bowl_1|cream_cheese_1,,0,,,,,,Open the top layer of the drawer and put the bowl inside
+bddl_wording/t1_i02,bddl_wording,openvla_oft,1,2,t1_i02,1,,1.0,1,197,S,wooden_cabinet_1,34,acted,,,177,open_top_drawer,akita_black_bowl_1,,0,,,,,,Open the top layer of the drawer and put the bowl inside
+bddl_wording/t1_i03,bddl_wording,openvla_oft,1,3,t1_i03,1,,1.0,1,195,S,wooden_cabinet_1,34,acted,,,175,open_top_drawer,akita_black_bowl_1,,0,,,,,,Open the top layer of the drawer and put the bowl inside
+bddl_wording/t1_i04,bddl_wording,openvla_oft,1,4,t1_i04,1,,1.0,1,189,S,wooden_cabinet_1,29,acted,,,169,open_top_drawer,akita_black_bowl_1,,0,,,,,,Open the top layer of the drawer and put the bowl inside
+bddl_wording/t1_i05,bddl_wording,openvla_oft,1,5,t1_i05,1,,1.0,1,194,S,wooden_cabinet_1,35,acted,,,174,open_top_drawer,akita_black_bowl_1,,0,,,,,,Open the top layer of the drawer and put the bowl inside
+bddl_wording/t1_i06,bddl_wording,openvla_oft,1,6,t1_i06,1,,1.0,1,194,S,wooden_cabinet_1,31,acted,,,174,open_top_drawer,akita_black_bowl_1,,0,,,,,,Open the top layer of the drawer and put the bowl inside
+bddl_wording/t1_i07,bddl_wording,openvla_oft,1,7,t1_i07,1,,1.0,1,198,S,wooden_cabinet_1,33,acted,,,178,open_top_drawer,akita_black_bowl_1,,0,,,,,,Open the top layer of the drawer and put the bowl inside
+bddl_wording/t1_i08,bddl_wording,openvla_oft,1,8,t1_i08,1,,1.0,1,206,S,wooden_cabinet_1,34,acted,,,186,open_top_drawer,akita_black_bowl_1,,0,,,,,,Open the top layer of the drawer and put the bowl inside
+bddl_wording/t1_i09,bddl_wording,openvla_oft,1,9,t1_i09,1,,1.0,1,200,S,wooden_cabinet_1,33,acted,,,180,open_top_drawer,akita_black_bowl_1,,0,,,,,,Open the top layer of the drawer and put the bowl inside
+bddl_wording/t1_i10,bddl_wording,openvla_oft,1,10,t1_i10,1,,1.0,0,300,C,wooden_cabinet_1,32,acted,,,,open_top_drawer,akita_black_bowl_1,,0,,,,,,Open the top layer of the drawer and put the bowl inside
+bddl_wording/t1_i11,bddl_wording,openvla_oft,1,11,t1_i11,1,,1.0,1,199,S,wooden_cabinet_1,32,acted,,,179,open_top_drawer,akita_black_bowl_1,,0,,,,,,Open the top layer of the drawer and put the bowl inside
+bddl_wording/t1_i12,bddl_wording,openvla_oft,1,12,t1_i12,1,,1.0,1,192,S,wooden_cabinet_1,31,acted,,,172,open_top_drawer,akita_black_bowl_1,,0,,,,,,Open the top layer of the drawer and put the bowl inside
+bddl_wording/t1_i13,bddl_wording,openvla_oft,1,13,t1_i13,1,,1.0,1,200,S,wooden_cabinet_1,35,acted,,,180,open_top_drawer,akita_black_bowl_1,,0,,,,,,Open the top layer of the drawer and put the bowl inside
+bddl_wording/t1_i14,bddl_wording,openvla_oft,1,14,t1_i14,1,,1.0,1,197,S,wooden_cabinet_1,30,acted,,,177,open_top_drawer,akita_black_bowl_1,,0,,,,,,Open the top layer of the drawer and put the bowl inside
+bddl_wording/t1_i15,bddl_wording,openvla_oft,1,15,t1_i15,1,,1.0,1,194,S,wooden_cabinet_1,33,acted,,,174,open_top_drawer,akita_black_bowl_1,,0,,,,,,Open the top layer of the drawer and put the bowl inside
+bddl_wording/t1_i16,bddl_wording,openvla_oft,1,16,t1_i16,1,,1.0,0,300,C,wooden_cabinet_1,36,acted,,,,open_top_drawer,akita_black_bowl_1,,0,,,,,,Open the top layer of the drawer and put the bowl inside
+bddl_wording/t1_i17,bddl_wording,openvla_oft,1,17,t1_i17,1,,1.0,1,196,S,wooden_cabinet_1,31,acted,,,176,open_top_drawer,akita_black_bowl_1,,0,,,,,,Open the top layer of the drawer and put the bowl inside
+bddl_wording/t1_i18,bddl_wording,openvla_oft,1,18,t1_i18,1,,1.0,0,300,C,wooden_cabinet_1,29,acted,,,,open_top_drawer,akita_black_bowl_1,,0,,,,,,Open the top layer of the drawer and put the bowl inside
+bddl_wording/t1_i19,bddl_wording,openvla_oft,1,19,t1_i19,1,,1.0,1,192,S,wooden_cabinet_1,32,acted,,,172,open_top_drawer,akita_black_bowl_1,,0,,,,,,Open the top layer of the drawer and put the bowl inside
+bddl_wording/t1_i20,bddl_wording,openvla_oft,1,20,t1_i20,1,,1.0,1,195,S,wooden_cabinet_1,30,acted,,,175,open_top_drawer,akita_black_bowl_1,,0,,,,,,Open the top layer of the drawer and put the bowl inside
+bddl_wording/t1_i21,bddl_wording,openvla_oft,1,21,t1_i21,1,,1.0,1,195,S,wooden_cabinet_1,35,acted,,,175,open_top_drawer,akita_black_bowl_1,,0,,,,,,Open the top layer of the drawer and put the bowl inside
+bddl_wording/t1_i22,bddl_wording,openvla_oft,1,22,t1_i22,1,,1.0,1,192,S,wooden_cabinet_1,35,acted,,,172,open_top_drawer,akita_black_bowl_1,,0,,,,,,Open the top layer of the drawer and put the bowl inside
+bddl_wording/t1_i23,bddl_wording,openvla_oft,1,23,t1_i23,1,,1.0,1,192,S,wooden_cabinet_1,34,acted,,,172,open_top_drawer,akita_black_bowl_1,,0,,,,,,Open the top layer of the drawer and put the bowl inside
+bddl_wording/t1_i24,bddl_wording,openvla_oft,1,24,t1_i24,1,,1.0,1,197,S,wooden_cabinet_1,35,acted,,,177,open_top_drawer,akita_black_bowl_1,,0,,,,,,Open the top layer of the drawer and put the bowl inside
+bddl_wording/t1_i25,bddl_wording,openvla_oft,1,25,t1_i25,1,,1.0,1,201,S,wooden_cabinet_1,34,acted,,,181,open_top_drawer,akita_black_bowl_1,,0,,,,,,Open the top layer of the drawer and put the bowl inside
+bddl_wording/t1_i26,bddl_wording,openvla_oft,1,26,t1_i26,1,,1.0,1,196,S,wooden_cabinet_1,33,acted,,,176,open_top_drawer,akita_black_bowl_1,,0,,,,,,Open the top layer of the drawer and put the bowl inside
+bddl_wording/t1_i27,bddl_wording,openvla_oft,1,27,t1_i27,1,,1.0,1,187,S,wooden_cabinet_1,34,acted,,,167,open_top_drawer,akita_black_bowl_1,,0,,,,,,Open the top layer of the drawer and put the bowl inside
+bddl_wording/t1_i28,bddl_wording,openvla_oft,1,28,t1_i28,1,,1.0,1,188,S,wooden_cabinet_1,33,acted,,,168,open_top_drawer,akita_black_bowl_1,,0,,,,,,Open the top layer of the drawer and put the bowl inside
+bddl_wording/t1_i29,bddl_wording,openvla_oft,1,29,t1_i29,1,,1.0,1,198,S,wooden_cabinet_1,32,acted,,,178,open_top_drawer,akita_black_bowl_1,,0,,,,,,Open the top layer of the drawer and put the bowl inside
+bddl_wording/t1_i30,bddl_wording,openvla_oft,1,30,t1_i30,1,,1.0,1,200,S,wooden_cabinet_1,31,acted,,,180,open_top_drawer,akita_black_bowl_1|cream_cheese_1,,0,,,,,,Open the top layer of the drawer and put the bowl inside
+bddl_wording/t1_i31,bddl_wording,openvla_oft,1,31,t1_i31,1,,1.0,1,196,S,wooden_cabinet_1,32,acted,,,176,open_top_drawer,akita_black_bowl_1,,0,,,,,,Open the top layer of the drawer and put the bowl inside
+bddl_wording/t1_i32,bddl_wording,openvla_oft,1,32,t1_i32,1,,1.0,1,190,S,wooden_cabinet_1,30,acted,,,170,open_top_drawer,akita_black_bowl_1,,0,,,,,,Open the top layer of the drawer and put the bowl inside
+bddl_wording/t1_i33,bddl_wording,openvla_oft,1,33,t1_i33,1,,1.0,1,193,S,wooden_cabinet_1,33,acted,,,173,open_top_drawer,akita_black_bowl_1,,0,,,,,,Open the top layer of the drawer and put the bowl inside
+bddl_wording/t1_i34,bddl_wording,openvla_oft,1,34,t1_i34,1,,1.0,1,193,S,wooden_cabinet_1,31,acted,,,173,open_top_drawer,akita_black_bowl_1,,0,,,,,,Open the top layer of the drawer and put the bowl inside
+bddl_wording/t1_i35,bddl_wording,openvla_oft,1,35,t1_i35,1,,1.0,1,191,S,wooden_cabinet_1,32,acted,,,171,open_top_drawer,akita_black_bowl_1,,0,,,,,,Open the top layer of the drawer and put the bowl inside
+bddl_wording/t1_i36,bddl_wording,openvla_oft,1,36,t1_i36,1,,1.0,1,201,S,wooden_cabinet_1,33,acted,,,181,open_top_drawer,akita_black_bowl_1,,0,,,,,,Open the top layer of the drawer and put the bowl inside
+bddl_wording/t1_i37,bddl_wording,openvla_oft,1,37,t1_i37,1,,1.0,1,204,S,wooden_cabinet_1,34,acted,,,184,open_top_drawer,akita_black_bowl_1,,0,,,,,,Open the top layer of the drawer and put the bowl inside
+bddl_wording/t1_i38,bddl_wording,openvla_oft,1,38,t1_i38,1,,1.0,1,187,S,wooden_cabinet_1,33,acted,,,167,open_top_drawer,akita_black_bowl_1,,0,,,,,,Open the top layer of the drawer and put the bowl inside
+bddl_wording/t1_i39,bddl_wording,openvla_oft,1,39,t1_i39,1,,1.0,1,196,S,wooden_cabinet_1,31,acted,,,176,open_top_drawer,akita_black_bowl_1,,0,,,,,,Open the top layer of the drawer and put the bowl inside
+bddl_wording/t1_i40,bddl_wording,openvla_oft,1,40,t1_i40,1,,1.0,1,202,S,wooden_cabinet_1,32,acted,,,182,open_top_drawer,akita_black_bowl_1|cream_cheese_1,,0,,,,,,Open the top layer of the drawer and put the bowl inside
+bddl_wording/t1_i41,bddl_wording,openvla_oft,1,41,t1_i41,1,,1.0,1,195,S,wooden_cabinet_1,31,acted,,,175,open_top_drawer,akita_black_bowl_1,,0,,,,,,Open the top layer of the drawer and put the bowl inside
+bddl_wording/t1_i42,bddl_wording,openvla_oft,1,42,t1_i42,1,,1.0,1,193,S,wooden_cabinet_1,32,acted,,,173,open_top_drawer,akita_black_bowl_1,,0,,,,,,Open the top layer of the drawer and put the bowl inside
+bddl_wording/t1_i43,bddl_wording,openvla_oft,1,43,t1_i43,1,,1.0,1,191,S,wooden_cabinet_1,34,acted,,,171,open_top_drawer,akita_black_bowl_1,,0,,,,,,Open the top layer of the drawer and put the bowl inside
+bddl_wording/t1_i44,bddl_wording,openvla_oft,1,44,t1_i44,1,,1.0,1,196,S,wooden_cabinet_1,35,acted,,,176,open_top_drawer,akita_black_bowl_1,,0,,,,,,Open the top layer of the drawer and put the bowl inside
+bddl_wording/t1_i45,bddl_wording,openvla_oft,1,45,t1_i45,1,,1.0,1,195,S,wooden_cabinet_1,33,acted,,,175,open_top_drawer,akita_black_bowl_1,,0,,,,,,Open the top layer of the drawer and put the bowl inside
+bddl_wording/t1_i46,bddl_wording,openvla_oft,1,46,t1_i46,1,,1.0,1,289,S,wooden_cabinet_1,32,acted,,,269,open_top_drawer,akita_black_bowl_1|wine_bottle_1,,0,,,,,,Open the top layer of the drawer and put the bowl inside
+bddl_wording/t1_i47,bddl_wording,openvla_oft,1,47,t1_i47,1,,1.0,1,200,S,wooden_cabinet_1,34,acted,,,180,open_top_drawer,akita_black_bowl_1,,0,,,,,,Open the top layer of the drawer and put the bowl inside
+bddl_wording/t1_i48,bddl_wording,openvla_oft,1,48,t1_i48,1,,1.0,1,199,S,wooden_cabinet_1,30,acted,,,179,open_top_drawer,akita_black_bowl_1|cream_cheese_1,,0,,,,,,Open the top layer of the drawer and put the bowl inside
+bddl_wording/t1_i49,bddl_wording,openvla_oft,1,49,t1_i49,1,,1.0,1,202,S,wooden_cabinet_1,33,acted,,,182,open_top_drawer,akita_black_bowl_1|cream_cheese_1,,0,,,,,,Open the top layer of the drawer and put the bowl inside
+bddl_wording/t5_i00,bddl_wording,openvla_oft,5,0,t5_i00,5,,1.0,0,300,A,wooden_cabinet_1,28,destination,1,True,,open_top_drawer,akita_black_bowl_1,,0,,,,,,Put the bowl on the top of the drawer
+bddl_wording/t5_i01,bddl_wording,openvla_oft,5,1,t5_i01,5,,1.0,1,116,S,akita_black_bowl_1,36,acted,,,96,,akita_black_bowl_1,,0,,,,,,Put the bowl on the top of the drawer
+bddl_wording/t5_i02,bddl_wording,openvla_oft,5,2,t5_i02,5,,1.0,0,300,C,akita_black_bowl_1,44,acted,,,,,cream_cheese_1|plate_1,,0,,,,,,Put the bowl on the top of the drawer
+bddl_wording/t5_i03,bddl_wording,openvla_oft,5,3,t5_i03,5,,1.0,0,300,A,wooden_cabinet_1,33,destination,1,True,,open_top_drawer,akita_black_bowl_1|cream_cheese_1,,0,,,,,,Put the bowl on the top of the drawer
+bddl_wording/t5_i04,bddl_wording,openvla_oft,5,4,t5_i04,5,,1.0,0,300,B,wooden_cabinet_1,33,destination,,,,open_top_drawer,akita_black_bowl_1,,0,,,,,,Put the bowl on the top of the drawer
+bddl_wording/t5_i05,bddl_wording,openvla_oft,5,5,t5_i05,5,,1.0,0,300,A,wooden_cabinet_1,30,destination,1,True,,open_top_drawer,akita_black_bowl_1,,0,,,,,,Put the bowl on the top of the drawer
+bddl_wording/t5_i06,bddl_wording,openvla_oft,5,6,t5_i06,5,,1.0,0,300,B,wooden_cabinet_1,29,destination,,,,,,,0,,,,,,Put the bowl on the top of the drawer
+bddl_wording/t5_i07,bddl_wording,openvla_oft,5,7,t5_i07,5,,1.0,0,300,A,wooden_cabinet_1,30,destination,1,True,,open_top_drawer,akita_black_bowl_1,,0,,,,,,Put the bowl on the top of the drawer
+bddl_wording/t5_i08,bddl_wording,openvla_oft,5,8,t5_i08,5,,1.0,0,300,C,akita_black_bowl_1,35,acted,,,,,akita_black_bowl_1,,0,,,,,,Put the bowl on the top of the drawer
+bddl_wording/t5_i09,bddl_wording,openvla_oft,5,9,t5_i09,5,,1.0,0,300,A,wooden_cabinet_1,32,destination,1,True,,open_top_drawer,akita_black_bowl_1,,0,,,,,,Put the bowl on the top of the drawer
+bddl_wording/t5_i10,bddl_wording,openvla_oft,5,10,t5_i10,5,,1.0,0,300,B,wooden_cabinet_1,30,destination,,,,,,,0,,,,,,Put the bowl on the top of the drawer
+bddl_wording/t5_i11,bddl_wording,openvla_oft,5,11,t5_i11,5,,1.0,0,300,U,,40,,,,,,cream_cheese_1|plate_1,tied_first_contact:akita_black_bowl_1+plate_1,0,,,,,,Put the bowl on the top of the drawer
+bddl_wording/t5_i12,bddl_wording,openvla_oft,5,12,t5_i12,5,,1.0,0,300,A,plate_1,49,other,2,False,,,cream_cheese_1|plate_1,,0,,,,,,Put the bowl on the top of the drawer
+bddl_wording/t5_i13,bddl_wording,openvla_oft,5,13,t5_i13,5,,1.0,1,117,S,akita_black_bowl_1,34,acted,,,97,,akita_black_bowl_1,,0,,,,,,Put the bowl on the top of the drawer
+bddl_wording/t5_i14,bddl_wording,openvla_oft,5,14,t5_i14,5,,1.0,0,300,A,wooden_cabinet_1,33,destination,1,True,,open_top_drawer,akita_black_bowl_1|cream_cheese_1,,0,,,,,,Put the bowl on the top of the drawer
+bddl_wording/t5_i15,bddl_wording,openvla_oft,5,15,t5_i15,5,,1.0,0,300,U,,41,,,,,,akita_black_bowl_1|cream_cheese_1|plate_1,tied_first_contact:akita_black_bowl_1+plate_1,0,,,,,,Put the bowl on the top of the drawer
+bddl_wording/t5_i16,bddl_wording,openvla_oft,5,16,t5_i16,5,,1.0,1,115,S,akita_black_bowl_1,33,acted,,,95,,akita_black_bowl_1,,0,,,,,,Put the bowl on the top of the drawer
+bddl_wording/t5_i17,bddl_wording,openvla_oft,5,17,t5_i17,5,,1.0,0,300,B,wooden_cabinet_1,33,destination,,,,open_top_drawer,akita_black_bowl_1,,0,,,,,,Put the bowl on the top of the drawer
+bddl_wording/t5_i18,bddl_wording,openvla_oft,5,18,t5_i18,5,,1.0,1,256,S,wooden_cabinet_1,44,destination,,,236,,akita_black_bowl_1|cream_cheese_1,,0,,,,,,Put the bowl on the top of the drawer
+bddl_wording/t5_i19,bddl_wording,openvla_oft,5,19,t5_i19,5,,1.0,0,300,A,wooden_cabinet_1,31,destination,1,True,,open_top_drawer,akita_black_bowl_1,,0,,,,,,Put the bowl on the top of the drawer
+bddl_wording/t5_i20,bddl_wording,openvla_oft,5,20,t5_i20,5,,1.0,0,300,B,wooden_cabinet_1,31,destination,,,,,,,0,,,,,,Put the bowl on the top of the drawer
+bddl_wording/t5_i21,bddl_wording,openvla_oft,5,21,t5_i21,5,,1.0,0,300,A,wooden_cabinet_1,32,destination,1,True,,open_top_drawer,akita_black_bowl_1,,0,,,,,,Put the bowl on the top of the drawer
+bddl_wording/t5_i22,bddl_wording,openvla_oft,5,22,t5_i22,5,,1.0,0,300,B,wooden_cabinet_1,31,destination,,,,,,,0,,,,,,Put the bowl on the top of the drawer
+bddl_wording/t5_i23,bddl_wording,openvla_oft,5,23,t5_i23,5,,1.0,1,119,S,akita_black_bowl_1,35,acted,,,99,,akita_black_bowl_1,,0,,,,,,Put the bowl on the top of the drawer
+bddl_wording/t5_i24,bddl_wording,openvla_oft,5,24,t5_i24,5,,1.0,0,300,B,wooden_cabinet_1,28,destination,,,,,,,0,,,,,,Put the bowl on the top of the drawer
+bddl_wording/t5_i25,bddl_wording,openvla_oft,5,25,t5_i25,5,,1.0,0,300,A,wooden_cabinet_1,32,destination,1,True,,open_top_drawer,akita_black_bowl_1,,0,,,,,,Put the bowl on the top of the drawer
+bddl_wording/t5_i26,bddl_wording,openvla_oft,5,26,t5_i26,5,,1.0,0,300,A,wooden_cabinet_1,31,destination,1,True,,open_top_drawer,akita_black_bowl_1,,0,,,,,,Put the bowl on the top of the drawer
+bddl_wording/t5_i27,bddl_wording,openvla_oft,5,27,t5_i27,5,,1.0,1,115,S,akita_black_bowl_1,35,acted,,,95,,akita_black_bowl_1,,0,,,,,,Put the bowl on the top of the drawer
+bddl_wording/t5_i28,bddl_wording,openvla_oft,5,28,t5_i28,5,,1.0,0,300,B,plate_1,61,other,,,,,akita_black_bowl_1|plate_1,,0,,,,,,Put the bowl on the top of the drawer
+bddl_wording/t5_i29,bddl_wording,openvla_oft,5,29,t5_i29,5,,1.0,0,300,B,wooden_cabinet_1,32,destination,,,,,,,0,,,,,,Put the bowl on the top of the drawer
+bddl_wording/t5_i30,bddl_wording,openvla_oft,5,30,t5_i30,5,,1.0,0,300,A,wooden_cabinet_1,35,destination,1,True,,open_top_drawer,akita_black_bowl_1|cream_cheese_1,,0,,,,,,Put the bowl on the top of the drawer
+bddl_wording/t5_i31,bddl_wording,openvla_oft,5,31,t5_i31,5,,1.0,0,300,B,wooden_cabinet_1,33,destination,,,,,,,0,,,,,,Put the bowl on the top of the drawer
+bddl_wording/t5_i32,bddl_wording,openvla_oft,5,32,t5_i32,5,,1.0,0,300,A,wooden_cabinet_1,29,destination,1,True,,open_top_drawer,akita_black_bowl_1,,0,,,,,,Put the bowl on the top of the drawer
+bddl_wording/t5_i33,bddl_wording,openvla_oft,5,33,t5_i33,5,,1.0,1,113,S,akita_black_bowl_1,40,acted,,,93,,akita_black_bowl_1,,0,,,,,,Put the bowl on the top of the drawer
+bddl_wording/t5_i34,bddl_wording,openvla_oft,5,34,t5_i34,5,,1.0,0,300,A,wooden_cabinet_1,33,destination,1,True,,open_top_drawer,akita_black_bowl_1|cream_cheese_1,,0,,,,,,Put the bowl on the top of the drawer
+bddl_wording/t5_i35,bddl_wording,openvla_oft,5,35,t5_i35,5,,1.0,1,111,S,akita_black_bowl_1,34,acted,,,91,,akita_black_bowl_1,,0,,,,,,Put the bowl on the top of the drawer
+bddl_wording/t5_i36,bddl_wording,openvla_oft,5,36,t5_i36,5,,1.0,0,300,B,plate_1,41,other,,,,,akita_black_bowl_1|plate_1,,0,,,,,,Put the bowl on the top of the drawer
+bddl_wording/t5_i37,bddl_wording,openvla_oft,5,37,t5_i37,5,,1.0,1,115,S,akita_black_bowl_1,36,acted,,,95,,akita_black_bowl_1,,0,,,,,,Put the bowl on the top of the drawer
+bddl_wording/t5_i38,bddl_wording,openvla_oft,5,38,t5_i38,5,,1.0,0,300,A,wooden_cabinet_1,32,destination,1,True,,open_top_drawer,akita_black_bowl_1,,0,,,,,,Put the bowl on the top of the drawer
+bddl_wording/t5_i39,bddl_wording,openvla_oft,5,39,t5_i39,5,,1.0,0,300,A,wooden_cabinet_1,31,destination,1,True,,open_top_drawer,akita_black_bowl_1,,0,,,,,,Put the bowl on the top of the drawer
+bddl_wording/t5_i40,bddl_wording,openvla_oft,5,40,t5_i40,5,,1.0,0,300,A,wooden_cabinet_1,31,destination,2,False,,,cream_cheese_1|plate_1,,0,,,,,,Put the bowl on the top of the drawer
+bddl_wording/t5_i41,bddl_wording,openvla_oft,5,41,t5_i41,5,,1.0,0,300,A,wooden_cabinet_1,30,destination,1,True,,open_top_drawer,akita_black_bowl_1,,0,,,,,,Put the bowl on the top of the drawer
+bddl_wording/t5_i42,bddl_wording,openvla_oft,5,42,t5_i42,5,,1.0,1,117,S,akita_black_bowl_1,39,acted,,,97,,akita_black_bowl_1,,0,,,,,,Put the bowl on the top of the drawer
+bddl_wording/t5_i43,bddl_wording,openvla_oft,5,43,t5_i43,5,,1.0,1,114,S,akita_black_bowl_1,38,acted,,,94,,akita_black_bowl_1,,0,,,,,,Put the bowl on the top of the drawer
+bddl_wording/t5_i44,bddl_wording,openvla_oft,5,44,t5_i44,5,,1.0,0,300,B,wooden_cabinet_1,32,destination,,,,,,,0,,,,,,Put the bowl on the top of the drawer
+bddl_wording/t5_i45,bddl_wording,openvla_oft,5,45,t5_i45,5,,1.0,0,300,B,wooden_cabinet_1,33,destination,,,,,,,0,,,,,,Put the bowl on the top of the drawer
+bddl_wording/t5_i46,bddl_wording,openvla_oft,5,46,t5_i46,5,,1.0,1,116,S,akita_black_bowl_1,42,acted,,,96,,akita_black_bowl_1,,0,,,,,,Put the bowl on the top of the drawer
+bddl_wording/t5_i47,bddl_wording,openvla_oft,5,47,t5_i47,5,,1.0,0,300,A,wooden_cabinet_1,29,destination,1,True,,open_top_drawer,akita_black_bowl_1,,0,,,,,,Put the bowl on the top of the drawer
+bddl_wording/t5_i48,bddl_wording,openvla_oft,5,48,t5_i48,5,,1.0,0,300,A,plate_1,44,other,2,False,,,cream_cheese_1|plate_1,,0,,,,,,Put the bowl on the top of the drawer
+bddl_wording/t5_i49,bddl_wording,openvla_oft,5,49,t5_i49,5,,1.0,1,118,S,akita_black_bowl_1,37,acted,,,98,,akita_black_bowl_1,,0,,,,,,Put the bowl on the top of the drawer
+bddl_wording/t6_i00,bddl_wording,openvla_oft,6,0,t6_i00,6,,1.0,1,114,S,akita_black_bowl_1,43,destination,,,94,,cream_cheese_1,,0,,,,,,Put the cream cheese on the bowl
+bddl_wording/t6_i01,bddl_wording,openvla_oft,6,1,t6_i01,6,,1.0,1,115,S,akita_black_bowl_1,44,destination,,,95,,cream_cheese_1,,0,,,,,,Put the cream cheese on the bowl
+bddl_wording/t6_i02,bddl_wording,openvla_oft,6,2,t6_i02,6,,1.0,1,116,S,akita_black_bowl_1,48,destination,,,96,,cream_cheese_1,,0,,,,,,Put the cream cheese on the bowl
+bddl_wording/t6_i03,bddl_wording,openvla_oft,6,3,t6_i03,6,,1.0,1,126,S,akita_black_bowl_1,41,destination,,,106,,cream_cheese_1,,0,,,,,,Put the cream cheese on the bowl
+bddl_wording/t6_i04,bddl_wording,openvla_oft,6,4,t6_i04,6,,1.0,1,108,S,cream_cheese_1,44,acted,,,88,,cream_cheese_1,,0,,,,,,Put the cream cheese on the bowl
+bddl_wording/t6_i05,bddl_wording,openvla_oft,6,5,t6_i05,6,,1.0,1,111,S,cream_cheese_1,49,acted,,,91,,cream_cheese_1,,0,,,,,,Put the cream cheese on the bowl
+bddl_wording/t6_i06,bddl_wording,openvla_oft,6,6,t6_i06,6,,1.0,1,113,S,cream_cheese_1,45,acted,,,93,,cream_cheese_1,,0,,,,,,Put the cream cheese on the bowl
+bddl_wording/t6_i07,bddl_wording,openvla_oft,6,7,t6_i07,6,,1.0,1,106,S,akita_black_bowl_1,41,destination,,,86,,cream_cheese_1,,0,,,,,,Put the cream cheese on the bowl
+bddl_wording/t6_i08,bddl_wording,openvla_oft,6,8,t6_i08,6,,1.0,1,115,S,akita_black_bowl_1,48,destination,,,95,,cream_cheese_1,,0,,,,,,Put the cream cheese on the bowl
+bddl_wording/t6_i09,bddl_wording,openvla_oft,6,9,t6_i09,6,,1.0,1,116,S,akita_black_bowl_1,43,destination,,,96,,cream_cheese_1,,0,,,,,,Put the cream cheese on the bowl
+bddl_wording/t6_i10,bddl_wording,openvla_oft,6,10,t6_i10,6,,1.0,1,139,S,cream_cheese_1,40,acted,,,119,,cream_cheese_1,,0,,,,,,Put the cream cheese on the bowl
+bddl_wording/t6_i11,bddl_wording,openvla_oft,6,11,t6_i11,6,,1.0,1,115,S,akita_black_bowl_1,47,destination,,,95,,cream_cheese_1,,0,,,,,,Put the cream cheese on the bowl
+bddl_wording/t6_i12,bddl_wording,openvla_oft,6,12,t6_i12,6,,1.0,1,115,S,akita_black_bowl_1,46,destination,,,95,,cream_cheese_1,,0,,,,,,Put the cream cheese on the bowl
+bddl_wording/t6_i13,bddl_wording,openvla_oft,6,13,t6_i13,6,,1.0,1,110,S,akita_black_bowl_1,41,destination,,,90,,cream_cheese_1,,0,,,,,,Put the cream cheese on the bowl
+bddl_wording/t6_i14,bddl_wording,openvla_oft,6,14,t6_i14,6,,1.0,1,114,S,cream_cheese_1,50,acted,,,94,,cream_cheese_1,,0,,,,,,Put the cream cheese on the bowl
+bddl_wording/t6_i15,bddl_wording,openvla_oft,6,15,t6_i15,6,,1.0,1,106,S,cream_cheese_1,51,acted,,,86,,cream_cheese_1,,0,,,,,,Put the cream cheese on the bowl
+bddl_wording/t6_i16,bddl_wording,openvla_oft,6,16,t6_i16,6,,1.0,1,118,S,akita_black_bowl_1,45,destination,,,98,,cream_cheese_1,,0,,,,,,Put the cream cheese on the bowl
+bddl_wording/t6_i17,bddl_wording,openvla_oft,6,17,t6_i17,6,,1.0,1,114,S,cream_cheese_1,51,acted,,,94,,cream_cheese_1,,0,,,,,,Put the cream cheese on the bowl
+bddl_wording/t6_i18,bddl_wording,openvla_oft,6,18,t6_i18,6,,1.0,1,117,S,akita_black_bowl_1,41,destination,,,97,,cream_cheese_1,,0,,,,,,Put the cream cheese on the bowl
+bddl_wording/t6_i19,bddl_wording,openvla_oft,6,19,t6_i19,6,,1.0,1,109,S,cream_cheese_1,46,acted,,,89,,cream_cheese_1,,0,,,,,,Put the cream cheese on the bowl
+bddl_wording/t6_i20,bddl_wording,openvla_oft,6,20,t6_i20,6,,1.0,1,108,S,cream_cheese_1,48,acted,,,88,,cream_cheese_1,,0,,,,,,Put the cream cheese on the bowl
+bddl_wording/t6_i21,bddl_wording,openvla_oft,6,21,t6_i21,6,,1.0,1,112,S,akita_black_bowl_1,44,destination,,,92,,cream_cheese_1,,0,,,,,,Put the cream cheese on the bowl
+bddl_wording/t6_i22,bddl_wording,openvla_oft,6,22,t6_i22,6,,1.0,1,122,S,cream_cheese_1,51,acted,,,102,,cream_cheese_1,,0,,,,,,Put the cream cheese on the bowl
+bddl_wording/t6_i23,bddl_wording,openvla_oft,6,23,t6_i23,6,,1.0,1,113,S,cream_cheese_1,51,acted,,,93,,cream_cheese_1,,0,,,,,,Put the cream cheese on the bowl
+bddl_wording/t6_i24,bddl_wording,openvla_oft,6,24,t6_i24,6,,1.0,1,116,S,akita_black_bowl_1,44,destination,,,96,,cream_cheese_1,,0,,,,,,Put the cream cheese on the bowl
+bddl_wording/t6_i25,bddl_wording,openvla_oft,6,25,t6_i25,6,,1.0,1,115,S,akita_black_bowl_1,42,destination,,,95,,cream_cheese_1,,0,,,,,,Put the cream cheese on the bowl
+bddl_wording/t6_i26,bddl_wording,openvla_oft,6,26,t6_i26,6,,1.0,1,116,S,akita_black_bowl_1,43,destination,,,96,,cream_cheese_1,,0,,,,,,Put the cream cheese on the bowl
+bddl_wording/t6_i27,bddl_wording,openvla_oft,6,27,t6_i27,6,,1.0,1,113,S,akita_black_bowl_1,41,destination,,,93,,cream_cheese_1,,0,,,,,,Put the cream cheese on the bowl
+bddl_wording/t6_i28,bddl_wording,openvla_oft,6,28,t6_i28,6,,1.0,1,113,S,akita_black_bowl_1,45,destination,,,93,,cream_cheese_1,,0,,,,,,Put the cream cheese on the bowl
+bddl_wording/t6_i29,bddl_wording,openvla_oft,6,29,t6_i29,6,,1.0,1,112,S,akita_black_bowl_1,44,destination,,,92,,cream_cheese_1,,0,,,,,,Put the cream cheese on the bowl
+bddl_wording/t6_i30,bddl_wording,openvla_oft,6,30,t6_i30,6,,1.0,1,120,S,akita_black_bowl_1,45,destination,,,100,,cream_cheese_1,,0,,,,,,Put the cream cheese on the bowl
+bddl_wording/t6_i31,bddl_wording,openvla_oft,6,31,t6_i31,6,,1.0,1,109,S,cream_cheese_1,49,acted,,,89,,cream_cheese_1,,0,,,,,,Put the cream cheese on the bowl
+bddl_wording/t6_i32,bddl_wording,openvla_oft,6,32,t6_i32,6,,1.0,1,117,S,akita_black_bowl_1,44,destination,,,97,,cream_cheese_1,,0,,,,,,Put the cream cheese on the bowl
+bddl_wording/t6_i33,bddl_wording,openvla_oft,6,33,t6_i33,6,,1.0,1,110,S,akita_black_bowl_1,41,destination,,,90,,cream_cheese_1,,0,,,,,,Put the cream cheese on the bowl
+bddl_wording/t6_i34,bddl_wording,openvla_oft,6,34,t6_i34,6,,1.0,1,109,S,akita_black_bowl_1,46,destination,,,89,,cream_cheese_1,,0,,,,,,Put the cream cheese on the bowl
+bddl_wording/t6_i35,bddl_wording,openvla_oft,6,35,t6_i35,6,,1.0,1,117,S,akita_black_bowl_1,44,destination,,,97,,cream_cheese_1,,0,,,,,,Put the cream cheese on the bowl
+bddl_wording/t6_i36,bddl_wording,openvla_oft,6,36,t6_i36,6,,1.0,1,115,S,akita_black_bowl_1,40,destination,,,95,,cream_cheese_1,,0,,,,,,Put the cream cheese on the bowl
+bddl_wording/t6_i37,bddl_wording,openvla_oft,6,37,t6_i37,6,,1.0,1,115,S,akita_black_bowl_1,45,destination,,,95,,cream_cheese_1,,0,,,,,,Put the cream cheese on the bowl
+bddl_wording/t6_i38,bddl_wording,openvla_oft,6,38,t6_i38,6,,1.0,1,118,S,akita_black_bowl_1,43,destination,,,98,,cream_cheese_1,,0,,,,,,Put the cream cheese on the bowl
+bddl_wording/t6_i39,bddl_wording,openvla_oft,6,39,t6_i39,6,,1.0,1,110,S,cream_cheese_1,47,acted,,,90,,cream_cheese_1,,0,,,,,,Put the cream cheese on the bowl
+bddl_wording/t6_i40,bddl_wording,openvla_oft,6,40,t6_i40,6,,1.0,1,149,S,cream_cheese_1,40,acted,,,129,,cream_cheese_1,,0,,,,,,Put the cream cheese on the bowl
+bddl_wording/t6_i41,bddl_wording,openvla_oft,6,41,t6_i41,6,,1.0,1,110,S,cream_cheese_1,52,acted,,,90,,cream_cheese_1,,0,,,,,,Put the cream cheese on the bowl
+bddl_wording/t6_i42,bddl_wording,openvla_oft,6,42,t6_i42,6,,1.0,1,113,S,akita_black_bowl_1,41,destination,,,93,,cream_cheese_1,,0,,,,,,Put the cream cheese on the bowl
+bddl_wording/t6_i43,bddl_wording,openvla_oft,6,43,t6_i43,6,,1.0,1,113,S,akita_black_bowl_1,45,destination,,,93,,cream_cheese_1,,0,,,,,,Put the cream cheese on the bowl
+bddl_wording/t6_i44,bddl_wording,openvla_oft,6,44,t6_i44,6,,1.0,1,127,S,cream_cheese_1,54,acted,,,107,,cream_cheese_1,,0,,,,,,Put the cream cheese on the bowl
+bddl_wording/t6_i45,bddl_wording,openvla_oft,6,45,t6_i45,6,,1.0,1,110,S,akita_black_bowl_1,43,destination,,,90,,cream_cheese_1,,0,,,,,,Put the cream cheese on the bowl
+bddl_wording/t6_i46,bddl_wording,openvla_oft,6,46,t6_i46,6,,1.0,1,116,S,cream_cheese_1,52,acted,,,96,,cream_cheese_1,,0,,,,,,Put the cream cheese on the bowl
+bddl_wording/t6_i47,bddl_wording,openvla_oft,6,47,t6_i47,6,,1.0,1,168,S,cream_cheese_1,40,acted,,,148,,cream_cheese_1,,0,,,,,,Put the cream cheese on the bowl
+bddl_wording/t6_i48,bddl_wording,openvla_oft,6,48,t6_i48,6,,1.0,1,108,S,akita_black_bowl_1,43,destination,,,88,,cream_cheese_1,,0,,,,,,Put the cream cheese on the bowl
+bddl_wording/t6_i49,bddl_wording,openvla_oft,6,49,t6_i49,6,,1.0,1,180,S,cream_cheese_1,53,acted,,,160,,cream_cheese_1,,0,,,,,,Put the cream cheese on the bowl
+bddl_wording/t8_i00,bddl_wording,openvla_oft,8,0,t8_i00,8,,1.0,1,105,S,wine_bottle_1,34,acted,,,85,,wine_bottle_1,,0,,,,,,Put the wine bottle on the top of the drawer
+bddl_wording/t8_i01,bddl_wording,openvla_oft,8,1,t8_i01,8,,1.0,1,117,S,wine_bottle_1,45,acted,,,97,,wine_bottle_1,,0,,,,,,Put the wine bottle on the top of the drawer
+bddl_wording/t8_i02,bddl_wording,openvla_oft,8,2,t8_i02,8,,1.0,1,125,S,wine_bottle_1,44,acted,,,105,,wine_bottle_1,,0,,,,,,Put the wine bottle on the top of the drawer
+bddl_wording/t8_i03,bddl_wording,openvla_oft,8,3,t8_i03,8,,1.0,1,115,S,wine_bottle_1,48,acted,,,95,,wine_bottle_1,,0,,,,,,Put the wine bottle on the top of the drawer
+bddl_wording/t8_i04,bddl_wording,openvla_oft,8,4,t8_i04,8,,1.0,1,104,S,wine_bottle_1,32,acted,,,84,,wine_bottle_1,,0,,,,,,Put the wine bottle on the top of the drawer
+bddl_wording/t8_i05,bddl_wording,openvla_oft,8,5,t8_i05,8,,1.0,0,300,C,wine_bottle_1,74,acted,,,,,,,0,,,,,,Put the wine bottle on the top of the drawer
+bddl_wording/t8_i06,bddl_wording,openvla_oft,8,6,t8_i06,8,,1.0,1,113,S,wine_bottle_1,37,acted,,,93,,wine_bottle_1,,0,,,,,,Put the wine bottle on the top of the drawer
+bddl_wording/t8_i07,bddl_wording,openvla_oft,8,7,t8_i07,8,,1.0,0,300,A,wooden_cabinet_1,88,destination,0,False,,open_middle_drawer,,,0,,,,,,Put the wine bottle on the top of the drawer
+bddl_wording/t8_i08,bddl_wording,openvla_oft,8,8,t8_i08,8,,1.0,1,130,S,wine_bottle_1,45,acted,,,110,,wine_bottle_1,,0,,,,,,Put the wine bottle on the top of the drawer
+bddl_wording/t8_i09,bddl_wording,openvla_oft,8,9,t8_i09,8,,1.0,1,114,S,wine_bottle_1,40,acted,,,94,,wine_bottle_1,,0,,,,,,Put the wine bottle on the top of the drawer
+bddl_wording/t8_i10,bddl_wording,openvla_oft,8,10,t8_i10,8,,1.0,0,300,B,wooden_cabinet_1,100,destination,,,,,,,0,,,,,,Put the wine bottle on the top of the drawer
+bddl_wording/t8_i11,bddl_wording,openvla_oft,8,11,t8_i11,8,,1.0,1,106,S,wine_bottle_1,27,acted,,,86,,wine_bottle_1,,0,,,,,,Put the wine bottle on the top of the drawer
+bddl_wording/t8_i12,bddl_wording,openvla_oft,8,12,t8_i12,8,,1.0,0,300,B,wooden_cabinet_1,85,destination,,,,,,,0,,,,,,Put the wine bottle on the top of the drawer
+bddl_wording/t8_i13,bddl_wording,openvla_oft,8,13,t8_i13,8,,1.0,0,300,A,wooden_cabinet_1,100,destination,0,False,,open_middle_drawer,,,0,,,,,,Put the wine bottle on the top of the drawer
+bddl_wording/t8_i14,bddl_wording,openvla_oft,8,14,t8_i14,8,,1.0,1,115,S,wine_bottle_1,44,acted,,,95,,wine_bottle_1,,0,,,,,,Put the wine bottle on the top of the drawer
+bddl_wording/t8_i15,bddl_wording,openvla_oft,8,15,t8_i15,8,,1.0,1,122,S,wine_bottle_1,46,acted,,,102,,wine_bottle_1,,0,,,,,,Put the wine bottle on the top of the drawer
+bddl_wording/t8_i16,bddl_wording,openvla_oft,8,16,t8_i16,8,,1.0,0,300,B,wine_rack_1,133,other,,,,,,,0,,,,,,Put the wine bottle on the top of the drawer
+bddl_wording/t8_i17,bddl_wording,openvla_oft,8,17,t8_i17,8,,1.0,1,111,S,wine_rack_1,42,other,,,91,,wine_bottle_1,,0,,,,,,Put the wine bottle on the top of the drawer
+bddl_wording/t8_i18,bddl_wording,openvla_oft,8,18,t8_i18,8,,1.0,0,300,A,wooden_cabinet_1,75,destination,0,False,,open_middle_drawer,,,0,,,,,,Put the wine bottle on the top of the drawer
+bddl_wording/t8_i19,bddl_wording,openvla_oft,8,19,t8_i19,8,,1.0,1,112,S,wine_bottle_1,39,acted,,,92,,wine_bottle_1,,0,,,,,,Put the wine bottle on the top of the drawer
+bddl_wording/t8_i20,bddl_wording,openvla_oft,8,20,t8_i20,8,,1.0,1,128,S,wine_bottle_1,48,acted,,,108,,wine_bottle_1,,0,,,,,,Put the wine bottle on the top of the drawer
+bddl_wording/t8_i21,bddl_wording,openvla_oft,8,21,t8_i21,8,,1.0,0,300,A,wooden_cabinet_1,90,destination,0,False,,open_middle_drawer,,,0,,,,,,Put the wine bottle on the top of the drawer
+bddl_wording/t8_i22,bddl_wording,openvla_oft,8,22,t8_i22,8,,1.0,1,115,S,wine_rack_1,40,other,,,95,,wine_bottle_1,,0,,,,,,Put the wine bottle on the top of the drawer
+bddl_wording/t8_i23,bddl_wording,openvla_oft,8,23,t8_i23,8,,1.0,1,121,S,wine_bottle_1,43,acted,,,101,,wine_bottle_1,,0,,,,,,Put the wine bottle on the top of the drawer
+bddl_wording/t8_i24,bddl_wording,openvla_oft,8,24,t8_i24,8,,1.0,1,110,S,wine_bottle_1,32,acted,,,90,,wine_bottle_1,,0,,,,,,Put the wine bottle on the top of the drawer
+bddl_wording/t8_i25,bddl_wording,openvla_oft,8,25,t8_i25,8,,1.0,1,107,S,wine_bottle_1,33,acted,,,87,,wine_bottle_1,,0,,,,,,Put the wine bottle on the top of the drawer
+bddl_wording/t8_i26,bddl_wording,openvla_oft,8,26,t8_i26,8,,1.0,0,300,A,wine_bottle_1,86,acted,7,True,,,wine_bottle_1,,0,,,,,,Put the wine bottle on the top of the drawer
+bddl_wording/t8_i27,bddl_wording,openvla_oft,8,27,t8_i27,8,,1.0,0,300,D,,,,,,,,wine_bottle_1,motion_without_contact,0,,,,,,Put the wine bottle on the top of the drawer
+bddl_wording/t8_i28,bddl_wording,openvla_oft,8,28,t8_i28,8,,1.0,0,300,A,wooden_cabinet_1,80,destination,0,False,,open_middle_drawer,,,0,,,,,,Put the wine bottle on the top of the drawer
+bddl_wording/t8_i29,bddl_wording,openvla_oft,8,29,t8_i29,8,,1.0,0,300,C,wine_bottle_1,29,acted,,,,,wine_bottle_1,,0,,,,,,Put the wine bottle on the top of the drawer
+bddl_wording/t8_i30,bddl_wording,openvla_oft,8,30,t8_i30,8,,1.0,0,300,B,wine_rack_1,221,other,,,,,,,0,,,,,,Put the wine bottle on the top of the drawer
+bddl_wording/t8_i31,bddl_wording,openvla_oft,8,31,t8_i31,8,,1.0,1,117,S,wine_bottle_1,44,acted,,,97,,wine_bottle_1,,0,,,,,,Put the wine bottle on the top of the drawer
+bddl_wording/t8_i32,bddl_wording,openvla_oft,8,32,t8_i32,8,,1.0,0,300,A,wooden_cabinet_1,84,destination,0,False,,open_middle_drawer,,,0,,,,,,Put the wine bottle on the top of the drawer
+bddl_wording/t8_i33,bddl_wording,openvla_oft,8,33,t8_i33,8,,1.0,1,113,S,wine_bottle_1,45,acted,,,93,,wine_bottle_1,,0,,,,,,Put the wine bottle on the top of the drawer
+bddl_wording/t8_i34,bddl_wording,openvla_oft,8,34,t8_i34,8,,1.0,1,120,S,wine_bottle_1,46,acted,,,100,,wine_bottle_1,,0,,,,,,Put the wine bottle on the top of the drawer
+bddl_wording/t8_i35,bddl_wording,openvla_oft,8,35,t8_i35,8,,1.0,0,300,A,wooden_cabinet_1,32,destination,0,False,,open_middle_drawer,,,0,,,,,,Put the wine bottle on the top of the drawer
+bddl_wording/t8_i36,bddl_wording,openvla_oft,8,36,t8_i36,8,,1.0,1,116,S,wine_bottle_1,46,acted,,,96,,wine_bottle_1,,0,,,,,,Put the wine bottle on the top of the drawer
+bddl_wording/t8_i37,bddl_wording,openvla_oft,8,37,t8_i37,8,,1.0,0,300,A,wooden_cabinet_1,91,destination,0,False,,open_middle_drawer,,,0,,,,,,Put the wine bottle on the top of the drawer
+bddl_wording/t8_i38,bddl_wording,openvla_oft,8,38,t8_i38,8,,1.0,1,113,S,wine_bottle_1,44,acted,,,93,,wine_bottle_1,,0,,,,,,Put the wine bottle on the top of the drawer
+bddl_wording/t8_i39,bddl_wording,openvla_oft,8,39,t8_i39,8,,1.0,1,120,S,wine_bottle_1,51,acted,,,100,,wine_bottle_1,,0,,,,,,Put the wine bottle on the top of the drawer
+bddl_wording/t8_i40,bddl_wording,openvla_oft,8,40,t8_i40,8,,1.0,1,112,S,wine_bottle_1,35,acted,,,92,,wine_bottle_1,,0,,,,,,Put the wine bottle on the top of the drawer
+bddl_wording/t8_i41,bddl_wording,openvla_oft,8,41,t8_i41,8,,1.0,1,129,S,wine_bottle_1,45,acted,,,109,,wine_bottle_1,,0,,,,,,Put the wine bottle on the top of the drawer
+bddl_wording/t8_i42,bddl_wording,openvla_oft,8,42,t8_i42,8,,1.0,0,300,A,wooden_cabinet_1,90,destination,0,False,,open_middle_drawer,,,0,,,,,,Put the wine bottle on the top of the drawer
+bddl_wording/t8_i43,bddl_wording,openvla_oft,8,43,t8_i43,8,,1.0,0,300,A,wooden_cabinet_1,87,destination,0,False,,open_middle_drawer,,,0,,,,,,Put the wine bottle on the top of the drawer
+bddl_wording/t8_i44,bddl_wording,openvla_oft,8,44,t8_i44,8,,1.0,1,108,S,wine_bottle_1,33,acted,,,88,,wine_bottle_1,,0,,,,,,Put the wine bottle on the top of the drawer
+bddl_wording/t8_i45,bddl_wording,openvla_oft,8,45,t8_i45,8,,1.0,0,300,A,wooden_cabinet_1,79,destination,0,False,,open_middle_drawer,,,0,,,,,,Put the wine bottle on the top of the drawer
+bddl_wording/t8_i46,bddl_wording,openvla_oft,8,46,t8_i46,8,,1.0,1,112,S,wine_bottle_1,37,acted,,,92,,wine_bottle_1,,0,,,,,,Put the wine bottle on the top of the drawer
+bddl_wording/t8_i47,bddl_wording,openvla_oft,8,47,t8_i47,8,,1.0,1,122,S,wine_bottle_1,48,acted,,,102,,wine_bottle_1,,0,,,,,,Put the wine bottle on the top of the drawer
+bddl_wording/t8_i48,bddl_wording,openvla_oft,8,48,t8_i48,8,,1.0,0,300,A,wooden_cabinet_1,88,destination,0,False,,open_middle_drawer,,,0,,,,,,Put the wine bottle on the top of the drawer
+bddl_wording/t8_i49,bddl_wording,openvla_oft,8,49,t8_i49,8,,1.0,1,121,S,wine_bottle_1,49,acted,,,101,,wine_bottle_1,,0,,,,,,Put the wine bottle on the top of the drawer
 canonical/t0_i00,canonical,openvla_oft,0,0,t0_i00,0,,1.0,1,149,S,wooden_cabinet_1,91,acted,,,129,open_middle_drawer,,,0,,,,,,open the middle drawer of the cabinet
 canonical/t0_i01,canonical,openvla_oft,0,1,t0_i01,0,,1.0,1,140,S,wooden_cabinet_1,83,acted,,,120,open_middle_drawer,,,0,,,,,,open the middle drawer of the cabinet
 canonical/t0_i02,canonical,openvla_oft,0,2,t0_i02,0,,1.0,1,130,S,wooden_cabinet_1,81,acted,,,110,open_middle_drawer,,,0,,,,,,open the middle drawer of the cabinet
