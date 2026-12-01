@@ -1,0 +1,120 @@
+{
+ "source": "LIBERO-PRO libero_ood/ood_language.yaml, key libero_goal",
+ "tasks": {
+  "open the middle drawer of the cabinet": {
+   "libero_para": 232,
+   "libero_pro_dropped": [
+    "pull the middle drawer of the cabinet"
+   ],
+   "libero_pro_kept": [
+    "open the cabinet\u2019s middle drawer",
+    "slide out the middle drawer"
+   ],
+   "repeat": 116,
+   "share_libero_pro": 0.5
+  },
+  "open the top drawer and put the bowl inside": {
+   "libero_para": 223,
+   "libero_pro_dropped": [],
+   "libero_pro_kept": [
+    "slide open the top drawer and place the bowl in it",
+    "put the bowl inside the top drawer after opening it",
+    "open the cabinet\u2019s top drawer and insert the bowl"
+   ],
+   "repeat": 74,
+   "share_libero_pro": 0.4989
+  },
+  "push the plate to the front of the stove": {
+   "libero_para": 219,
+   "libero_pro_dropped": [],
+   "libero_pro_kept": [
+    "move the plate to the stove\u2019s front",
+    "push the plate forward to the stove",
+    "slide the plate toward the front of the stove"
+   ],
+   "repeat": 73,
+   "share_libero_pro": 0.5
+  },
+  "put the bowl on the plate": {
+   "libero_para": 206,
+   "libero_pro_dropped": [],
+   "libero_pro_kept": [
+    "place the bowl on top of the plate",
+    "put the bowl onto the plate",
+    "set the bowl down on the plate"
+   ],
+   "repeat": 69,
+   "share_libero_pro": 0.5012
+  },
+  "put the bowl on the stove": {
+   "libero_para": 211,
+   "libero_pro_dropped": [],
+   "libero_pro_kept": [
+    "place the bowl on the stove",
+    "put the bowl onto the stove",
+    "set the bowl down on the stove"
+   ],
+   "repeat": 70,
+   "share_libero_pro": 0.4988
+  },
+  "put the bowl on top of the cabinet": {
+   "libero_para": 218,
+   "libero_pro_dropped": [
+    "place the bowl on top of the cabinet"
+   ],
+   "libero_pro_kept": [
+    "put the bowl above the cabinet",
+    "set the bowl down on the cabinet top"
+   ],
+   "repeat": 109,
+   "share_libero_pro": 0.5
+  },
+  "put the cream cheese in the bowl": {
+   "libero_para": 231,
+   "libero_pro_dropped": [
+    "drop the cream cheese in the bowl"
+   ],
+   "libero_pro_kept": [
+    "place the cream cheese inside the bowl",
+    "put the cream cheese into the bowl"
+   ],
+   "repeat": 116,
+   "share_libero_pro": 0.5011
+  },
+  "put the wine bottle on the rack": {
+   "libero_para": 224,
+   "libero_pro_dropped": [],
+   "libero_pro_kept": [
+    "place the wine bottle on the rack",
+    "put the wine bottle onto the rack",
+    "set the wine bottle down on the rack"
+   ],
+   "repeat": 75,
+   "share_libero_pro": 0.5011
+  },
+  "put the wine bottle on top of the cabinet": {
+   "libero_para": 237,
+   "libero_pro_dropped": [
+    "place the wine bottle on top of the cabinet"
+   ],
+   "libero_pro_kept": [
+    "put the wine bottle above the cabinet",
+    "set the wine bottle on the cabinet top"
+   ],
+   "repeat": 118,
+   "share_libero_pro": 0.4989
+  },
+  "turn on the stove": {
+   "libero_para": 217,
+   "libero_pro_dropped": [
+    "switch on the stove"
+   ],
+   "libero_pro_kept": [
+    "turn the stove on",
+    "ignite the stove"
+   ],
+   "repeat": 108,
+   "share_libero_pro": 0.4988
+  }
+ }
+}
