@@ -22,6 +22,10 @@ released checkpoint ran the pilot episodes under paraphrase_main, whose weights 
 Added on 2026-11-30, after the results above were known: both arms also run plans/bddl_wording.jsonl (250 episodes, the
 wording inside the LIBERO task files), a rewording from another source than the training pool. Its three comparisons form
 their own Holm family ("paired_added"), so the fixed family ("paired") does not change.
+Added on 2026-12-05, after all OpenVLA-OFT results: the same comparisons for the two pi0.5 arms (scripts/openpi_step6.py)
+with --base results/pi05/labels.csv, --arm aug=results/step6/pi05_aug/labels.csv, --arm ctrl=results/step6/pi05_ctrl/labels.csv
+and --out results/step6/compare_pi05.json. These arms ran only the pilot and the task-file wording, so each Holm family
+holds the three comparisons of one plan.
 """
 
 from __future__ import annotations
@@ -100,12 +104,13 @@ def main() -> None:
     parser.add_argument("--base", required=True, help="labels.csv of the released checkpoint (results/oft_goal)")
     parser.add_argument("--arm", action="append", required=True, help="name=labels.csv, once per arm")
     parser.add_argument("--out", required=True)
+    parser.add_argument("--main", default="aug,ctrl", help="the two arms compared head to head (added 2026-12-02 for the mix arm)")
     args = parser.parse_args()
     arms = {}
     for item in args.arm:
         name, path = item.split("=", 1)
         arms[name] = analysis.read_rows(path)
-    result = compare(analysis.read_rows(args.base), arms)
+    result = compare(analysis.read_rows(args.base), arms, main=tuple(args.main.split(",")))
     os.makedirs(os.path.dirname(os.path.abspath(args.out)), exist_ok=True)
     with open(args.out, "w") as f:
         json.dump(result, f, indent=2)

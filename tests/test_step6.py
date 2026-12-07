@@ -133,5 +133,5 @@ def test_step6_tables_from_compare(tmp_path):
     tables.ROOT = str(tmp_path)
     tables.step6_table(str(tmp_path))
     text = (tmp_path / "step6.tex").read_text()
-    assert "Augmentation (paraphrases) & 100.0 [75.8, 100.0] & 91.7" in text and text.count("\\\\") == 5
+    assert "Paraphrase augmentation & 100.0 [75.8, 100.0] & 91.7" in text and text.count("\\\\") == 5
     assert "augmentation vs control" in (tmp_path / "step6_paired.tex").read_text()

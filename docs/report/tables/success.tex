@@ -2,17 +2,15 @@
 \toprule
  & \multicolumn{3}{c}{OpenVLA-OFT} & \multicolumn{3}{c}{$\pi_{0.5}$} \\
 \cmidrule(lr){2-4}\cmidrule(lr){5-7}
-Condition & $n$ & Success & Weighted & $n$ & Success & Weighted \\
+Condition & Episodes & Success (\%) & Weighted success (\%) & Episodes & Success (\%) & Weighted success (\%) \\
 \midrule
 Training instruction & 500 & 94.8 [92.5, 96.4] &  & 500 & 97.6 [95.9, 98.6] &  \\
-Paraphrase & 1288 & 65.1 [62.5, 67.7] & 64.6 [62.1, 67.1] & 1288 & 73.1 [70.6, 75.4] & 72.8 [70.5, 75.0] \\
-Paraphrase, fourth per stratum & 429 & 63.2 [58.5, 67.6] & 62.9 [58.5, 67.3] & 429 & 74.6 [70.3, 78.5] & 74.6 [70.5, 78.4] \\
-Paraphrase, initial state 0 & 430 & 60.5 [55.8, 65.0] & 59.9 [55.7, 64.0] & 430 & 70.9 [66.5, 75.0] & 70.6 [66.3, 74.5] \\
-Nearest training instruction & 1288 & 81.9 [79.7, 83.9] & 81.7 [79.8, 83.7] & 1288 & 83.0 [80.8, 84.9] & 82.8 [80.9, 84.7] \\
-Capitalized first letter &  & not run &  & 500 & 97.0 [95.1, 98.2] &  \\
-Task-file wording & 250 & 68.4 [62.4, 73.8] &  & 250 & 86.8 [82.0, 90.4] &  \\
+Paraphrase: main set & 1288 & 65.1 [62.5, 67.7] & 64.6 [62.1, 67.1] & 1288 & 73.1 [70.6, 75.4] & 72.8 [70.5, 75.0] \\
+Paraphrase: extension set (fourth per stratum) & 429 & 63.2 [58.5, 67.6] & 62.9 [58.5, 67.3] & 429 & 74.6 [70.3, 78.5] & 74.6 [70.5, 78.4] \\
+Paraphrase: initial state 0 & 430 & 60.5 [55.8, 65.0] & 59.9 [55.7, 64.0] & 430 & 70.9 [66.5, 75.0] & 70.6 [66.3, 74.5] \\
+Nearest-instruction lookup & 1288 & 81.9 [79.7, 83.9] & 81.7 [79.8, 83.7] & 1288 & 83.0 [80.8, 84.9] & 82.8 [80.9, 84.7] \\
+Training instruction: first letter capitalized &  & Not run &  & 500 & 97.0 [95.1, 98.2] &  \\
+Task-file instructions & 250 & 68.4 [62.4, 73.8] &  & 250 & 86.8 [82.0, 90.4] &  \\
 Another task's instruction & 500 & 96.6 [94.6, 97.9] &  & 500 & 97.4 [95.6, 98.5] &  \\
-\midrule
-Published~\cite{kim2026liberopara} & & 97.9 & 64.7 & & 97.6 & 71.4 \\
 \bottomrule
 \end{tabular}

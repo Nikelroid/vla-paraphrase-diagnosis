@@ -65,6 +65,15 @@ def main() -> None:
     rlds_datasets.RLDSBatchTransform.__call__ = call
     atexit.register(lambda: print("instruction swaps: %s (p = %s, seed %d)" % (dict(counts), args.p, args.seed), flush=True))
     print("paraphrase pool: %d sentences for %d instructions, p = %s" % (sum(len(v) for v in pool.values()), len(pool), args.p), flush=True)
+    if os.environ.get("VD_BF16_ANY_GPU") == "1":
+        # Added 2026-12-02: the trainer's bfloat16 autocast refuses GPUs without native bfloat16 (V100, smoke job
+        # 15054906). PyTorch still runs bfloat16 kernels there, more slowly, as our V100 evaluations do. With this
+        # variable set, the check passes, so the same recipe can run on a V100 when no L40S or A40 is free.
+        import torch
+
+        if not torch.cuda.is_bf16_supported():
+            torch.cuda.is_bf16_supported = lambda *a, **k: True
+            print("bfloat16 autocast allowed on %s, which has no native bfloat16" % torch.cuda.get_device_name(0), flush=True)
     sys.argv = [args.trainer] + rest
     runpy.run_path(args.trainer, run_name="__main__")
 

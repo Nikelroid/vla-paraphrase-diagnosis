@@ -20,12 +20,12 @@ from collections import Counter
 
 from vladiag.records import read_plan
 from vladiag.stats import wilson
+from vladiag.tasks import TASKS
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RUNS = (("oft_goal", "OpenVLA-OFT"), ("pi05", "$\\pi_{0.5}$"))
-PUBLISHED = {"oft_goal": {"canonical": 97.9, "paraphrase": 64.7}, "pi05": {"canonical": 97.6, "paraphrase": 71.4}}
-NAMES = {"canonical": "Training instruction", "paraphrase": "Paraphrase", "paraphrase_ext": "Paraphrase, fourth per stratum", "replication": "Paraphrase, initial state 0",
-         "canonicalized": "Nearest training instruction", "case": "Capitalized first letter", "bddl_wording": "Task-file wording",
+NAMES = {"canonical": "Training instruction", "paraphrase": "Paraphrase: main set", "paraphrase_ext": "Paraphrase: extension set (fourth per stratum)", "replication": "Paraphrase: initial state 0",
+         "canonicalized": "Nearest-instruction lookup", "case": "Training instruction: first letter capitalized", "bddl_wording": "Task-file instructions",
          "counterfactual": "Another task's instruction", "empty": "Empty prompt", "nonce": "Nonsense prompt"}  # fmt: skip
 
 
@@ -59,26 +59,25 @@ def success_table(out):
     lines = ["\\begin{tabular}{lrllrll}", "\\toprule",
              " & \\multicolumn{3}{c}{OpenVLA-OFT} & \\multicolumn{3}{c}{$\\pi_{0.5}$} \\\\",
              "\\cmidrule(lr){2-4}\\cmidrule(lr){5-7}",
-             "Condition & $n$ & Success & Weighted & $n$ & Success & Weighted \\\\", "\\midrule"]  # fmt: skip
+             "Condition & Episodes & Success (\\%) & Weighted success (\\%) & Episodes & Success (\\%) & Weighted success (\\%) \\\\", "\\midrule"]  # fmt: skip
     for cond in order:
         cells = [NAMES[cond]]
         for run, _ in RUNS:
             r = succ[run].get(cond)
             if r is None:
-                cells += ["", "not run", ""]
+                cells += ["", "Not run", ""]
                 continue
             n, k = int(r["n"]), int(r["successes"])
             weighted = cond in ("paraphrase", "paraphrase_ext", "replication", "canonicalized")
             cells += ["%d" % n, rate_ci(k, n), "%s %s" % (pct(float(r["weighted_rate"])), ci(float(r["weighted_lo"]), float(r["weighted_hi"]))) if weighted else ""]
         lines.append(" & ".join(cells) + " \\\\")
-    lines += ["\\midrule", "Published~\\cite{kim2026liberopara} & & %s & %s & & %s & %s \\\\" % (
-        PUBLISHED["oft_goal"]["canonical"], PUBLISHED["oft_goal"]["paraphrase"], PUBLISHED["pi05"]["canonical"], PUBLISHED["pi05"]["paraphrase"]),
-        "\\bottomrule", "\\end{tabular}"]  # fmt: skip
+    lines += ["\\bottomrule", "\\end{tabular}"]  # the published rates are in the note under the table
     write(out, "success.tex", lines)
 
 
 def labels_table(out):
-    lines = ["\\begin{tabular}{llrrrrrr}", "\\toprule", "Model & Condition & $n$ & A or G & B & C or T & D & U \\\\", "\\midrule"]
+    lines = ["\\begin{tabular}{llrrrrrr}", "\\toprule", " & & & A or G: & B: wrong & C or T: contact & D: no & U: tied \\\\",
+             "Model & Condition and denominator & Episodes & task completed & object or drawer & without completion & sustained contact & first contact \\\\", "\\midrule"]
     for gi, (run, model) in enumerate(RUNS):
         shares = read_csv("results", run, "shares.csv")
         for cond in ("canonical", "paraphrase", "paraphrase_ext", "canonicalized", "empty", "nonce"):
@@ -94,7 +93,8 @@ def labels_table(out):
                 k = sum(int(h["count"]) for h in hit)
                 return "%d (%s)" % (k, pct(k / n)) if n else "0"
 
-            name = NAMES[cond] + (", failures" if cond in ("canonical", "paraphrase", "paraphrase_ext", "canonicalized") else "")
+            name = {"paraphrase": "Paraphrase, main set", "paraphrase_ext": "Paraphrase, extension set"}.get(cond, NAMES[cond])
+            name += ": all episodes" if cond in ("empty", "nonce") else ": failed episodes"
             lines.append("%s & %s & %d & %s & %s & %s & %s & %s \\\\" % (model if cond == "canonical" else "", name, n, cell("A", "G"), cell("B"), cell("C", "T"), cell("D"), cell("U")))
         if gi == 0:
             lines.append("\\midrule")
@@ -104,15 +104,15 @@ def labels_table(out):
 
 def axis_table(out):
     groups = (("Action words only", lambda r: r["axis"] == "act"), ("Object words only", lambda r: r["axis"] == "obj"),
-              ("Both", lambda r: r["axis"] == "comp"), ("Objects: words added or deleted", lambda r: r["obj_type"] == "addition_deletion"),
-              ("Objects: contextual synonym", lambda r: r["obj_type"] == "same_polarity_contextual"),
-              ("Objects: habitual synonym", lambda r: r["obj_type"] == "same_polarity_habitual"),
-              ("Actions: lexical", lambda r: r["act_category"] == "lexical"), ("Actions: pragmatic", lambda r: r["act_category"] == "pragmatical"),
-              ("Actions: structural", lambda r: r["act_category"] == "structural"))  # fmt: skip
+              ("Both action and object words", lambda r: r["axis"] == "comp"), ("Object wording: words added or deleted", lambda r: r["obj_type"] == "addition_deletion"),
+              ("Object wording: contextual synonym", lambda r: r["obj_type"] == "same_polarity_contextual"),
+              ("Object wording: habitual synonym", lambda r: r["obj_type"] == "same_polarity_habitual"),
+              ("Action wording: lexical", lambda r: r["act_category"] == "lexical"), ("Action wording: pragmatic", lambda r: r["act_category"] == "pragmatical"),
+              ("Action wording: structural", lambda r: r["act_category"] == "structural"))  # fmt: skip
     rows = {run: [r for r in read_csv("results", run, "labels.csv") if r["condition"] == "paraphrase"] for run, _ in RUNS}
     lines = ["\\begin{tabular}{lrllll}", "\\toprule",
              " & & \\multicolumn{2}{c}{OpenVLA-OFT} & \\multicolumn{2}{c}{$\\pi_{0.5}$} \\\\",
-             "\\cmidrule(lr){3-4}\\cmidrule(lr){5-6}", "Paraphrase type & $n$ & Success & A among failures & Success & A among failures \\\\", "\\midrule"]  # fmt: skip
+             "\\cmidrule(lr){3-4}\\cmidrule(lr){5-6}", "Rewording type & Episodes & Success (\\%) & A failures / all failures & Success (\\%) & A failures / all failures \\\\", "\\midrule"]  # fmt: skip
     for i, (name, test) in enumerate(groups):
         cells = [name]
         for j, (run, _) in enumerate(RUNS):
@@ -129,7 +129,7 @@ def axis_table(out):
 
 
 def traj_table(out):
-    lines = ["\\begin{tabular}{llrrrrrr}", "\\toprule", "Model & Trajectory class & A & B & C & D & U & All \\\\", "\\midrule"]
+    lines = ["\\begin{tabular}{llrrrrrr}", "\\toprule", "Model & Trajectory class & A & B & C & D & U & Total failures \\\\", "\\midrule"]
     names = (("near", "Near-GT"), ("cross", "Cross-NearGT"), ("far", "Far-GT"))
     for gi, (run, model) in enumerate(RUNS):
         with open(os.path.join(ROOT, "results", run, "traj_vs_state.json")) as f:
@@ -149,10 +149,11 @@ def lookup_table(out):
         fields = dict(part.split("=") for part in s.note.split(";"))
         note[s.source_pid] = (int(fields["retrieved"]), fields["correct"] == "1")
     retrieval = json.load(open(os.path.join(ROOT, "results", "retrieval", "all-mpnet-base-v2", "report.json")))
-    lines = ["\\begin{tabular}{llrlrrrrr}", "\\toprule", "Model & Lookup & $n$ & Success & A & B & C & D & Did retrieved task \\\\", "\\midrule"]
+    lines = ["\\begin{tabular}{llrlrrrrr}", "\\toprule", " & & & & & & & & Retrieved task completed \\\\",
+             "Model & Retrieval & Episodes & Success (\\%) & A & B & C & D & among failures \\\\", "\\midrule"]
     for gi, (run, model) in enumerate(RUNS):
         rows = [r for r in read_csv("results", run, "labels.csv") if r["condition"] == "canonicalized"]
-        for k, (name, want) in enumerate((("right", True), ("wrong", False))):
+        for k, (name, want) in enumerate((("Correct", True), ("Incorrect", False))):
             sub = [r for r in rows if note[r["source_pid"]][1] == want]
             fails = [r for r in sub if r["code"] != "S"]
             codes = Counter(r["code"] for r in fails)
@@ -170,9 +171,10 @@ def lookup_table(out):
 def audit_table(out):
     with open(os.path.join(ROOT, "audit", "oft_goal", "audit_report.json")) as f:
         report = json.load(f)
-    names = (("success/focus", "Checker success, task 1"), ("success/other", "Checker success, other tasks"),
-             ("failure/focus", "Checker failure, task 1"), ("failure/other", "Checker failure, other tasks"))  # fmt: skip
-    lines = ["\\begin{tabular}{lrrrrr}", "\\toprule", "Stratum & Episodes & Labeled & Human yes & Errors & 95\\% upper bound \\\\", "\\midrule"]
+    names = (("success/focus", "Checker success: task 1"), ("success/other", "Checker success: other tasks"),
+             ("failure/focus", "Checker failure: task 1"), ("failure/other", "Checker failure: other tasks"))  # fmt: skip
+    lines = ["\\begin{tabular}{lrrrrr}", "\\toprule", " & Eligible & Audited & Human success & & Upper 95\\% bound on \\\\",
+             "Sampling stratum & episodes & clips & labels & Disagreements & disagreement rate (\\%) \\\\", "\\midrule"]
     for key, name in names:
         s = report["strata"][key]
         lines.append("%s & %d & %d & %d & %d & %s \\\\" % (name, s["population"], s["labeled"], s["human_yes"], s["checker_errors"], pct(s["hi"])))
@@ -181,17 +183,18 @@ def audit_table(out):
 
 
 def paired_table(out):
-    names = {"canonical_vs_paraphrase": "Training instr. vs paraphrase", "canonical_vs_canonicalized": "Training instr. vs nearest instr.",
-             "canonicalized_vs_paraphrase": "Nearest instr. vs paraphrase", "canonical_vs_case": "Training instr. vs capitalized",
-             "canonical_vs_bddl_wording": "Training instr. vs task-file wording", "canonical_vs_replication": "Training instr. vs state-0 paraphrase",
-             "canonical_vs_paraphrase_ext": "Training instr. vs fourth paraphrase"}  # fmt: skip
-    lines = ["\\begin{tabular}{llrrrll}", "\\toprule", "Model & Comparison & Pairs & Keys & Only first / second & Difference [key CI] & Holm $p$ \\\\", "\\midrule"]
+    names = {"canonical_vs_paraphrase": "Training instruction vs paraphrase", "canonical_vs_canonicalized": "Training instruction vs nearest-instruction lookup",
+             "canonicalized_vs_paraphrase": "Nearest-instruction lookup vs paraphrase", "canonical_vs_case": "Training instruction vs first-letter-capitalized instruction",
+             "canonical_vs_bddl_wording": "Training instruction vs task-file instructions", "canonical_vs_replication": "Training instruction vs initial-state-0 paraphrase",
+             "canonical_vs_paraphrase_ext": "Training instruction vs extension paraphrase"}  # fmt: skip
+    lines = ["\\begin{tabular}{llrrrll}", "\\toprule", " & & Episode & Distinct & Success in first & Difference in & Holm- \\\\",
+             "Model & Comparison: first vs second & pairs & keys & only / second only & percentage points [95\\% CI] & adjusted $p$ \\\\", "\\midrule"]
     for gi, (run, model) in enumerate(RUNS):
         with open(os.path.join(ROOT, "results", run, "paired.json")) as f:
             paired = json.load(f)
         for k, name in enumerate(n for n in names if n in paired):
             t = paired[name]
-            diff = "%s %s" % (pct(t["diff_a_minus_b"]), ci(t["diff_lo"], t["diff_hi"]) if t["diff_lo"] is not None else "(one key per task)")
+            diff = pct(t["diff_a_minus_b"]) + (" " + ci(t["diff_lo"], t["diff_hi"]) if t["diff_lo"] is not None else "; one key per task")
             lines.append("%s & %s & %d & %d & %d / %d & %s & %.2g \\\\" % (model if k == 0 else "", names[name], t["n"], t["keys"], t["only_a"], t["only_b"], diff, t["p_holm"]))
         if gi == 0:
             lines.append("\\midrule")
@@ -199,15 +202,49 @@ def paired_table(out):
     write(out, "paired.tex", lines)
 
 
-STEP6_MODELS = (("base", "Released checkpoint"), ("ctrl", "Control (training instructions)"), ("aug", "Augmentation (paraphrases)"))
-STEP6_PAIRS = {"aug:paraphrase_vs_ctrl:paraphrase": "Paraphrase: augmentation vs control", "aug:paraphrase_vs_base:paraphrase": "Paraphrase: augmentation vs released",
-               "ctrl:paraphrase_vs_base:paraphrase": "Paraphrase: control vs released",
-               "aug:paraphrase_ext_vs_ctrl:paraphrase_ext": "Paraphrase ext.: augmentation vs control", "aug:paraphrase_ext_vs_base:paraphrase_ext": "Paraphrase ext.: augmentation vs released",
-               "ctrl:paraphrase_ext_vs_base:paraphrase_ext": "Paraphrase ext.: control vs released", "aug:canonical_vs_ctrl:canonical": "Training instr.: augmentation vs control",
-               "aug:canonical_vs_base:canonical": "Training instr.: augmentation vs released", "ctrl:canonical_vs_base:canonical": "Training instr.: control vs released"}  # fmt: skip
+STEP6_MODELS = (("base", "Released checkpoint"), ("ctrl", "Control, trained on training instructions"), ("aug", "Paraphrase augmentation"))
+STEP6_PAIRS = {"aug:paraphrase_vs_ctrl:paraphrase": "Pilot paraphrases: augmentation vs control", "aug:paraphrase_vs_base:paraphrase": "Pilot paraphrases: augmentation vs released",
+               "ctrl:paraphrase_vs_base:paraphrase": "Pilot paraphrases: control vs released",
+               "aug:paraphrase_ext_vs_ctrl:paraphrase_ext": "Extension paraphrases: augmentation vs control", "aug:paraphrase_ext_vs_base:paraphrase_ext": "Extension paraphrases: augmentation vs released",
+               "ctrl:paraphrase_ext_vs_base:paraphrase_ext": "Extension paraphrases: control vs released", "aug:canonical_vs_ctrl:canonical": "Training instructions: augmentation vs control",
+               "aug:canonical_vs_base:canonical": "Training instructions: augmentation vs released", "ctrl:canonical_vs_base:canonical": "Training instructions: control vs released"}  # fmt: skip
 # added after the step 6 results were known, with its own Holm family (scripts/step6_compare.py, "paired_added")
-STEP6_ADDED = {"aug:bddl_wording_vs_ctrl:bddl_wording": "Task-file wording: augmentation vs control", "aug:bddl_wording_vs_base:bddl_wording": "Task-file wording: augmentation vs released",
-               "ctrl:bddl_wording_vs_base:bddl_wording": "Task-file wording: control vs released"}  # fmt: skip
+STEP6_ADDED = {"aug:bddl_wording_vs_ctrl:bddl_wording": "Task-file instructions: augmentation vs control", "aug:bddl_wording_vs_base:bddl_wording": "Task-file instructions: augmentation vs released",
+               "ctrl:bddl_wording_vs_base:bddl_wording": "Task-file instructions: control vs released"}  # fmt: skip
+
+
+# the mix arm (added 2026-12-03 after all step 6 results, results/step6/compare_mix.json)
+MIX_PAIRS = {"mix:paraphrase_vs_aug:paraphrase": "Pilot paraphrases: mixed-source vs augmentation", "mix:paraphrase_vs_base:paraphrase": "Pilot paraphrases: mixed-source vs released",
+             "mix:canonical_vs_aug:canonical": "Training instructions: mixed-source vs augmentation", "mix:canonical_vs_base:canonical": "Training instructions: mixed-source vs released"}  # fmt: skip
+MIX_ADDED = {"mix:bddl_wording_vs_aug:bddl_wording": "Task-file instructions: mixed-source vs augmentation", "mix:bddl_wording_vs_base:bddl_wording": "Task-file instructions: mixed-source vs released"}  # fmt: skip
+
+
+def load_json(*parts):
+    path = os.path.join(ROOT, *parts)
+    if not os.path.exists(path):
+        return None
+    with open(path) as f:
+        return json.load(f)
+
+
+def step6_cells(res, model, name, canonical, ext, bddl):
+    """One row of a step 6 table: success per condition, the weighted pilot rate and the pilot failure labels A to D and U."""
+    succ = {s["condition"]: s for s in res["success"]}
+    c, p = succ.get(model + ":canonical"), succ.get(model + ":paraphrase")
+    shares = {s["code"]: s for s in res["shares"].get(model + ":paraphrase", [])}
+    cells = [name]
+    if canonical:
+        cells.append(rate_ci(int(c["successes"]), int(c["n"])) if c else "Not run")
+    cells.append(rate_ci(int(p["successes"]), int(p["n"])) if p else "")
+    cells.append("%s %s" % (pct(p["weighted_rate"]), ci(p["weighted_lo"], p["weighted_hi"])) if p else "")
+    cells += ["%d" % int(shares[k]["count"]) if k in shares else "" for k in ("A", "B", "C", "D", "U")]
+    if ext:
+        e = succ.get(model + ":paraphrase_ext")
+        cells += [rate_ci(int(e["successes"]), int(e["n"])) if e else "Not run", "%s %s" % (pct(e["weighted_rate"]), ci(e["weighted_lo"], e["weighted_hi"])) if e else "Not run"]
+    if bddl:
+        w = succ.get(model + ":bddl_wording")
+        cells.append(rate_ci(int(w["successes"]), int(w["n"])) if w else "Not run")
+    return cells
 
 
 def step6_table(out):
@@ -221,41 +258,85 @@ def step6_table(out):
     succ = {s["condition"]: s for s in res["success"]}
     ext = any(k.endswith(":paraphrase_ext") for k in succ)  # the second held-out set (plans/paraphrase_ext.jsonl)
     bddl = any(k.endswith(":bddl_wording") for k in succ)  # added later: the wording inside the LIBERO task files
-    lines = ["\\begin{tabular}{lllrrrrr%s%s}" % ("ll" if ext else "", "l" if bddl else ""), "\\toprule",
-             " & Training instr. & \\multicolumn{6}{c}{Paraphrase pilot}%s%s \\\\" % (" & \\multicolumn{2}{c}{Paraphrase ext.}" if ext else "", " & Task-file wording" if bddl else ""),
-             "\\cmidrule(lr){3-8}" + ("\\cmidrule(lr){9-10}" if ext else ""),
-             "Model & Success & Success & Weighted & A & B & C & D%s%s \\\\" % (" & Success & Weighted" if ext else "", " & Success" if bddl else ""), "\\midrule"]  # fmt: skip
-    for model, name in STEP6_MODELS:
-        c, p = succ.get(model + ":canonical"), succ.get(model + ":paraphrase")
-        shares = {s["code"]: s for s in res["shares"].get(model + ":paraphrase", [])}
-        cells = [name, rate_ci(int(c["successes"]), int(c["n"])) if c else "", rate_ci(int(p["successes"]), int(p["n"])) if p else ""]
-        cells.append("%s %s" % (pct(p["weighted_rate"]), ci(p["weighted_lo"], p["weighted_hi"])) if p else "")
-        cells += ["%d" % int(shares[k]["count"]) if k in shares else "" for k in ("A", "B", "C", "D")]
-        if ext:
-            e = succ.get(model + ":paraphrase_ext")
-            cells += [rate_ci(int(e["successes"]), int(e["n"])) if e else "", "%s %s" % (pct(e["weighted_rate"]), ci(e["weighted_lo"], e["weighted_hi"])) if e else ""]
-        if bddl:
-            w = succ.get(model + ":bddl_wording")
-            cells.append(rate_ci(int(w["successes"]), int(w["n"])) if w else "")
-        lines.append(" & ".join(cells) + " \\\\")
+    lines = ["\\begin{tabular}{lllrrrrrr%s%s}" % ("ll" if ext else "", "l" if bddl else ""), "\\toprule",
+             " & Training instructions & \\multicolumn{7}{c}{Pilot}%s%s \\\\" % (" & \\multicolumn{2}{c}{Extension}" if ext else "", " & Task-file instructions" if bddl else ""),
+             "\\cmidrule(lr){3-9}" + ("\\cmidrule(lr){10-11}" if ext else ""),
+             "Model and training arm & Success (\\%%) & Success (\\%%) & Weighted success (\\%%) & A & B & C & D & U%s%s \\\\" % (" & Success (\\%) & Weighted success (\\%)" if ext else "", " & Success (\\%)" if bddl else ""), "\\midrule"]  # fmt: skip
+    rows = [(res, model, name) for model, name in STEP6_MODELS]
+    mix = load_json("results", "step6", "compare_mix.json")  # added 2026-12-05: the mix arm (trained 2026-12-03), its own file
+    if mix is not None:
+        rows.append((mix, "mix", "Mixed-source augmentation, adding LIBERO-PRO"))
+    pi05 = load_json("results", "step6", "compare_pi05.json")  # added 2026-12-05: the same two arms for pi0.5, its own file
+    ncol = 9 + 2 * ext + bddl
+    if pi05 is not None:
+        lines.append("\\multicolumn{%d}{l}{OpenVLA-OFT} \\\\" % ncol)
+    for r, model, name in rows:
+        lines.append(" & ".join(step6_cells(r, model, name, canonical=True, ext=ext, bddl=bddl)) + " \\\\")
+    if pi05 is not None:
+        lines += ["\\midrule", "\\multicolumn{%d}{l}{$\\pi_{0.5}$} \\\\" % ncol]
+        # the released pi0.5 ran the training instructions and the extension set in the main evaluation
+        main = [s for s in read_csv("results", "pi05", "success.csv") if s["condition"] in ("canonical", "paraphrase_ext")]
+        known = {s["condition"] for s in pi05["success"]}
+        pi05["success"] += [dict(s, condition="base:" + s["condition"], **{k: float(s[k]) for k in ("weighted_rate", "weighted_lo", "weighted_hi")}) for s in main if "base:" + s["condition"] not in known]
+        for model, name in STEP6_MODELS:
+            lines.append(" & ".join(step6_cells(pi05, model, name, canonical=True, ext=ext, bddl=bddl)) + " \\\\")
     lines += ["\\bottomrule", "\\end{tabular}"]
     write(out, "step6.tex", lines)
-    lines = ["\\begin{tabular}{lrrlll}", "\\toprule", "Comparison & Pairs & Keys & Only first / second & Difference [key CI] & Holm $p$ \\\\", "\\midrule"]
+    lines = ["\\begin{tabular}{lrrlll}", "\\toprule", " & Episode & Distinct & Success in first & Difference in & Holm- \\\\",
+             "Evaluation set and comparison: first vs second & pairs & keys & only / second only & percentage points [95\\% CI] & adjusted $p$ \\\\", "\\midrule",
+             "\\multicolumn{6}{l}{OpenVLA-OFT: nine comparisons specified after the main results but before these runs; one Holm correction across all nine.} \\\\"]
     for key, name in STEP6_PAIRS.items():
         t = res["paired"].get(key)
-        if t is None:
-            continue
-        diff = "%s %s" % (pct(t["diff_a_minus_b"]), ci(t["diff_lo"], t["diff_hi"]) if t["diff_lo"] is not None else "")
-        lines.append("%s & %d & %d & %d / %d & %s & %.2g \\\\" % (name, t["n"], t["keys"], t["only_a"], t["only_b"], diff, t["p_holm"]))
+        if t is not None:
+            lines.append(paired_line(name, t))
     added = [(k, n) for k, n in STEP6_ADDED.items() if k in res.get("paired_added", {})]
     if added:
-        lines += ["\\midrule", "\\multicolumn{6}{l}{Added after the results above, with its own Holm correction:} \\\\"]
+        lines += ["\\midrule", "\\multicolumn{6}{l}{OpenVLA-OFT: task-file comparisons added after the results above; a separate Holm correction across these three comparisons.} \\\\"]
     for key, name in added:
-        t = res["paired_added"][key]
-        diff = "%s %s" % (pct(t["diff_a_minus_b"]), ci(t["diff_lo"], t["diff_hi"]) if t["diff_lo"] is not None else "")
-        lines.append("%s & %d & %d & %d / %d & %s & %.2g \\\\" % (name, t["n"], t["keys"], t["only_a"], t["only_b"], diff, t["p_holm"]))
+        lines.append(paired_line(name, res["paired_added"][key]))
+    if mix is not None:
+        lines += ["\\midrule", "\\multicolumn{6}{l}{OpenVLA-OFT: mixed-source comparisons added afterward; separate Holm corrections for families of eight and four tests, six of them shown.} \\\\"]
+        for fam, pairs in (("paired", MIX_PAIRS), ("paired_added", MIX_ADDED)):
+            for key, name in pairs.items():
+                if key in mix.get(fam, {}):
+                    lines.append(paired_line(name, mix[fam][key]))
+    if pi05 is not None:
+        lines += ["\\midrule", "\\multicolumn{6}{l}{$\\pi_{0.5}$: comparisons added after all OpenVLA-OFT results; a separate Holm correction across the three comparisons within each evaluation set.} \\\\"]
+        for fam, pairs in (("paired", STEP6_PAIRS), ("paired_added", STEP6_ADDED)):
+            for key, name in pairs.items():
+                if key in pi05.get(fam, {}):
+                    lines.append(paired_line(name, pi05[fam][key]))
     lines += ["\\bottomrule", "\\end{tabular}"]
     write(out, "step6_paired.tex", lines)
+
+
+def task_table(out):
+    """Success by task for the released checkpoints, and how often the lookup retrieves the correct instruction."""
+    conditions, models = ("canonical", "paraphrase", "canonicalized"), ("oft_goal", "pi05")
+    rows = {m: [r for r in read_csv("results", m, "labels.csv") if r["condition"] in conditions] for m in models}
+    with open(os.path.join(ROOT, "plans", "canonicalized_main.jsonl")) as f:
+        plan = [json.loads(line) for line in f]
+    names = {t.eval_id: t.instruction for t in TASKS}
+    right = {t: [p["instruction"] == names[t] for p in plan if p["ref_task"] == t] for t in names}
+    rate = {}
+    for m in models:
+        for c in conditions:
+            for t in names:
+                wins = [r["success"] in ("1", "True") for r in rows[m] if r["condition"] == c and r["ref_task"] == str(t)]
+                rate[m, c, t] = 100 * sum(wins) / len(wins)
+    lines = ["\\begin{tabular}{rlrrrrrrr}", "\\toprule", " & & & \\multicolumn{3}{c}{OpenVLA-OFT} & \\multicolumn{3}{c}{$\\pi_{0.5}$} \\\\", "\\cmidrule(lr){4-6} \\cmidrule(lr){7-9}",
+             "Task & Training instruction & Correct retrieval & Training & Paraphrase & Lookup & Training & Paraphrase & Lookup \\\\", "\\midrule"]  # fmt: skip
+    for t in sorted(names):
+        cells = ["%.1f" % rate[m, c, t] for m in models for c in conditions]
+        lines.append("%d & %s & %.1f & %s \\\\" % (t, names[t], 100 * sum(right[t]) / len(right[t]), " & ".join(cells)))
+    means = ["%.1f" % (sum(rate[m, c, t] for t in names) / len(names)) for m in models for c in conditions]
+    lines += ["\\midrule", " & Average over tasks & %.1f & %s \\\\" % (sum(100 * sum(v) / len(v) for v in right.values()) / len(right), " & ".join(means)), "\\bottomrule", "\\end{tabular}"]
+    write(out, "tasks.tex", lines)
+
+
+def paired_line(name, t):
+    diff = "%s %s" % (pct(t["diff_a_minus_b"]), ci(t["diff_lo"], t["diff_hi"]) if t["diff_lo"] is not None else "")
+    return "%s & %d & %d & %d / %d & %s & %.2g \\\\" % (name, t["n"], t["keys"], t["only_a"], t["only_b"], diff, t["p_holm"])
 
 
 def main() -> None:
@@ -263,7 +344,7 @@ def main() -> None:
     parser.add_argument("--out", default=os.path.join(ROOT, "docs", "report", "tables"))
     args = parser.parse_args()
     os.makedirs(args.out, exist_ok=True)
-    for build in (success_table, labels_table, axis_table, traj_table, lookup_table, audit_table, paired_table, step6_table):
+    for build in (success_table, labels_table, axis_table, traj_table, lookup_table, audit_table, paired_table, step6_table, task_table):
         build(args.out)
 
 

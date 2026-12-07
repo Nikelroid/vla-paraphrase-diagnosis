@@ -1,20 +1,38 @@
 \begin{tabular}{lrrlll}
 \toprule
-Comparison & Pairs & Keys & Only first / second & Difference [key CI] & Holm $p$ \\
+ & Episode & Distinct & Success in first & Difference in & Holm- \\
+Evaluation set and comparison: first vs second & pairs & keys & only / second only & percentage points [95\% CI] & adjusted $p$ \\
 \midrule
-Paraphrase: augmentation vs control & 430 & 430 & 111 / 14 & 22.6 [17.9, 27.0] & 5.9e-19 \\
-Paraphrase: augmentation vs released & 430 & 430 & 116 / 17 & 23.0 [18.4, 27.4] & 2.1e-18 \\
-Paraphrase: control vs released & 430 & 430 & 16 / 14 & 0.5 [-1.9, 3.0] & 0.86 \\
-Paraphrase ext.: augmentation vs control & 429 & 429 & 120 / 19 & 23.5 [19.1, 28.2] & 2.8e-18 \\
-Paraphrase ext.: augmentation vs released & 429 & 429 & 113 / 22 & 21.2 [16.8, 25.9] & 3.7e-15 \\
-Paraphrase ext.: control vs released & 429 & 429 & 18 / 28 & -2.3 [-5.6, 0.7] & 0.74 \\
-Training instr.: augmentation vs control & 500 & 500 & 7 / 13 & -1.2 [-3.0, 0.6] & 0.79 \\
-Training instr.: augmentation vs released & 500 & 500 & 20 / 14 & 1.2 [-1.0, 3.4] & 0.79 \\
-Training instr.: control vs released & 500 & 500 & 21 / 9 & 2.4 [0.4, 4.6] & 0.21 \\
+\multicolumn{6}{l}{OpenVLA-OFT: nine comparisons specified after the main results but before these runs; one Holm correction across all nine.} \\
+Pilot paraphrases: augmentation vs control & 430 & 430 & 111 / 14 & 22.6 [17.9, 27.0] & 5.9e-19 \\
+Pilot paraphrases: augmentation vs released & 430 & 430 & 116 / 17 & 23.0 [18.4, 27.4] & 2.1e-18 \\
+Pilot paraphrases: control vs released & 430 & 430 & 16 / 14 & 0.5 [-1.9, 3.0] & 0.86 \\
+Extension paraphrases: augmentation vs control & 429 & 429 & 120 / 19 & 23.5 [19.1, 28.2] & 2.8e-18 \\
+Extension paraphrases: augmentation vs released & 429 & 429 & 113 / 22 & 21.2 [16.8, 25.9] & 3.7e-15 \\
+Extension paraphrases: control vs released & 429 & 429 & 18 / 28 & -2.3 [-5.6, 0.7] & 0.74 \\
+Training instructions: augmentation vs control & 500 & 500 & 7 / 13 & -1.2 [-3.0, 0.6] & 0.79 \\
+Training instructions: augmentation vs released & 500 & 500 & 20 / 14 & 1.2 [-1.0, 3.4] & 0.79 \\
+Training instructions: control vs released & 500 & 500 & 21 / 9 & 2.4 [0.4, 4.6] & 0.21 \\
 \midrule
-\multicolumn{6}{l}{Added after the results above, with its own Holm correction:} \\
-Task-file wording: augmentation vs control & 250 & 250 & 28 / 12 & 6.4 [2.4, 10.8] & 0.05 \\
-Task-file wording: augmentation vs released & 250 & 250 & 29 / 13 & 6.4 [2.0, 10.8] & 0.05 \\
-Task-file wording: control vs released & 250 & 250 & 8 / 8 & 0.0 [-3.2, 2.8] & 1 \\
+\multicolumn{6}{l}{OpenVLA-OFT: task-file comparisons added after the results above; a separate Holm correction across these three comparisons.} \\
+Task-file instructions: augmentation vs control & 250 & 250 & 28 / 12 & 6.4 [2.4, 10.8] & 0.05 \\
+Task-file instructions: augmentation vs released & 250 & 250 & 29 / 13 & 6.4 [2.0, 10.8] & 0.05 \\
+Task-file instructions: control vs released & 250 & 250 & 8 / 8 & 0.0 [-3.2, 2.8] & 1 \\
+\midrule
+\multicolumn{6}{l}{OpenVLA-OFT: mixed-source comparisons added afterward; separate Holm corrections for families of eight and four tests, six of them shown.} \\
+Pilot paraphrases: mixed-source vs augmentation & 430 & 430 & 22 / 38 & -3.7 [-7.2, -0.2] & 0.26 \\
+Pilot paraphrases: mixed-source vs released & 430 & 430 & 102 / 19 & 19.3 [14.9, 23.5] & 4.5e-14 \\
+Training instructions: mixed-source vs augmentation & 500 & 500 & 15 / 17 & -0.4 [-2.6, 1.8] & 1 \\
+Training instructions: mixed-source vs released & 500 & 500 & 19 / 15 & 0.8 [-1.6, 3.0] & 1 \\
+Task-file instructions: mixed-source vs augmentation & 250 & 250 & 8 / 14 & -2.4 [-6.0, 1.2] & 0.57 \\
+Task-file instructions: mixed-source vs released & 250 & 250 & 23 / 13 & 4.0 [-0.4, 8.0] & 0.4 \\
+\midrule
+\multicolumn{6}{l}{$\pi_{0.5}$: comparisons added after all OpenVLA-OFT results; a separate Holm correction across the three comparisons within each evaluation set.} \\
+Pilot paraphrases: augmentation vs control & 430 & 430 & 84 / 12 & 16.7 [12.6, 20.7] & 5.5e-14 \\
+Pilot paraphrases: augmentation vs released & 430 & 430 & 72 / 13 & 13.7 [10.0, 17.4] & 9.3e-11 \\
+Pilot paraphrases: control vs released & 430 & 430 & 12 / 25 & -3.0 [-5.8, -0.2] & 0.047 \\
+Task-file instructions: augmentation vs control & 250 & 250 & 36 / 9 & 10.8 [6.0, 15.6] & 0.0002 \\
+Task-file instructions: augmentation vs released & 250 & 250 & 27 / 13 & 5.6 [1.2, 10.0] & 0.038 \\
+Task-file instructions: control vs released & 250 & 250 & 7 / 20 & -5.2 [-9.2, -1.2] & 0.038 \\
 \bottomrule
 \end{tabular}

@@ -72,6 +72,14 @@ Abstracts read on 2026-11-28 and not cited, because they overlap less:
 - LIBERO-MOR (arXiv 2611.28867): 22 perturbations across five domains on LIBERO.
 - RageVLA (arXiv 2611.23517): a new policy trained with layout, scene and paraphrase augmentation, for robustness on LIBERO.
 
+Found in the check of 2026-12-05 (searches on paraphrase robustness, wrong-task failures, hidden-state probes and success-check audits; full HTML text skimmed for the first two):
+- STAGE (Jin, Liang and Shen, arXiv 2609.13458, cited in the report): a fixed-observation benchmark with target-name and relation swaps in LIBERO-style scenes. An outside VLM recovers the target in 100.0% and 95.8% of cases, but OpenVLA's actions respond in only 6.8% and 7.7% (action change above the 95th percentile of paraphrase controls). Linear classifiers on OpenVLA's action-prompt representations at layers 8, 16 and the last show that the semantics are decodable. No behavior labels of failed rollouts.
+- APT (Xu et al., arXiv 2606.12366v2): action expert pretraining for instruction generalization, evaluated on LIBERO-PRO (including the Goal suite) and LIBERO-Plus. Its real-robot appendix sorts failures of pi0.5 and APT into task identification, within-task grounding and physical execution over 10 to 20 trials; how the categories were assigned is not stated. Not cited (real robot, small counts, no labeling rule).
+- VLA-Trace (Shi et al., arXiv 2605.30117): CKA, attention knockout and rollout probes for pi0.5 and OpenVLA. Not cited.
+- Xu (arXiv 2610.06078): linear probes and RSA for physical object properties in seven VLAs, and a LIBERO case with a heavier object. Not cited.
+- Kim et al. (arXiv 2609.34684): readout accuracy can hide weak responsiveness of VLA representations. Not cited.
+- Already known: CoBoVLA, Kurihara and Sunamoto, GSR, LIBERO-MOR, IndustrialVLA-Bench, and the checker audit arXiv 2611.25179.
+
 ## Code and data
 
 | Item | Location |
@@ -90,3 +98,5 @@ Abstracts read on 2026-11-28 and not cited, because they overlap less:
 4. Precision and recall of LIBERO's success check per predicate.
 
 Checked again on 2026-11-28: all four are still open in this form. CoBoVLA and Kurihara and Sunamoto come close to item 1 (one modular model's own codes; one model on two LIBERO-Spatial tasks). CIA-SmolVLA comes close to item 3 and has not been read yet.
+
+Checked again on 2026-12-05: still open in this form. No new paper labels which task the robot completes on LIBERO-Para failures, runs a nearest-instruction lookup in closed loop on LIBERO-Para, or compares LIBERO's success check with human labels.

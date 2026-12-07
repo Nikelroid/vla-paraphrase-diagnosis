@@ -1,4 +1,4 @@
-# Diagnosing Paraphrase-Induced Failures in Vision-Language-Action Models
+# Diagnosing Failures Caused by Reworded Instructions in Vision-Language-Action Models
 
 CSCI 645 (Robot Manipulation, USC, Fall 2026) final project by Nima Kelidari.
 
@@ -11,15 +11,29 @@ VLA models lose a lot of success when a task instruction is reworded. LIBERO-Par
 3. Closed-loop success of a training-free baseline that maps each paraphrase to the nearest training instruction.
 4. Precision and recall of LIBERO's automatic success check against blind human labels.
 
-The proposal is in `docs/proposal/`, the step-by-step plan in `docs/PLAN.md`, and the evaluation protocol in `docs/PROTOCOL.md`.
+Added after the main results:
 
-## Status (2026-11-10)
+5. Success and behavior labels after training on paraphrases, compared with a matched control.
+6. Which task a linear probe reads from OpenVLA-OFT's hidden states before the first action.
 
-Setup is done and tested without the simulator. No model has been run yet.
+The report is in `docs/report/report.tex`, the evaluation protocol in `docs/PROTOCOL.md`, and every run with its numbers in `docs/LOG.md`. The proposal is in `docs/proposal/` and the original plan in `docs/PLAN.md`.
 
-- The ten LIBERO-Goal task files define the same scene, so every goal can be checked in any of the ten environments.
-- The tasks do not share saved initial states, and fixture positions are not part of the saved state, so every episode sets a fixture seed that depends only on the initial state.
-- A bag-of-words lookup already maps 84.4% of the 4,092 LIBERO-Para paraphrases to the right training instruction (`results/retrieval/hashing-bow/report.json`). The sentence encoder named in the proposal has not been run yet.
+## Main results
+
+| | OpenVLA-OFT | pi0.5 |
+|---|---|---|
+| Success with the training instructions (500 episodes) | 94.8% | 97.6% |
+| Success with paraphrases (1,288 episodes, weighted) | 64.6% | 72.8% |
+| Failed paraphrase episodes that complete another task | 264 of 449 (58.8%) | 287 of 347 (82.7%) |
+| Success with nearest-instruction lookup (1,288 episodes, weighted) | 81.7% | 82.8% |
+| Held-out paraphrases after paraphrase training, against the control (430 episodes) | 86.0% against 63.5% | 87.9% against 71.2% |
+| Task-file instructions after paraphrase training, against the control (250 episodes) | 74.8% against 68.4% | 92.4% against 81.6% |
+
+- LIBERO-Para's Far-GT class mixes failures that complete another task with failures that touch the right object. Part of the reason is that failed paths are longer than successful ones.
+- The human labels agree with LIBERO's success check on all 200 audited clips (OpenVLA-OFT only, one rater).
+- The probe reads a completed task in 131 of 264 wrong-task failures. Shuffled predictions give 94, and always answering "put the bowl on the stove" gives 154.
+
+The report gives the intervals, the tests and the limits of these results.
 
 ## Layout
 
@@ -29,8 +43,9 @@ Setup is done and tested without the simulator. No model has been run yet.
 | `scripts/` | Command-line tools, and `scripts/carc/` for the USC CARC cluster |
 | `plans/` | Episode lists for every condition (fixed, committed) |
 | `tests/` | Unit tests that need no simulator |
-| `docs/` | Proposal, plan, protocol, literature notes, cluster setup |
-| `results/` | Small result files that are safe to commit |
+| `docs/` | Report, proposal, plan, protocol, log, literature notes, cluster setup |
+| `results/` | Labels of every episode, summary files and figures |
+| `audit/` | Human labels of the audit clips |
 
 ## Quick start
 
@@ -44,7 +59,13 @@ pip install -e ".[dev]"
 python -m pytest
 ```
 
-On CARC, follow `docs/SETUP_CARC.md`. The short version:
+The tables and figures of the report, from the files in `results/` (no GPU, needs NumPy and Matplotlib):
+
+```bash
+python scripts/make_tables.py && python scripts/make_figures.py --out results/figures
+```
+
+The episodes need a GPU and the LIBERO simulator. On CARC, follow `docs/SETUP_CARC.md`. The short version:
 
 ```bash
 bash scripts/carc/setup_envs.sh check
@@ -60,4 +81,4 @@ sbatch scripts/carc/smoke_sim.sbatch
 
 ## Data and credits
 
-The paraphrases in `plans/` come from LIBERO-Para (Kim et al., EMNLP 2026, MIT license, https://github.com/cau-hai-lab/LIBERO-Para). The simulator is LIBERO (Liu et al., NeurIPS 2023). The models are the public LIBERO checkpoints of OpenVLA-OFT (Kim et al., RSS 2025) and pi0.5 (Physical Intelligence, openpi). The per-step logging follows Jang et al. (arXiv 2610.41609).
+The paraphrases in `plans/` come from LIBERO-Para (Kim et al., EMNLP 2026, MIT license, https://github.com/cau-hai-lab/LIBERO-Para). The 25 extra sentences in `results/step6/train_mix.json` come from LIBERO-PRO (Zhou et al., arXiv 2510.03827). The simulator is LIBERO (Liu et al., NeurIPS 2023). The models are the public LIBERO checkpoints of OpenVLA-OFT (Kim et al., RSS 2025) and pi0.5 (Physical Intelligence, openpi). The per-step logging follows Jang et al. (arXiv 2610.41609).

@@ -1,20 +1,21 @@
 \begin{tabular}{llrrrll}
 \toprule
-Model & Comparison & Pairs & Keys & Only first / second & Difference [key CI] & Holm $p$ \\
+ & & Episode & Distinct & Success in first & Difference in & Holm- \\
+Model & Comparison: first vs second & pairs & keys & only / second only & percentage points [95\% CI] & adjusted $p$ \\
 \midrule
-OpenVLA-OFT & Training instr. vs paraphrase & 1288 & 497 & 408 / 27 & 29.6 [26.7, 32.5] & 1e-87 \\
- & Training instr. vs nearest instr. & 1288 & 497 & 173 / 8 & 12.8 [11.1, 14.7] & 8.3e-41 \\
- & Nearest instr. vs paraphrase & 1288 & 497 & 312 / 96 & 16.8 [13.8, 19.7] & 1.9e-27 \\
- & Training instr. vs task-file wording & 250 & 250 & 67 / 10 & 22.8 [17.6, 28.0] & 1.7e-11 \\
- & Training instr. vs state-0 paraphrase & 430 & 10 & 136 / 9 & 29.5 (one key per task) & 8.7e-30 \\
- & Training instr. vs fourth paraphrase & 429 & 429 & 139 / 6 & 31.0 [26.8, 35.7] & 2.2e-33 \\
+OpenVLA-OFT & Training instruction vs paraphrase & 1288 & 497 & 408 / 27 & 29.6 [26.7, 32.5] & 1e-87 \\
+ & Training instruction vs nearest-instruction lookup & 1288 & 497 & 173 / 8 & 12.8 [11.1, 14.7] & 8.3e-41 \\
+ & Nearest-instruction lookup vs paraphrase & 1288 & 497 & 312 / 96 & 16.8 [13.8, 19.7] & 1.9e-27 \\
+ & Training instruction vs task-file instructions & 250 & 250 & 67 / 10 & 22.8 [17.6, 28.0] & 1.7e-11 \\
+ & Training instruction vs initial-state-0 paraphrase & 430 & 10 & 136 / 9 & 29.5; one key per task & 8.7e-30 \\
+ & Training instruction vs extension paraphrase & 429 & 429 & 139 / 6 & 31.0 [26.8, 35.7] & 2.2e-33 \\
 \midrule
-$\pi_{0.5}$ & Training instr. vs paraphrase & 1288 & 497 & 333 / 18 & 24.5 [21.8, 27.2] & 2.1e-75 \\
- & Training instr. vs nearest instr. & 1288 & 497 & 210 / 23 & 14.5 [12.4, 16.7] & 3.5e-38 \\
- & Nearest instr. vs paraphrase & 1288 & 497 & 230 / 102 & 9.9 [7.4, 12.5] & 5.1e-12 \\
- & Training instr. vs capitalized & 500 & 500 & 10 / 7 & 0.6 [-1.0, 2.2] & 0.63 \\
- & Training instr. vs task-file wording & 250 & 250 & 29 / 7 & 8.8 [4.8, 12.8] & 0.00063 \\
- & Training instr. vs state-0 paraphrase & 430 & 10 & 125 / 0 & 29.1 (one key per task) & 2.4e-37 \\
- & Training instr. vs fourth paraphrase & 429 & 429 & 106 / 9 & 22.6 [18.4, 27.0] & 1.5e-21 \\
+$\pi_{0.5}$ & Training instruction vs paraphrase & 1288 & 497 & 333 / 18 & 24.5 [21.8, 27.2] & 2.1e-75 \\
+ & Training instruction vs nearest-instruction lookup & 1288 & 497 & 210 / 23 & 14.5 [12.4, 16.7] & 3.5e-38 \\
+ & Nearest-instruction lookup vs paraphrase & 1288 & 497 & 230 / 102 & 9.9 [7.4, 12.5] & 5.1e-12 \\
+ & Training instruction vs first-letter-capitalized instruction & 500 & 500 & 10 / 7 & 0.6 [-1.0, 2.2] & 0.63 \\
+ & Training instruction vs task-file instructions & 250 & 250 & 29 / 7 & 8.8 [4.8, 12.8] & 0.00063 \\
+ & Training instruction vs initial-state-0 paraphrase & 430 & 10 & 125 / 0 & 29.1; one key per task & 2.4e-37 \\
+ & Training instruction vs extension paraphrase & 429 & 429 & 106 / 9 & 22.6 [18.4, 27.0] & 1.5e-21 \\
 \bottomrule
 \end{tabular}

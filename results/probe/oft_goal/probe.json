@@ -1,0 +1,1519 @@
+{
+ "episodes": {
+  "canonical": 500,
+  "paraphrase": 1288,
+  "empty": 500
+ },
+ "c": 0.05,
+ "layers": [
+  0,
+  4,
+  8,
+  12,
+  16,
+  20,
+  24,
+  28,
+  32
+ ],
+ "spans": {
+  "prompt": [
+   {
+    "layer": 0,
+    "canonical_cv_accuracy": 1.0,
+    "probe": {
+     "success": {
+      "n": 839,
+      "instructed": 771,
+      "instructed_share": 0.919
+     },
+     "A": {
+      "n": 264,
+      "instructed": 162,
+      "instructed_share": 0.6136,
+      "completed": 38,
+      "completed_share": 0.1439,
+      "neither": 64,
+      "neither_share": 0.2424
+     },
+     "B": {
+      "n": 65,
+      "instructed": 51,
+      "instructed_share": 0.7846
+     },
+     "C": {
+      "n": 88,
+      "instructed": 72,
+      "instructed_share": 0.8182
+     },
+     "D": {
+      "n": 30,
+      "instructed": 30,
+      "instructed_share": 1.0
+     }
+    },
+    "centroid": {
+     "success": {
+      "n": 839,
+      "instructed": 787,
+      "instructed_share": 0.938
+     },
+     "A": {
+      "n": 264,
+      "instructed": 168,
+      "instructed_share": 0.6364,
+      "completed": 28,
+      "completed_share": 0.1061,
+      "neither": 68,
+      "neither_share": 0.2576
+     },
+     "B": {
+      "n": 65,
+      "instructed": 47,
+      "instructed_share": 0.7231
+     },
+     "C": {
+      "n": 88,
+      "instructed": 77,
+      "instructed_share": 0.875
+     },
+     "D": {
+      "n": 30,
+      "instructed": 29,
+      "instructed_share": 0.9667
+     }
+    },
+    "empty": {
+     "n_completed_some_task": 411,
+     "probe_matches_completed": 299,
+     "centroid_matches_completed": 299,
+     "probe_task_counts": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      500
+     ]
+    }
+   },
+   {
+    "layer": 4,
+    "canonical_cv_accuracy": 1.0,
+    "probe": {
+     "success": {
+      "n": 839,
+      "instructed": 437,
+      "instructed_share": 0.5209
+     },
+     "A": {
+      "n": 264,
+      "instructed": 117,
+      "instructed_share": 0.4432,
+      "completed": 7,
+      "completed_share": 0.0265,
+      "neither": 140,
+      "neither_share": 0.5303
+     },
+     "B": {
+      "n": 65,
+      "instructed": 25,
+      "instructed_share": 0.3846
+     },
+     "C": {
+      "n": 88,
+      "instructed": 48,
+      "instructed_share": 0.5455
+     },
+     "D": {
+      "n": 30,
+      "instructed": 11,
+      "instructed_share": 0.3667
+     }
+    },
+    "centroid": {
+     "success": {
+      "n": 839,
+      "instructed": 377,
+      "instructed_share": 0.4493
+     },
+     "A": {
+      "n": 264,
+      "instructed": 87,
+      "instructed_share": 0.3295,
+      "completed": 22,
+      "completed_share": 0.0833,
+      "neither": 155,
+      "neither_share": 0.5871
+     },
+     "B": {
+      "n": 65,
+      "instructed": 25,
+      "instructed_share": 0.3846
+     },
+     "C": {
+      "n": 88,
+      "instructed": 47,
+      "instructed_share": 0.5341
+     },
+     "D": {
+      "n": 30,
+      "instructed": 7,
+      "instructed_share": 0.2333
+     }
+    },
+    "empty": {
+     "n_completed_some_task": 411,
+     "probe_matches_completed": 0,
+     "centroid_matches_completed": 299,
+     "probe_task_counts": [
+      0,
+      0,
+      0,
+      500,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "layer": 8,
+    "canonical_cv_accuracy": 1.0,
+    "probe": {
+     "success": {
+      "n": 839,
+      "instructed": 587,
+      "instructed_share": 0.6996
+     },
+     "A": {
+      "n": 264,
+      "instructed": 134,
+      "instructed_share": 0.5076,
+      "completed": 18,
+      "completed_share": 0.0682,
+      "neither": 112,
+      "neither_share": 0.4242
+     },
+     "B": {
+      "n": 65,
+      "instructed": 36,
+      "instructed_share": 0.5538
+     },
+     "C": {
+      "n": 88,
+      "instructed": 58,
+      "instructed_share": 0.6591
+     },
+     "D": {
+      "n": 30,
+      "instructed": 7,
+      "instructed_share": 0.2333
+     }
+    },
+    "centroid": {
+     "success": {
+      "n": 839,
+      "instructed": 597,
+      "instructed_share": 0.7116
+     },
+     "A": {
+      "n": 264,
+      "instructed": 126,
+      "instructed_share": 0.4773,
+      "completed": 31,
+      "completed_share": 0.1174,
+      "neither": 107,
+      "neither_share": 0.4053
+     },
+     "B": {
+      "n": 65,
+      "instructed": 35,
+      "instructed_share": 0.5385
+     },
+     "C": {
+      "n": 88,
+      "instructed": 59,
+      "instructed_share": 0.6705
+     },
+     "D": {
+      "n": 30,
+      "instructed": 7,
+      "instructed_share": 0.2333
+     }
+    },
+    "empty": {
+     "n_completed_some_task": 411,
+     "probe_matches_completed": 299,
+     "centroid_matches_completed": 299,
+     "probe_task_counts": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      500
+     ]
+    }
+   },
+   {
+    "layer": 12,
+    "canonical_cv_accuracy": 1.0,
+    "probe": {
+     "success": {
+      "n": 839,
+      "instructed": 705,
+      "instructed_share": 0.8403
+     },
+     "A": {
+      "n": 264,
+      "instructed": 112,
+      "instructed_share": 0.4242,
+      "completed": 31,
+      "completed_share": 0.1174,
+      "neither": 121,
+      "neither_share": 0.4583
+     },
+     "B": {
+      "n": 65,
+      "instructed": 42,
+      "instructed_share": 0.6462
+     },
+     "C": {
+      "n": 88,
+      "instructed": 44,
+      "instructed_share": 0.5
+     },
+     "D": {
+      "n": 30,
+      "instructed": 4,
+      "instructed_share": 0.1333
+     }
+    },
+    "centroid": {
+     "success": {
+      "n": 839,
+      "instructed": 723,
+      "instructed_share": 0.8617
+     },
+     "A": {
+      "n": 264,
+      "instructed": 101,
+      "instructed_share": 0.3826,
+      "completed": 60,
+      "completed_share": 0.2273,
+      "neither": 103,
+      "neither_share": 0.3902
+     },
+     "B": {
+      "n": 65,
+      "instructed": 46,
+      "instructed_share": 0.7077
+     },
+     "C": {
+      "n": 88,
+      "instructed": 45,
+      "instructed_share": 0.5114
+     },
+     "D": {
+      "n": 30,
+      "instructed": 7,
+      "instructed_share": 0.2333
+     }
+    },
+    "empty": {
+     "n_completed_some_task": 411,
+     "probe_matches_completed": 299,
+     "centroid_matches_completed": 299,
+     "probe_task_counts": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      500
+     ]
+    }
+   },
+   {
+    "layer": 16,
+    "canonical_cv_accuracy": 1.0,
+    "probe": {
+     "success": {
+      "n": 839,
+      "instructed": 760,
+      "instructed_share": 0.9058
+     },
+     "A": {
+      "n": 264,
+      "instructed": 97,
+      "instructed_share": 0.3674,
+      "completed": 51,
+      "completed_share": 0.1932,
+      "neither": 116,
+      "neither_share": 0.4394
+     },
+     "B": {
+      "n": 65,
+      "instructed": 39,
+      "instructed_share": 0.6
+     },
+     "C": {
+      "n": 88,
+      "instructed": 55,
+      "instructed_share": 0.625
+     },
+     "D": {
+      "n": 30,
+      "instructed": 4,
+      "instructed_share": 0.1333
+     }
+    },
+    "centroid": {
+     "success": {
+      "n": 839,
+      "instructed": 757,
+      "instructed_share": 0.9023
+     },
+     "A": {
+      "n": 264,
+      "instructed": 77,
+      "instructed_share": 0.2917,
+      "completed": 107,
+      "completed_share": 0.4053,
+      "neither": 80,
+      "neither_share": 0.303
+     },
+     "B": {
+      "n": 65,
+      "instructed": 27,
+      "instructed_share": 0.4154
+     },
+     "C": {
+      "n": 88,
+      "instructed": 44,
+      "instructed_share": 0.5
+     },
+     "D": {
+      "n": 30,
+      "instructed": 10,
+      "instructed_share": 0.3333
+     }
+    },
+    "empty": {
+     "n_completed_some_task": 411,
+     "probe_matches_completed": 299,
+     "centroid_matches_completed": 299,
+     "probe_task_counts": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      500
+     ]
+    }
+   },
+   {
+    "layer": 20,
+    "canonical_cv_accuracy": 1.0,
+    "probe": {
+     "success": {
+      "n": 839,
+      "instructed": 783,
+      "instructed_share": 0.9333
+     },
+     "A": {
+      "n": 264,
+      "instructed": 108,
+      "instructed_share": 0.4091,
+      "completed": 58,
+      "completed_share": 0.2197,
+      "neither": 98,
+      "neither_share": 0.3712
+     },
+     "B": {
+      "n": 65,
+      "instructed": 45,
+      "instructed_share": 0.6923
+     },
+     "C": {
+      "n": 88,
+      "instructed": 58,
+      "instructed_share": 0.6591
+     },
+     "D": {
+      "n": 30,
+      "instructed": 4,
+      "instructed_share": 0.1333
+     }
+    },
+    "centroid": {
+     "success": {
+      "n": 839,
+      "instructed": 761,
+      "instructed_share": 0.907
+     },
+     "A": {
+      "n": 264,
+      "instructed": 84,
+      "instructed_share": 0.3182,
+      "completed": 90,
+      "completed_share": 0.3409,
+      "neither": 90,
+      "neither_share": 0.3409
+     },
+     "B": {
+      "n": 65,
+      "instructed": 34,
+      "instructed_share": 0.5231
+     },
+     "C": {
+      "n": 88,
+      "instructed": 47,
+      "instructed_share": 0.5341
+     },
+     "D": {
+      "n": 30,
+      "instructed": 6,
+      "instructed_share": 0.2
+     }
+    },
+    "empty": {
+     "n_completed_some_task": 411,
+     "probe_matches_completed": 299,
+     "centroid_matches_completed": 299,
+     "probe_task_counts": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      500
+     ]
+    }
+   },
+   {
+    "layer": 24,
+    "canonical_cv_accuracy": 1.0,
+    "probe": {
+     "success": {
+      "n": 839,
+      "instructed": 806,
+      "instructed_share": 0.9607
+     },
+     "A": {
+      "n": 264,
+      "instructed": 104,
+      "instructed_share": 0.3939,
+      "completed": 101,
+      "completed_share": 0.3826,
+      "neither": 59,
+      "neither_share": 0.2235
+     },
+     "B": {
+      "n": 65,
+      "instructed": 48,
+      "instructed_share": 0.7385
+     },
+     "C": {
+      "n": 88,
+      "instructed": 71,
+      "instructed_share": 0.8068
+     },
+     "D": {
+      "n": 30,
+      "instructed": 7,
+      "instructed_share": 0.2333
+     }
+    },
+    "centroid": {
+     "success": {
+      "n": 839,
+      "instructed": 803,
+      "instructed_share": 0.9571
+     },
+     "A": {
+      "n": 264,
+      "instructed": 72,
+      "instructed_share": 0.2727,
+      "completed": 129,
+      "completed_share": 0.4886,
+      "neither": 63,
+      "neither_share": 0.2386
+     },
+     "B": {
+      "n": 65,
+      "instructed": 32,
+      "instructed_share": 0.4923
+     },
+     "C": {
+      "n": 88,
+      "instructed": 63,
+      "instructed_share": 0.7159
+     },
+     "D": {
+      "n": 30,
+      "instructed": 7,
+      "instructed_share": 0.2333
+     }
+    },
+    "empty": {
+     "n_completed_some_task": 411,
+     "probe_matches_completed": 299,
+     "centroid_matches_completed": 299,
+     "probe_task_counts": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      500
+     ]
+    }
+   },
+   {
+    "layer": 28,
+    "canonical_cv_accuracy": 1.0,
+    "probe": {
+     "success": {
+      "n": 839,
+      "instructed": 805,
+      "instructed_share": 0.9595
+     },
+     "A": {
+      "n": 264,
+      "instructed": 98,
+      "instructed_share": 0.3712,
+      "completed": 117,
+      "completed_share": 0.4432,
+      "neither": 49,
+      "neither_share": 0.1856
+     },
+     "B": {
+      "n": 65,
+      "instructed": 47,
+      "instructed_share": 0.7231
+     },
+     "C": {
+      "n": 88,
+      "instructed": 71,
+      "instructed_share": 0.8068
+     },
+     "D": {
+      "n": 30,
+      "instructed": 7,
+      "instructed_share": 0.2333
+     }
+    },
+    "centroid": {
+     "success": {
+      "n": 839,
+      "instructed": 753,
+      "instructed_share": 0.8975
+     },
+     "A": {
+      "n": 264,
+      "instructed": 78,
+      "instructed_share": 0.2955,
+      "completed": 117,
+      "completed_share": 0.4432,
+      "neither": 69,
+      "neither_share": 0.2614
+     },
+     "B": {
+      "n": 65,
+      "instructed": 35,
+      "instructed_share": 0.5385
+     },
+     "C": {
+      "n": 88,
+      "instructed": 66,
+      "instructed_share": 0.75
+     },
+     "D": {
+      "n": 30,
+      "instructed": 7,
+      "instructed_share": 0.2333
+     }
+    },
+    "empty": {
+     "n_completed_some_task": 411,
+     "probe_matches_completed": 299,
+     "centroid_matches_completed": 299,
+     "probe_task_counts": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      500
+     ]
+    }
+   },
+   {
+    "layer": 32,
+    "canonical_cv_accuracy": 1.0,
+    "probe": {
+     "success": {
+      "n": 839,
+      "instructed": 806,
+      "instructed_share": 0.9607
+     },
+     "A": {
+      "n": 264,
+      "instructed": 90,
+      "instructed_share": 0.3409,
+      "completed": 129,
+      "completed_share": 0.4886,
+      "neither": 45,
+      "neither_share": 0.1705
+     },
+     "B": {
+      "n": 65,
+      "instructed": 42,
+      "instructed_share": 0.6462
+     },
+     "C": {
+      "n": 88,
+      "instructed": 68,
+      "instructed_share": 0.7727
+     },
+     "D": {
+      "n": 30,
+      "instructed": 4,
+      "instructed_share": 0.1333
+     }
+    },
+    "centroid": {
+     "success": {
+      "n": 839,
+      "instructed": 792,
+      "instructed_share": 0.944
+     },
+     "A": {
+      "n": 264,
+      "instructed": 58,
+      "instructed_share": 0.2197,
+      "completed": 150,
+      "completed_share": 0.5682,
+      "neither": 56,
+      "neither_share": 0.2121
+     },
+     "B": {
+      "n": 65,
+      "instructed": 22,
+      "instructed_share": 0.3385
+     },
+     "C": {
+      "n": 88,
+      "instructed": 61,
+      "instructed_share": 0.6932
+     },
+     "D": {
+      "n": 30,
+      "instructed": 5,
+      "instructed_share": 0.1667
+     }
+    },
+    "empty": {
+     "n_completed_some_task": 411,
+     "probe_matches_completed": 300,
+     "centroid_matches_completed": 306,
+     "probe_task_counts": [
+      0,
+      0,
+      0,
+      0,
+      11,
+      0,
+      0,
+      0,
+      0,
+      489
+     ]
+    }
+   }
+  ],
+  "action": [
+   {
+    "layer": 0,
+    "canonical_cv_accuracy": 0.1,
+    "probe": {
+     "success": {
+      "n": 839,
+      "instructed": 115,
+      "instructed_share": 0.1371
+     },
+     "A": {
+      "n": 264,
+      "instructed": 5,
+      "instructed_share": 0.0189,
+      "completed": 17,
+      "completed_share": 0.0644,
+      "neither": 242,
+      "neither_share": 0.9167
+     },
+     "B": {
+      "n": 65,
+      "instructed": 3,
+      "instructed_share": 0.0462
+     },
+     "C": {
+      "n": 88,
+      "instructed": 3,
+      "instructed_share": 0.0341
+     },
+     "D": {
+      "n": 30,
+      "instructed": 3,
+      "instructed_share": 0.1
+     }
+    },
+    "centroid": {
+     "success": {
+      "n": 839,
+      "instructed": 115,
+      "instructed_share": 0.1371
+     },
+     "A": {
+      "n": 264,
+      "instructed": 5,
+      "instructed_share": 0.0189,
+      "completed": 17,
+      "completed_share": 0.0644,
+      "neither": 242,
+      "neither_share": 0.9167
+     },
+     "B": {
+      "n": 65,
+      "instructed": 3,
+      "instructed_share": 0.0462
+     },
+     "C": {
+      "n": 88,
+      "instructed": 3,
+      "instructed_share": 0.0341
+     },
+     "D": {
+      "n": 30,
+      "instructed": 3,
+      "instructed_share": 0.1
+     }
+    },
+    "empty": {
+     "n_completed_some_task": 411,
+     "probe_matches_completed": 0,
+     "centroid_matches_completed": 0,
+     "probe_task_counts": [
+      500,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "layer": 4,
+    "canonical_cv_accuracy": 1.0,
+    "probe": {
+     "success": {
+      "n": 839,
+      "instructed": 689,
+      "instructed_share": 0.8212
+     },
+     "A": {
+      "n": 264,
+      "instructed": 134,
+      "instructed_share": 0.5076,
+      "completed": 18,
+      "completed_share": 0.0682,
+      "neither": 112,
+      "neither_share": 0.4242
+     },
+     "B": {
+      "n": 65,
+      "instructed": 35,
+      "instructed_share": 0.5385
+     },
+     "C": {
+      "n": 88,
+      "instructed": 56,
+      "instructed_share": 0.6364
+     },
+     "D": {
+      "n": 30,
+      "instructed": 13,
+      "instructed_share": 0.4333
+     }
+    },
+    "centroid": {
+     "success": {
+      "n": 839,
+      "instructed": 314,
+      "instructed_share": 0.3743
+     },
+     "A": {
+      "n": 264,
+      "instructed": 73,
+      "instructed_share": 0.2765,
+      "completed": 36,
+      "completed_share": 0.1364,
+      "neither": 155,
+      "neither_share": 0.5871
+     },
+     "B": {
+      "n": 65,
+      "instructed": 21,
+      "instructed_share": 0.3231
+     },
+     "C": {
+      "n": 88,
+      "instructed": 35,
+      "instructed_share": 0.3977
+     },
+     "D": {
+      "n": 30,
+      "instructed": 7,
+      "instructed_share": 0.2333
+     }
+    },
+    "empty": {
+     "n_completed_some_task": 411,
+     "probe_matches_completed": 94,
+     "centroid_matches_completed": 120,
+     "probe_task_counts": [
+      0,
+      0,
+      0,
+      47,
+      4,
+      0,
+      1,
+      307,
+      0,
+      141
+     ]
+    }
+   },
+   {
+    "layer": 8,
+    "canonical_cv_accuracy": 1.0,
+    "probe": {
+     "success": {
+      "n": 839,
+      "instructed": 753,
+      "instructed_share": 0.8975
+     },
+     "A": {
+      "n": 264,
+      "instructed": 137,
+      "instructed_share": 0.5189,
+      "completed": 26,
+      "completed_share": 0.0985,
+      "neither": 101,
+      "neither_share": 0.3826
+     },
+     "B": {
+      "n": 65,
+      "instructed": 38,
+      "instructed_share": 0.5846
+     },
+     "C": {
+      "n": 88,
+      "instructed": 62,
+      "instructed_share": 0.7045
+     },
+     "D": {
+      "n": 30,
+      "instructed": 7,
+      "instructed_share": 0.2333
+     }
+    },
+    "centroid": {
+     "success": {
+      "n": 839,
+      "instructed": 482,
+      "instructed_share": 0.5745
+     },
+     "A": {
+      "n": 264,
+      "instructed": 91,
+      "instructed_share": 0.3447,
+      "completed": 48,
+      "completed_share": 0.1818,
+      "neither": 125,
+      "neither_share": 0.4735
+     },
+     "B": {
+      "n": 65,
+      "instructed": 26,
+      "instructed_share": 0.4
+     },
+     "C": {
+      "n": 88,
+      "instructed": 39,
+      "instructed_share": 0.4432
+     },
+     "D": {
+      "n": 30,
+      "instructed": 7,
+      "instructed_share": 0.2333
+     }
+    },
+    "empty": {
+     "n_completed_some_task": 411,
+     "probe_matches_completed": 299,
+     "centroid_matches_completed": 172,
+     "probe_task_counts": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      500
+     ]
+    }
+   },
+   {
+    "layer": 12,
+    "canonical_cv_accuracy": 1.0,
+    "probe": {
+     "success": {
+      "n": 839,
+      "instructed": 750,
+      "instructed_share": 0.8939
+     },
+     "A": {
+      "n": 264,
+      "instructed": 83,
+      "instructed_share": 0.3144,
+      "completed": 117,
+      "completed_share": 0.4432,
+      "neither": 64,
+      "neither_share": 0.2424
+     },
+     "B": {
+      "n": 65,
+      "instructed": 31,
+      "instructed_share": 0.4769
+     },
+     "C": {
+      "n": 88,
+      "instructed": 41,
+      "instructed_share": 0.4659
+     },
+     "D": {
+      "n": 30,
+      "instructed": 4,
+      "instructed_share": 0.1333
+     }
+    },
+    "centroid": {
+     "success": {
+      "n": 839,
+      "instructed": 712,
+      "instructed_share": 0.8486
+     },
+     "A": {
+      "n": 264,
+      "instructed": 70,
+      "instructed_share": 0.2652,
+      "completed": 105,
+      "completed_share": 0.3977,
+      "neither": 89,
+      "neither_share": 0.3371
+     },
+     "B": {
+      "n": 65,
+      "instructed": 20,
+      "instructed_share": 0.3077
+     },
+     "C": {
+      "n": 88,
+      "instructed": 40,
+      "instructed_share": 0.4545
+     },
+     "D": {
+      "n": 30,
+      "instructed": 3,
+      "instructed_share": 0.1
+     }
+    },
+    "empty": {
+     "n_completed_some_task": 411,
+     "probe_matches_completed": 299,
+     "centroid_matches_completed": 283,
+     "probe_task_counts": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      500
+     ]
+    }
+   },
+   {
+    "layer": 16,
+    "canonical_cv_accuracy": 1.0,
+    "probe": {
+     "success": {
+      "n": 839,
+      "instructed": 757,
+      "instructed_share": 0.9023
+     },
+     "A": {
+      "n": 264,
+      "instructed": 72,
+      "instructed_share": 0.2727,
+      "completed": 115,
+      "completed_share": 0.4356,
+      "neither": 77,
+      "neither_share": 0.2917
+     },
+     "B": {
+      "n": 65,
+      "instructed": 27,
+      "instructed_share": 0.4154
+     },
+     "C": {
+      "n": 88,
+      "instructed": 48,
+      "instructed_share": 0.5455
+     },
+     "D": {
+      "n": 30,
+      "instructed": 7,
+      "instructed_share": 0.2333
+     }
+    },
+    "centroid": {
+     "success": {
+      "n": 839,
+      "instructed": 740,
+      "instructed_share": 0.882
+     },
+     "A": {
+      "n": 264,
+      "instructed": 65,
+      "instructed_share": 0.2462,
+      "completed": 122,
+      "completed_share": 0.4621,
+      "neither": 77,
+      "neither_share": 0.2917
+     },
+     "B": {
+      "n": 65,
+      "instructed": 20,
+      "instructed_share": 0.3077
+     },
+     "C": {
+      "n": 88,
+      "instructed": 41,
+      "instructed_share": 0.4659
+     },
+     "D": {
+      "n": 30,
+      "instructed": 4,
+      "instructed_share": 0.1333
+     }
+    },
+    "empty": {
+     "n_completed_some_task": 411,
+     "probe_matches_completed": 299,
+     "centroid_matches_completed": 300,
+     "probe_task_counts": [
+      0,
+      0,
+      0,
+      0,
+      3,
+      0,
+      0,
+      0,
+      0,
+      497
+     ]
+    }
+   },
+   {
+    "layer": 20,
+    "canonical_cv_accuracy": 1.0,
+    "probe": {
+     "success": {
+      "n": 839,
+      "instructed": 773,
+      "instructed_share": 0.9213
+     },
+     "A": {
+      "n": 264,
+      "instructed": 86,
+      "instructed_share": 0.3258,
+      "completed": 101,
+      "completed_share": 0.3826,
+      "neither": 77,
+      "neither_share": 0.2917
+     },
+     "B": {
+      "n": 65,
+      "instructed": 44,
+      "instructed_share": 0.6769
+     },
+     "C": {
+      "n": 88,
+      "instructed": 54,
+      "instructed_share": 0.6136
+     },
+     "D": {
+      "n": 30,
+      "instructed": 6,
+      "instructed_share": 0.2
+     }
+    },
+    "centroid": {
+     "success": {
+      "n": 839,
+      "instructed": 751,
+      "instructed_share": 0.8951
+     },
+     "A": {
+      "n": 264,
+      "instructed": 77,
+      "instructed_share": 0.2917,
+      "completed": 106,
+      "completed_share": 0.4015,
+      "neither": 81,
+      "neither_share": 0.3068
+     },
+     "B": {
+      "n": 65,
+      "instructed": 24,
+      "instructed_share": 0.3692
+     },
+     "C": {
+      "n": 88,
+      "instructed": 45,
+      "instructed_share": 0.5114
+     },
+     "D": {
+      "n": 30,
+      "instructed": 5,
+      "instructed_share": 0.1667
+     }
+    },
+    "empty": {
+     "n_completed_some_task": 411,
+     "probe_matches_completed": 286,
+     "centroid_matches_completed": 275,
+     "probe_task_counts": [
+      0,
+      0,
+      0,
+      0,
+      24,
+      0,
+      34,
+      4,
+      0,
+      438
+     ]
+    }
+   },
+   {
+    "layer": 24,
+    "canonical_cv_accuracy": 1.0,
+    "probe": {
+     "success": {
+      "n": 839,
+      "instructed": 814,
+      "instructed_share": 0.9702
+     },
+     "A": {
+      "n": 264,
+      "instructed": 95,
+      "instructed_share": 0.3598,
+      "completed": 123,
+      "completed_share": 0.4659,
+      "neither": 46,
+      "neither_share": 0.1742
+     },
+     "B": {
+      "n": 65,
+      "instructed": 42,
+      "instructed_share": 0.6462
+     },
+     "C": {
+      "n": 88,
+      "instructed": 75,
+      "instructed_share": 0.8523
+     },
+     "D": {
+      "n": 30,
+      "instructed": 6,
+      "instructed_share": 0.2
+     }
+    },
+    "centroid": {
+     "success": {
+      "n": 839,
+      "instructed": 791,
+      "instructed_share": 0.9428
+     },
+     "A": {
+      "n": 264,
+      "instructed": 79,
+      "instructed_share": 0.2992,
+      "completed": 127,
+      "completed_share": 0.4811,
+      "neither": 58,
+      "neither_share": 0.2197
+     },
+     "B": {
+      "n": 65,
+      "instructed": 27,
+      "instructed_share": 0.4154
+     },
+     "C": {
+      "n": 88,
+      "instructed": 69,
+      "instructed_share": 0.7841
+     },
+     "D": {
+      "n": 30,
+      "instructed": 6,
+      "instructed_share": 0.2
+     }
+    },
+    "empty": {
+     "n_completed_some_task": 411,
+     "probe_matches_completed": 299,
+     "centroid_matches_completed": 300,
+     "probe_task_counts": [
+      0,
+      0,
+      0,
+      0,
+      104,
+      0,
+      0,
+      0,
+      0,
+      396
+     ]
+    }
+   },
+   {
+    "layer": 28,
+    "canonical_cv_accuracy": 1.0,
+    "probe": {
+     "success": {
+      "n": 839,
+      "instructed": 808,
+      "instructed_share": 0.9631
+     },
+     "A": {
+      "n": 264,
+      "instructed": 84,
+      "instructed_share": 0.3182,
+      "completed": 125,
+      "completed_share": 0.4735,
+      "neither": 55,
+      "neither_share": 0.2083
+     },
+     "B": {
+      "n": 65,
+      "instructed": 35,
+      "instructed_share": 0.5385
+     },
+     "C": {
+      "n": 88,
+      "instructed": 72,
+      "instructed_share": 0.8182
+     },
+     "D": {
+      "n": 30,
+      "instructed": 6,
+      "instructed_share": 0.2
+     }
+    },
+    "centroid": {
+     "success": {
+      "n": 839,
+      "instructed": 784,
+      "instructed_share": 0.9344
+     },
+     "A": {
+      "n": 264,
+      "instructed": 64,
+      "instructed_share": 0.2424,
+      "completed": 132,
+      "completed_share": 0.5,
+      "neither": 68,
+      "neither_share": 0.2576
+     },
+     "B": {
+      "n": 65,
+      "instructed": 25,
+      "instructed_share": 0.3846
+     },
+     "C": {
+      "n": 88,
+      "instructed": 66,
+      "instructed_share": 0.75
+     },
+     "D": {
+      "n": 30,
+      "instructed": 5,
+      "instructed_share": 0.1667
+     }
+    },
+    "empty": {
+     "n_completed_some_task": 411,
+     "probe_matches_completed": 302,
+     "centroid_matches_completed": 271,
+     "probe_task_counts": [
+      0,
+      0,
+      0,
+      0,
+      51,
+      0,
+      0,
+      0,
+      0,
+      449
+     ]
+    }
+   },
+   {
+    "layer": 32,
+    "canonical_cv_accuracy": 1.0,
+    "probe": {
+     "success": {
+      "n": 839,
+      "instructed": 811,
+      "instructed_share": 0.9666
+     },
+     "A": {
+      "n": 264,
+      "instructed": 84,
+      "instructed_share": 0.3182,
+      "completed": 131,
+      "completed_share": 0.4962,
+      "neither": 49,
+      "neither_share": 0.1856
+     },
+     "B": {
+      "n": 65,
+      "instructed": 37,
+      "instructed_share": 0.5692
+     },
+     "C": {
+      "n": 88,
+      "instructed": 73,
+      "instructed_share": 0.8295
+     },
+     "D": {
+      "n": 30,
+      "instructed": 6,
+      "instructed_share": 0.2
+     }
+    },
+    "centroid": {
+     "success": {
+      "n": 839,
+      "instructed": 777,
+      "instructed_share": 0.9261
+     },
+     "A": {
+      "n": 264,
+      "instructed": 60,
+      "instructed_share": 0.2273,
+      "completed": 133,
+      "completed_share": 0.5038,
+      "neither": 71,
+      "neither_share": 0.2689
+     },
+     "B": {
+      "n": 65,
+      "instructed": 21,
+      "instructed_share": 0.3231
+     },
+     "C": {
+      "n": 88,
+      "instructed": 59,
+      "instructed_share": 0.6705
+     },
+     "D": {
+      "n": 30,
+      "instructed": 7,
+      "instructed_share": 0.2333
+     }
+    },
+    "empty": {
+     "n_completed_some_task": 411,
+     "probe_matches_completed": 303,
+     "centroid_matches_completed": 293,
+     "probe_task_counts": [
+      0,
+      0,
+      0,
+      0,
+      125,
+      0,
+      0,
+      0,
+      0,
+      375
+     ]
+    }
+   }
+  ]
+ }
+}

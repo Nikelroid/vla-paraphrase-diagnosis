@@ -11,6 +11,10 @@ OPENPI_LOG="${OPENPI_LOG:-$PWD/slurm-openpi-server-${SLURM_JOB_ID:-$$}-${SLURM_A
   cd "$OPENPI_ROOT" || exit 1
   # openpi's serve_policy.py listens on all interfaces. The wrapper runs it unchanged but listens on 127.0.0.1 only,
   # because the client runs in the same job on the same node.
+  if [ -n "${OPENPI_STEP6_ARM:-}" ]; then
+    # Step 6 (added 2026-12-02): serve a checkpoint trained by scripts/openpi_step6.py, also on 127.0.0.1 only.
+    exec uv run --frozen --no-sync python "$VLADIAG_REPO/scripts/openpi_step6.py" serve --arm "$OPENPI_STEP6_ARM" --dir "${OPENPI_STEP6_DIR:?checkpoint step dir}" --port "$OPENPI_PORT"
+  fi
   exec uv run --frozen --no-sync python "$VLADIAG_REPO/scripts/carc/serve_openpi_local.py" --env LIBERO --port "$OPENPI_PORT"
 ) > "$OPENPI_LOG" 2>&1 &
 OPENPI_SERVER_PID=$!

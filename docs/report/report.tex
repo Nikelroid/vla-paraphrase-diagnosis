@@ -1,25 +1,38 @@
 \documentclass[conference]{IEEEtran}
-\usepackage{fontspec}
-\setmainfont{texgyretermes}[Extension=.otf, UprightFont=*-regular, BoldFont=*-bold, ItalicFont=*-italic, BoldItalicFont=*-bolditalic]
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{tgtermes}
 \usepackage{cite}
 \usepackage{amsmath}
 \usepackage{booktabs}
+\usepackage{array}
 \usepackage{graphicx}
 \usepackage{url}
+\usepackage{microtype}
 \graphicspath{{../../results/figures/}}
-\newcommand{\need}[1]{\textbf{[NEED: #1]}}
+
+% Layout only: table notes, column type, float spacing
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcommand{\tabnote}[2]{\parbox{#1}{\footnotesize #2}\\[4pt]}
+\setlength{\textfloatsep}{10pt plus 2pt minus 3pt}
+\setlength{\dbltextfloatsep}{10pt plus 2pt minus 3pt}
+\setlength{\floatsep}{7pt plus 2pt minus 2pt}
+\setlength{\abovecaptionskip}{4pt}
+\renewcommand{\topfraction}{0.95}\renewcommand{\bottomfraction}{0.95}\renewcommand{\textfraction}{0.02}\renewcommand{\dbltopfraction}{0.95}\renewcommand{\floatpagefraction}{0.85}\renewcommand{\dblfloatpagefraction}{0.85}
+\setcounter{topnumber}{4}\setcounter{bottomnumber}{4}\setcounter{totalnumber}{6}\setcounter{dbltopnumber}{4}
+\makeatletter\setlength{\@fptop}{0pt}\setlength{\@dblfptop}{0pt}\makeatother
 
 \begin{document}
 
-\title{Diagnosing Paraphrase-Induced Failures in\\Vision-Language-Action Models}
+\title{{\huge Diagnosing Failures Caused by Reworded Instructions in\\Vision-Language-Action Models}}
 
 \author{\IEEEauthorblockN{Nima Kelidari}
-\IEEEauthorblockA{University of Southern California}}
+\IEEEauthorblockA{University of Southern California \quad \url{https://github.com/Nikelroid/vla-paraphrase-diagnosis}}}
 
 \maketitle
 
 \begin{abstract}
-Vision-language-action (VLA) models lose much of their success when a task instruction is reworded, and recent work explains this in two opposite ways. One reading says the model picks the wrong task, the other says it keeps the task and its actions break. Both are inferred indirectly. In this work, we look at what the robot actually does. On LIBERO-Goal, where ten tasks share one scene, we evaluate the goal of every task and the gripper contacts at every control step and give each failed episode a behavior label. Across 1,288 LIBERO-Para paraphrase episodes per model, OpenVLA-OFT and $\pi_{0.5}$ reach 64.6\% and 72.8\% success against 94.8\% and 97.6\% with the training instruction. Most paraphrase failures complete another task (58.8\% and 82.7\%), as the robot also does with an empty or nonsense prompt, while failures under the training instruction mostly reach the right object and do not finish. Trajectory classes call almost all of these failures far from success and cannot separate the two cases. Mapping each paraphrase to the nearest training instruction with a frozen sentence encoder raises success by 16.8 and 9.9 points, and a blind audit of 200 clips found no error in LIBERO's success check. Training OpenVLA-OFT on other LIBERO-Para paraphrases raises success on held-out paraphrases from 63.5\% to 86.0\%, against a control trained the same way on the training instructions, and removes most failures that complete another task, but on the wording of the LIBERO task files it gains only 6.4 points.
+Rewording a task instruction can substantially reduce the success rate of a vision-language-action (VLA) model. Two explanations have been proposed: the model selects the wrong task, or it retains the intended task but fails to execute it. Existing evidence for both explanations is indirect. We examine the robot's behavior on LIBERO-Goal, where ten tasks share one scene. At every control step, we record all ten task goal predicates and gripper contacts, then classify each failed episode by its behavior. Across 1,288 LIBERO-Para paraphrase episodes per model, weighted success is 64.6\% for OpenVLA-OFT and 72.8\% for $\pi_{0.5}$. With the training instructions, success is 94.8\% and 97.6\%, respectively. Most paraphrase failures complete another task: 58.8\% for OpenVLA-OFT and 82.7\% for $\pi_{0.5}$. Completing a task is also common with empty or nonsense prompts. In contrast, most failures under the training instructions contact the correct object but do not complete the task. Before the first policy action, a linear probe of OpenVLA-OFT's final hidden states identifies a completed task in 131 of 264 wrong-task failures, compared with 94 for shuffled predictions and 154 for always guessing the bowl on the stove. LIBERO-Para's far-trajectory class does not separate these failures from failures involving the correct object. Mapping paraphrases to the nearest training instruction with a frozen sentence encoder improves success by 16.8 and 9.9 percentage points. A blind audit finds no disagreement between LIBERO's success checker and human labels on 200 clips. Training OpenVLA-OFT on paraphrases improves held-out success from 63.5\% for a matched control to 86.0\% and removes most wrong-task failures. However, its gain on instructions from LIBERO task files is only 6.4 points, and adding a second source of training rewordings does not improve that result. For $\pi_{0.5}$, held-out success is 87.9\% after paraphrase training, compared with 71.2\% for its control and 74.2\% for the released checkpoint.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -27,125 +40,172 @@ Vision-language-action models, paraphrase robustness, instruction following, fai
 \end{IEEEkeywords}
 
 \section{Introduction}
-Vision-language-action (VLA) models map camera images and a language instruction to robot actions. On LIBERO-Goal~\cite{liu2023libero}, ten tasks share one scene, so the instruction is the only cue for the task. LIBERO-Para rewrites these instructions in 4,092 ways and reports large drops, from 97.9\% to 64.7\% for OpenVLA-OFT~\cite{kim2025oft} and from 97.6\% to 71.4\% for $\pi_{0.5}$~\cite{pi2025pi05,kim2026liberopara}. Q-DIG finds natural rewordings that cause such failures as well~\cite{srikanth2026qdig}.
+Vision-language-action (VLA) models map camera images and a language instruction to robot actions. LIBERO-Goal~\cite{liu2023libero} contains ten tasks in a shared scene, making the instruction the cue that distinguishes the requested task. LIBERO-Para provides 4,092 rewordings of these instructions and reports substantial reductions in success: from 97.9\% to 64.7\% for OpenVLA-OFT~\cite{kim2025oft}, and from 97.6\% to 71.4\% for $\pi_{0.5}$~\cite{pi2025pi05,kim2026liberopara}. Q-DIG also identifies natural rewordings that cause policy failures~\cite{srikanth2026qdig}.
 
-Why the models fail is disputed. LIBERO-Para finds that 79.5\% to 95.5\% of the failures lie far from successful end-effector trajectories and reads this as a failure of task identification~\cite{kim2026liberopara}. Yin and Zhang report that VLAs keep the correct task identity internally and trace the failures to feature shifts that the action pathway cannot handle~\cite{yin2026gsr}. The two readings call for different fixes, one in language grounding and one in the action pathway. A far trajectory, however, does not show which task or object the robot acted on, and the internal probe does not show what the robot did.
+The cause of these failures remains disputed. LIBERO-Para finds that 79.5\% to 95.5\% of failed end-effector trajectories are far from successful trajectories and interprets this as a failure to identify the task~\cite{kim2026liberopara}. Yin and Zhang instead report that VLAs retain the correct task identity internally, but changes in their features disrupt the action pathway~\cite{yin2026gsr}. These explanations motivate different interventions: improving language grounding or improving the action pathway. However, trajectory distance does not directly reveal which task or object the robot acted on. Similarly, decoding a task from an internal representation does not establish what the robot actually did.
 
-In this work, we measure the behavior directly. We evaluate the goal predicates of all ten LIBERO-Goal tasks and the gripper contacts after every control step, following Jang \emph{et al.}~\cite{jang2026start}, and give every failed paraphrase episode one label: another task completed, wrong object first, right object without completion, or no contact. We compare these labels with failures under the training instruction and with episodes under an empty or nonsense prompt, with the trajectory classes of LIBERO-Para, and with a training-free lookup that maps each paraphrase to the nearest training instruction. We also audit LIBERO's success check against blind human labels, since every number in this line of work depends on it.
+We examine behavior directly. Following Jang \emph{et al.}~\cite{jang2026start}, we evaluate all ten LIBERO-Goal goal predicates and record gripper contacts after every control step. We classify failed paraphrase episodes according to whether the robot completes another task, contacts the wrong object first, contacts the correct object without completing the task, or makes no sustained contact. Ambiguous first contacts receive a separate label. We compare these outcomes with failures under the training instructions, episodes with empty or nonsense prompts, and LIBERO-Para's trajectory classes. We also evaluate a lookup method that replaces each paraphrase with the nearest training instruction, without training the policy. Finally, we compare LIBERO's success checker with blind human labels because the reported success rates depend on this checker.
 
-We find five things. First, for both models most paraphrase failures complete another task, 58.8\% for OpenVLA-OFT and 82.7\% for $\pi_{0.5}$, and the robot behaves the same way with no usable instruction. Second, trajectory classes call almost every failure far from success, including the failures that reach the right object, so a far trajectory is not evidence of a wrong task. Third, the lookup recovers 16.8 and 9.9 points of success in closed loop, with success at the training-instruction level whenever the lookup is right. Fourth, the success check matched the human label on all 200 audited clips. Fifth, training OpenVLA-OFT on paraphrases that are not in the test raises success on held-out paraphrases by 22.6 points over a control trained the same way on the training instructions, and cuts the failures that complete another task from 93 to 17 of 430 episodes. On the wording of the LIBERO task files, the gain is only 6.4 points.
+Our main findings are as follows:
+
+1) \textbf{Most paraphrase failures complete another task.} This occurs in 58.8\% of OpenVLA-OFT failures and 82.7\% of $\pi_{0.5}$ failures. Completing a task is also common when no usable instruction is provided. Before the first policy action, a linear probe of OpenVLA-OFT's final hidden states identifies a completed task in approximately half of wrong-task failures. This is above chance but below always guessing the most common outcome.
+
+2) \textbf{LIBERO-Para's far-trajectory class mixes the main failure types.} It contains almost all OpenVLA-OFT failures and most $\pi_{0.5}$ failures, including failures that contact the correct object. Part of the reason is path length: when failed paths are cut at step 90, more than half of wrong-task failures match another task's trajectory.
+
+3) \textbf{Nearest-instruction lookup recovers part of the lost success.} It improves success by 16.8 percentage points for OpenVLA-OFT and 9.9 points for $\pi_{0.5}$. When retrieval is correct, success is comparable to that obtained with the training instructions.
+
+4) \textbf{The success checker agrees with the human audit.} Its outcome matches the human label on all 200 audited clips.
+
+5) \textbf{Paraphrase training helps, but less on a second wording source.} For OpenVLA-OFT, it improves success on held-out paraphrases by 22.6 points over a matched control and reduces wrong-task failures from 93 to 17 among 430 episodes. The gain on LIBERO task-file instructions is only 6.4 points, and adding a second source of training rewordings does not improve it. In experiments added after the other results, the same approach improves $\pi_{0.5}$'s held-out success by 16.7 points over its control and reduces wrong-task failures on the task-file instructions from 21 to 4 among 250 episodes.
 
 \section{Related Work}
-LIBERO-Para measures the drop over seven VLA configurations and classifies failed trajectories by their distance to successful ones~\cite{kim2026liberopara}. Q-DIG searches for natural rewordings that break a policy~\cite{srikanth2026qdig}. GSR probes the internal task identity and proposes a fix in the action pathway~\cite{yin2026gsr}. Li \emph{et al.} show that a single paraphrase costs OpenVLA-OFT 10.4 points on LIBERO-Goal with their paraphrases and that LoRA training on paraphrases removes this cost~\cite{li2026consensus}. None of these reports which task or object the robot acted on in the failed episodes. Recent papers come closer. Chen \emph{et al.} find that failed rollouts of $\pi_{0.5}$ and GR00T N1.7 under counterfactual changes on LIBERO-PRO often keep the source behavior or switch to another demonstrated task~\cite{chen2026retrieve}. Kurihara and Sunamoto separate the choice of object from completion for GR00T N1.7 on two LIBERO-Spatial tasks that differ only in a landmark word, and find that synonyms send the policy to the named bowl but on one task complete only 67.6\% of the episodes, against 100\% with the training word~\cite{kurihara2026landmark}. CoBoVLA passes the instruction through discrete step codes, and its own codes show that 181 LIBERO-Para episodes selected another LIBERO-Goal task, after which the policy followed the action chain of that task in 175~\cite{arora2026cobovla}. We read the executed task from the simulator state, for two end-to-end VLAs that have no such codes.
+LIBERO-Para evaluates paraphrase robustness across seven VLA configurations and classifies failed trajectories by their distance from successful trajectories~\cite{kim2026liberopara}. Q-DIG searches for natural rewordings that cause a policy to fail~\cite{srikanth2026qdig}. GSR probes internal task identity and proposes an intervention in the action pathway~\cite{yin2026gsr}. Li \emph{et al.}\ report that their paraphrases reduce OpenVLA-OFT's LIBERO-Goal success by 10.4 percentage points and that LoRA training on paraphrases removes this reduction~\cite{li2026consensus}. These studies do not report which task or object the robot acted on during failed episodes.
 
-Jang \emph{et al.} log the goals of all LIBERO-Goal tasks and gripper contact at every step for prompts without a task~\cite{jang2026start}. Srivastava and Aqlan use all ten goal predicates in the same way to label which task OpenVLA executes under negated instructions, and find the forbidden task in 79\% of the negated rollouts~\cite{srivastava2026goal}. Xie and Alanwar report instruction swaps and degradations for OpenVLA-OFT and $\pi_{0.5}$~\cite{xie2026language}. Kwon \emph{et al.} sort the failing LIBERO-90 tasks of OpenVLA-OFT and $\pi_{0.5}$ into four failure modes~\cite{kwon2026sentence}. We use the same logging for paraphrase failures and use the prompts without a task only as reference classes.
+Several recent studies examine behavior more directly. Chen \emph{et al.}\ find that failed $\pi_{0.5}$ and GR00T N1.7 rollouts under counterfactual changes in LIBERO-PRO~\cite{zhou2025liberopro} often retain the original behavior or switch to another demonstrated task~\cite{chen2026retrieve}. Kurihara and Sunamoto distinguish object selection from task completion for GR00T N1.7 on two LIBERO-Spatial tasks that differ only in a landmark word. Landmark synonyms direct the policy to the named bowl, but on one task success falls to 67.6\%, compared with 100\% under the training wording~\cite{kurihara2026landmark}. CoBoVLA converts instructions into discrete step codes. Its codes indicate selection of another LIBERO-Goal task in 181 LIBERO-Para episodes; in 175 of those episodes, the policy then follows that task's action sequence~\cite{arora2026cobovla}. We identify the task completed from simulator states for two end-to-end VLAs that do not expose such codes.
 
-Li \emph{et al.} measure how often a paraphrase can be mapped to its training instruction, as retrieval accuracy only~\cite{li2026consensus}. CoBoVLA succeeds in 91.0\% of the LIBERO-Para episodes in which its language stage produces the canonical step codes and in 27.2\% of the others~\cite{arora2026cobovla}, but that stage is trained on 27,222 paraphrases and is part of a new architecture. Watts and Cui rewrite instructions with rules that a language model distills from scored rollouts~\cite{watts2026rephrase}. CIA-SmolVLA is closest to our lookup. It rewrites known object and action aliases into canonical forms with a predefined, task-specific map in front of a frozen SmolVLA. On a filtered set of 10 LIBERO-Para episodes it succeeds in 2, against 0 with the paraphrase and 5 with the training instruction~\cite{zhang2026cia}. Our lookup uses a frozen sentence encoder~\cite{reimers2019sbert} instead of an alias map, maps the whole instruction, needs no rollouts and no training, and is evaluated in closed loop on 1,288 LIBERO-Para episodes for each of two models.
+Jang \emph{et al.}\ record all LIBERO-Goal goal predicates and gripper contacts at every step for prompts that specify no task~\cite{jang2026start}. Srivastava and Aqlan similarly use all ten goal predicates to identify the task OpenVLA executes under negated instructions. They find that the robot performs the forbidden task in 79\% of negated rollouts~\cite{srivastava2026goal}. Xie and Alanwar study instruction swaps and degradation for OpenVLA-OFT and $\pi_{0.5}$~\cite{xie2026language}. Kwon \emph{et al.}\ classify failures of these models on LIBERO-90 into four modes~\cite{kwon2026sentence}. We apply per-step goal and contact logging to paraphrase failures and use prompts without a task as behavioral reference conditions.
 
-For success checks, LIBERO-X notes that LIBERO's \texttt{In} predicate fires once an object crosses a region boundary~\cite{wang2026liberox}. Chen \emph{et al.} audit seven benchmarks, among them LIBERO-PRO and LIBERO-Plus, report 22 bugs and 4 design limitations, and revise permissive success checkers~\cite{chen2026faster}. SimAudit uses a language model to find scenes in which a checker and its instruction may disagree, rebuilds them in simulation, and two annotators confirm 61 defects in RoboTwin 2.0, RoboCasa365 and RoboDojo~\cite{song2026simaudit}. SimuGuard flags contact artifacts, object motion that neither the robot nor gravity explains, and finds them in 2 of 400 $\pi_{0.5}$ episodes on LIBERO~\cite{zhou2026simuguard}. A survey of verifiers for robot policies notes that benchmarks report the success rate far more often than the error rate of the check behind it~\cite{wan2026checker}. We are not aware of a published estimate of the precision and recall of LIBERO's success check against blind human labels of policy episodes.
+Li \emph{et al.}\ evaluate how accurately a paraphrase can be mapped to its training instruction, but report retrieval accuracy rather than policy performance after retrieval~\cite{li2026consensus}. CoBoVLA succeeds in 91.0\% of LIBERO-Para episodes when its language stage produces the canonical step codes, compared with 27.2\% otherwise~\cite{arora2026cobovla}. However, that stage is trained on 27,222 paraphrases and forms part of a new architecture. Watts and Cui rewrite instructions using rules distilled by a language model from scored rollouts~\cite{watts2026rephrase}. CIA-SmolVLA is the closest approach to our lookup method. It uses a predefined, task-specific map to normalize object and action aliases before passing the instruction to a frozen SmolVLA policy. On a filtered set of 10 LIBERO-Para episodes, it succeeds in 2 episodes, compared with 0 under the paraphrases and 5 under the training instructions~\cite{zhang2026cia}. Our method uses a frozen sentence encoder~\cite{reimers2019sbert} to match the whole instruction. It requires no policy rollouts or additional training to construct the mapping. We evaluate it in closed loop on 1,288 LIBERO-Para episodes for each of two models.
+
+Prior work also identifies limitations of benchmark success checkers. LIBERO-X notes that LIBERO's \texttt{In} predicate becomes true when an object crosses a region boundary~\cite{wang2026liberox}. Chen \emph{et al.}\ audit seven benchmarks, including LIBERO-PRO and LIBERO-Plus, identify 22 bugs and 4 design limitations, and revise permissive success checkers~\cite{chen2026faster}. SimAudit uses a language model to identify possible disagreements between instructions and checkers, then reconstructs the scenes in simulation. Two annotators confirm 61 defects across RoboTwin 2.0, RoboCasa365, and RoboDojo~\cite{song2026simaudit}. SimuGuard detects contact artifacts involving object motion that neither the robot nor gravity explains; it finds such artifacts in 2 of 400 $\pi_{0.5}$ episodes on LIBERO~\cite{zhou2026simuguard}. A survey of robot-policy verifiers notes that benchmarks report policy success rates much more often than checker error rates~\cite{wan2026checker}. We are not aware of a published estimate of the precision and recall of LIBERO's success checker against blind human labels of policy episodes.
 
 \section{Method}
-\subsection{Setup}
-We evaluate OpenVLA-OFT with the released LIBERO-Goal checkpoint~\cite{kim2025oft} and $\pi_{0.5}$ with the openpi \texttt{pi05\_libero} checkpoint~\cite{pi2025pi05}, each with the settings of its public LIBERO evaluation. An episode starts from one of the 50 saved initial states of a task, runs 10 settling steps and at most 300 policy steps, and succeeds at the first step at which the goal of the instructed task holds, as in LIBERO. After success the policy runs 20 more steps. All OpenVLA-OFT and $\pi_{0.5}$ episodes ran on NVIDIA V100 GPUs.
 
-\subsection{Conditions and pairing}
-All plans were fixed before any episode ran, with seed 645. The 4,092 LIBERO-Para paraphrases fall into 430 strata (task by paraphrase cell). The main paraphrase plan draws three paraphrases per stratum, 1,288 episodes, and each episode carries the weight of its stratum, so that the weighted success estimates the rate over all 4,092 paraphrases. The training instruction runs on all 500 initial states. Every episode has an initial-state key, and the fixture positions are seeded from that key, so two episodes with the same key start from the same scene. Reference conditions use the same keys: an empty prompt, a nonsense prompt with the same word lengths, the instruction of another task, the replication of LIBERO-Para's own protocol (one paraphrase per stratum, all from initial state 0), the wording inside five LIBERO task files, and for $\pi_{0.5}$, whose tokenizer keeps letter case, the training instruction with a capitalized first letter. A separate plan draws a fourth paraphrase per stratum (429 episodes), which serves as a second held-out set.
 
-\subsection{Per-step logging and behavior labels}
-After every control step we record the goal predicate of each of the ten tasks with LIBERO's own code, the open state of the three drawers and the stove, the gripper contacts with the four objects and three fixtures, and the end-effector and object poses. A failed episode then gets the first label that applies: A if the goal of another task holds for five steps in a row or at the last step; B if the first sustained gripper contact (five steps) is with an object the task does not manipulate, or if a cabinet task opens a wrong drawer; C if the first sustained contact is with an instructed object; D if there is no sustained contact; and U if two objects share the first contact. The goal of another task that already holds at the first step does not count. For prompts without a task the labels are G (some task completed), T (an object touched, nothing completed) and D. The labels describe behavior and are evidence about which task the robot acted on, not about the internal cause.
+\subsection{Evaluation Setup}
+We evaluate the released LIBERO-Goal checkpoint of OpenVLA-OFT~\cite{kim2025oft} and the \texttt{pi05\_libero} checkpoint of $\pi_{0.5}$ from openpi~\cite{pi2025pi05}. Each model uses the settings from its public LIBERO evaluation. An episode starts from one of the task's 50 saved initial states, includes 10 settling steps, and allows at most 300 policy steps. As in LIBERO, success is recorded at the first step when the instructed task's goal predicate becomes true. The policy then runs for 20 additional steps. All evaluations run on NVIDIA V100 GPUs, except for one rerun on an A40.
 
-\subsection{Trajectory classes}
-We reproduce the trajectory rule of LIBERO-Para~\cite{kim2026liberopara}. End-effector paths are resampled to 50 points, a reference path per task is the mean of the successful training-instruction paths, and a threshold per task is the largest dynamic-time-warping distance of these paths to their reference. A failed episode is Near-GT within the threshold of its own task, Cross-NearGT within the threshold of another task, and Far-GT otherwise.
+\subsection{Evaluation Conditions and Pairing}
+We fix the initial evaluation plans before running those experiments and use seed 645. Later additions are identified below. LIBERO-Para's 4,092 paraphrases are organized into 430 task-by-paraphrase strata. The main evaluation samples three paraphrases per stratum, or the only one available, for a total of 1,288 episodes. Episodes receive stratum weights so that weighted success estimates performance over all 4,092 paraphrases. We evaluate the training instructions on all 500 saved initial states. Each episode's initial-state key (task and state index) seeds the fixture positions, ensuring that episodes with the same key start from the same scene. We use matching keys for the following reference conditions:
 
-\subsection{Nearest-instruction lookup}
-A frozen sentence encoder (all-mpnet-base-v2~\cite{reimers2019sbert}, fixed before any result) maps each paraphrase to the training instruction with the highest cosine similarity, and the unchanged policy runs that instruction. Success is still scored against the task the paraphrase was written for.
+\begin{itemize}[\setlength{\IEEElabelindent}{0pt}\setlength{\itemsep}{0pt}]
+\item An empty prompt.
+\item A nonsense prompt with the same word lengths as the instruction.
+\item The training instruction for another task.
+\item A replication of LIBERO-Para's protocol: one paraphrase per stratum, with all episodes starting from initial state 0.
+\item Instructions written in five LIBERO task files, referred to below as \textbf{task-file instructions}.
+\item For $\pi_{0.5}$, a training instruction with its first letter capitalized. This model's tokenizer preserves letter case.
+\end{itemize}
 
-\subsection{Training on paraphrases}
-To test a fix on the language side that needs training, we continue training the released OpenVLA-OFT checkpoint with its own trainer and the recipe of Li \emph{et al.}~\cite{li2026consensus}. Training starts from step 50,000 with the released action head and proprioception projector and runs 2,000 steps with LoRA rank 32, learning rate $10^{-4}$ and an effective batch of 8, on the 428 LIBERO-Goal training demonstrations. In the augmentation arm, every training sample gets a random LIBERO-Para paraphrase of its task in place of the training instruction. The pool holds 2,218 paraphrases and excludes every paraphrase of our test plans, by identifier and by text. The control arm trains in the same way on the training instructions. Both arms run the paraphrase pilot (one paraphrase per stratum, 430 episodes), the extension plan (a fourth paraphrase per stratum, 429 episodes) and the 500 training-instruction episodes, which pair with the same episodes of the released checkpoint. After seeing these results, we also ran both arms on the 250 task-file wording episodes, a rewording from another source, and test them as a separate family.
+A separate extension set samples a fourth paraphrase from each of the 429 strata that have one. This set provides a second held-out evaluation.
 
-\subsection{Success-check audit}
-We sampled 100 episodes that LIBERO marks as success and 100 that it marks as failure from the OpenVLA-OFT training-instruction and paraphrase runs, with task 1 at 30\% because its goal uses \texttt{In}, which has no contact term. The clips were re-rendered from the saved simulator states, cut to the same length, named by random identifiers, and labeled by the author without the checker's outcome. Four days later, the author labeled 50 of these clips again, drawn at random and shown in a new order without the first labels.
+\subsection{Per-Step Logging and Behavior Labels}\label{sec:labels}
+After every control step, we use LIBERO's own code to record the goal predicate for each of the ten tasks. We also record the open states of the three drawers and the stove, gripper contacts with the four objects and three fixtures, and the poses of the end effector and objects. We assign each failed episode one behavior label, checking A first. Sustained contact means contact lasting five consecutive control steps.
 
-\subsection{Statistics}
-Rates come with 95\% Wilson intervals. Weighted rates use a bootstrap over episodes within tasks. Paired comparisons use exact McNemar tests on episodes with the same initial-state key, a bootstrap over keys within tasks for the difference, and Holm correction over the comparisons of each model.
+\vspace{3pt}
+{\noindent\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lL{0.235\columnwidth}L{0.635\columnwidth}@{}}
+\toprule
+Label & Name & Definition \\
+\midrule
+A & Another task completed & Another task's goal predicate holds for five consecutive steps or at the final step. A goal that already holds at the first step does not count. \\
+B & Wrong object or drawer & The first sustained gripper contact is with an object that the instructed task does not manipulate, or a cabinet task opens the wrong drawer. \\
+C & Correct object contacted; task not completed & The first sustained contact is with an object the task manipulates, not merely its destination, but the task is not completed. \\
+D & No sustained contact & The episode contains no sustained gripper contact. \\
+U & Tied first contact & Two objects share the first contact. \\
+\bottomrule
+\end{tabular}\par}
+\vspace{4pt}
+
+We refer to A episodes as \textbf{wrong-task failures} and C episodes as \textbf{correct-object failures}. These names describe observed behavior; they do not identify the internal cause of failure. For prompts that specify no task, we use G when some task is completed, T when an object is contacted but no task is completed, and D when there is no sustained contact.
+
+\subsection{Trajectory Classification}
+We reproduce LIBERO-Para's trajectory classification rule~\cite{kim2026liberopara}. We resample end-effector paths, which end at success or at step 300, to 50 points. For each task, the reference trajectory is the mean of successful trajectories under the training instruction. The task's distance threshold is the largest dynamic-time-warping distance between one of those successful trajectories and its reference. A failed episode is \textbf{Near-GT} if its trajectory is within the threshold for the instructed task. Otherwise, it is \textbf{Cross-NearGT} if it is within the threshold for another task. All remaining failures are \textbf{Far-GT}.
+
+\subsection{Nearest-Instruction Lookup}
+We use the frozen sentence encoder \texttt{all-mpnet-base-v2}~\cite{reimers2019sbert}, selected before examining results. It maps each paraphrase to the training instruction with the highest cosine similarity. The policy then receives that training instruction and runs without any other change. We score success against the task originally specified by the paraphrase, including when retrieval selects a different task.
+
+\subsection{Training with Paraphrases}
+After the main results, we test whether varying instructions during training reduces paraphrase failures. For OpenVLA-OFT, we continue training the released checkpoint using its trainer and the recipe of Li \emph{et al.}~\cite{li2026consensus}. We resume from step 50,000 with the released action head and proprioception projector. Training uses the 428 LIBERO-Goal demonstrations, 2,000 additional steps, LoRA rank 32, a learning rate of $10^{-4}$, and an effective batch size of 8. In the \textbf{augmentation arm}, each training sample receives a randomly selected LIBERO-Para paraphrase for its task in place of the training instruction. The pool contains 2,218 paraphrases. We exclude every evaluation paraphrase by both identifier and text. The \textbf{control arm} follows the same training procedure but retains the training instructions.
+
+We evaluate both arms on a pilot set with one paraphrase per stratum (430 episodes), the extension set with a fourth paraphrase per stratum (429 episodes), and the training instructions (500 episodes). These evaluations use episodes matched to those of the released checkpoint. After inspecting these results, we also evaluate both arms on the 250 task-file instruction episodes. We treat those comparisons as a separate statistical family.
+
+\subsection{Probing Hidden States Before the First Action}
+After inspecting the behavioral results, we analyze OpenVLA-OFT's hidden states. For every episode in the training-instruction, main paraphrase, and empty-prompt conditions, we reconstruct the first observation from the saved scene and run the released checkpoint once with that episode's instruction. We extract hidden states after every fourth language-model layer and average them across the 56 positions used by the action head. At each layer, we standardize the features and fit a multinomial logistic regression to the 500 training-instruction episodes, using task identity as the class label. Five-fold cross-validation grouped by initial state gives an accuracy of 1.0 from layer 4 onward. We then apply the probe to paraphrase episodes. We measure how often it identifies the instructed task and, for wrong-task failures, how often it identifies a task that the robot completes.
+
+\subsection{Auditing the Success Checker}
+We sample 100 episodes that LIBERO marks as successful and 100 that it marks as failed from the OpenVLA-OFT training-instruction and paraphrase evaluations. Task 1 accounts for 30\% of the audit because its goal uses the \texttt{In} predicate, which does not require contact. We re-render the clips from saved simulator states, cut or pad them to equal length, and assign random identifiers. The author labels them without seeing the checker's outcome. Four days later, the author labels a random subset of 50 clips again, in a new order and without access to the first labels.
+
+\subsection{Statistical Analysis}
+We report 95\% Wilson confidence intervals for unweighted rates. For weighted rates, we bootstrap episodes within tasks. Paired comparisons match episodes by initial-state key and use exact McNemar tests. We estimate confidence intervals for success-rate differences by bootstrapping keys within tasks. We apply Holm correction within each model's comparison family (Table~\ref{tab:paired}); separately added families are identified in Table~\ref{tab:step6paired}.
 
 \section{Results}
-\subsection{Paraphrases cost both models 25 to 30 points}
-Table~\ref{tab:success} shows success for every condition. With paraphrases, the weighted success is 64.6\% for OpenVLA-OFT and 72.8\% for $\pi_{0.5}$, close to the published 64.7\% and 71.4\%. The fourth paraphrase per stratum gives 62.9\% and 74.6\%, and LIBERO-Para's own protocol gives 59.9\% and 70.6\%. Paired on the same initial states, the paraphrase costs 29.6 points (key bootstrap [26.7, 32.5]) and 24.5 points ([21.8, 27.2]). With the training instruction, $\pi_{0.5}$ matches its published 97.6\%, while OpenVLA-OFT reaches 94.8\%, 3.1 points under the published 97.9\%. A rerun on an A40 gave 95.6\% with mostly the same failing episodes, so the GPU type does not explain this gap. The instruction of another task leads to that task in 96.6\% and 97.4\% of episodes, so the language input decides the task in this scene.
+
+
+\subsection{Rewording Instructions Reduces Success by About 25 to 30 Percentage Points}
+Table~\ref{tab:success} reports success under each condition. Weighted success on the main paraphrase set is 64.6\% for OpenVLA-OFT and 72.8\% for $\pi_{0.5}$, close to the published rates of 64.7\% and 71.4\%. On the extension set, weighted success is 62.9\% and 74.6\%, respectively. Replicating LIBERO-Para's initial-state-0 protocol gives weighted success of 59.9\% and 70.6\%. When episodes are paired by initial state, paraphrases reduce success by 29.6 percentage points for OpenVLA-OFT, with a key-bootstrap 95\% confidence interval of [26.7, 32.5], and by 24.5 points for $\pi_{0.5}$, with an interval of [21.8, 27.2]. With the training instructions, $\pi_{0.5}$ matches its published success rate of 97.6\%. OpenVLA-OFT reaches 94.8\%, which is 3.1 points below its published rate of 97.9\%. An A40 rerun reaches 95.6\% and fails on mostly the same episodes, so changing the GPU does not close this gap. When given another task's instruction, the models complete that task in 96.6\% and 97.4\% of episodes, respectively. Thus, changing the instruction usually changes which task the policy completes in this scene.
 
 \begin{table*}[t]
 \centering
-\caption{Success per condition in percent, with 95\% intervals. Weighted rates estimate the rate over all 4,092 LIBERO-Para paraphrases. The instruction of another task is scored against that task.}
+\caption{Success Under Each Evaluation Condition}
 \label{tab:success}
-\input{tables/success.tex}
+\tabnote{\textwidth}{Success rates are percentages with 95\% confidence intervals. Weighted rates estimate performance over all LIBERO-Para paraphrases in the sampled strata. In the another-task condition, success is scored against the task named by the replacement instruction. Blank weighted entries indicate that no weighted rate is reported. Published results~\cite{kim2026liberopara}: OpenVLA-OFT achieves 97.9\% with training instructions and 64.7\% with paraphrases; $\pi_{0.5}$ achieves 97.6\% and 71.4\%, respectively.}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrllrll}
+\toprule
+ & \multicolumn{3}{c}{OpenVLA-OFT} & \multicolumn{3}{c}{$\pi_{0.5}$} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Condition & Episodes & Success (\%) & Weighted success (\%) & Episodes & Success (\%) & Weighted success (\%) \\
+\midrule
+Training instruction & 500 & 94.8 [92.5, 96.4] &  & 500 & 97.6 [95.9, 98.6] &  \\
+Paraphrase: main set & 1288 & 65.1 [62.5, 67.7] & 64.6 [62.1, 67.1] & 1288 & 73.1 [70.6, 75.4] & 72.8 [70.5, 75.0] \\
+Paraphrase: extension set (fourth per stratum) & 429 & 63.2 [58.5, 67.6] & 62.9 [58.5, 67.3] & 429 & 74.6 [70.3, 78.5] & 74.6 [70.5, 78.4] \\
+Paraphrase: initial state 0 & 430 & 60.5 [55.8, 65.0] & 59.9 [55.7, 64.0] & 430 & 70.9 [66.5, 75.0] & 70.6 [66.3, 74.5] \\
+Nearest-instruction lookup & 1288 & 81.9 [79.7, 83.9] & 81.7 [79.8, 83.7] & 1288 & 83.0 [80.8, 84.9] & 82.8 [80.9, 84.7] \\
+Training instruction: first letter capitalized &  & Not run &  & 500 & 97.0 [95.1, 98.2] &  \\
+Task-file instructions & 250 & 68.4 [62.4, 73.8] &  & 250 & 86.8 [82.0, 90.4] &  \\
+Another task's instruction & 500 & 96.6 [94.6, 97.9] &  & 500 & 97.4 [95.6, 98.5] &  \\
+\bottomrule
+\end{tabular}%
+}
 \end{table*}
 
-\subsection{RQ1: most paraphrase failures complete another task}
-Fig.~\ref{fig:labels} shows the behavior labels. Under the training instruction, the few failures mostly reach the right object and do not finish (C in 16 of 26 for OpenVLA-OFT and 8 of 12 for $\pi_{0.5}$). Under paraphrases the picture changes: 264 of 449 OpenVLA-OFT failures (58.8\%) and 287 of 347 $\pi_{0.5}$ failures (82.7\%) complete another task. With an empty or a nonsense prompt, the robot completes some task in 82.2\% to 92.8\% of episodes. The completed tasks follow each model's habits. For OpenVLA-OFT, the most common pattern is the bowl on the stove with the stove turned on (135 of 264 A failures), which is also the most common outcome of its nonsense prompt. For $\pi_{0.5}$, the bowl on the stove (74) and the bowl on the plate (66) lead. In behavior, paraphrase failures look like episodes without a usable instruction, which fits the wrong-task reading.
+\subsection{Most Paraphrase Failures Complete Another Task}
+Figure~\ref{fig:labels} and Table~\ref{tab:labelcounts} compare behavior labels across conditions. Under the training instructions, most failures contact the correct object but do not finish the task: 16 of 26 OpenVLA-OFT failures and 8 of 12 $\pi_{0.5}$ failures receive label C. Under paraphrases, most failures instead complete another task: 264 of 449 OpenVLA-OFT failures (58.8\%) and 287 of 347 $\pi_{0.5}$ failures (82.7\%) receive label A. With empty or nonsense prompts, the robot completes some task in 82.2\% to 92.8\% of episodes. The tasks completed differ by model. For OpenVLA-OFT, the most frequent outcome is a bowl on the stove with the stove turned on, accounting for 135 of 264 A failures. This is also its most frequent outcome with the nonsense prompt. For $\pi_{0.5}$, the most frequent outcomes are a bowl on the stove (74 episodes) and a bowl on the plate (66 episodes). These behavioral similarities are consistent with the interpretation that many paraphrase failures involve acting on the wrong task. The type of rewording also matters (Table~\ref{tab:axis}). Changing only action words leaves success at 93.3\% for OpenVLA-OFT and 93.6\% for $\pi_{0.5}$. Conditions involving object synonyms yield success rates of 37.9\% to 58.5\%, and most failures in those conditions complete another task.
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=\columnwidth]{fig_labels.pdf}
-\caption{Behavior labels of failed episodes under the training instruction and under paraphrases, next to all episodes of the empty and nonsense prompts. Error bars are 95\% Wilson intervals of the first segment.}
+\caption{Behavior Under Training Instructions, Paraphrases, and Prompts Without a Task. Behavior labels for failed episodes under the training instructions and paraphrases, compared with all episodes under empty and nonsense prompts. Each bar shows the percentage of episodes in each behavior category. Error bars show 95\% Wilson confidence intervals for the first segment: A for conditions with an instructed task and G for prompts without one.}
 \label{fig:labels}
 \end{figure}
 
-The kind of rewording matters (Table~\ref{tab:axis} in the appendix). Rewording only the action words leaves success at 93.3\% and 93.6\%, while synonyms for the objects bring it down to 37.9\% to 58.5\%, and most of those failures complete another task.
+\subsection{Probing the Task Completed by OpenVLA-OFT Before Its First Action}
+We add this analysis after the other results. At the final layer, the probe identifies the instructed task in 811 of 839 successful paraphrase episodes and in 73 of 88 correct-object failures. Among the 264 wrong-task failures, it identifies the instructed task in 84 episodes and a completed task in 131. Shuffling its predictions across these episodes gives 94 matches on average, whereas always answering ``put the bowl on the stove'' gives 154. Between layers 8 and 12, matches with a completed task rise from 26 to 117, while predictions of the instructed task fall from 137 to 83 and, in correct-object failures, from 62 to 41 of 88 (Figure~\ref{fig:probe}).
 
-\subsection{RQ2: trajectory classes do not separate the failure types}
-Table~\ref{tab:traj} crosses the trajectory classes with the labels. For OpenVLA-OFT, 442 of 449 failures are Far-GT, including 87 of the 88 failures that reach the right object. For $\pi_{0.5}$, 267 of 347 failures are Far-GT and 79 are Cross-NearGT, 77 of them A. A Far-GT trajectory therefore covers right-object failures as well as wrong-task failures, and it cannot by itself support the reading that paraphrases disrupt task identification. As a check of the rule itself, added after the main results, it calls 92.4\% and 96.3\% of the successful paraphrase episodes Near-GT.
-
-\begin{table}[t]
+\begin{figure}[t]
 \centering
-\caption{Trajectory class against behavior label for failed paraphrase episodes.}
-\label{tab:traj}
-\resizebox{\columnwidth}{!}{\input{tables/traj.tex}}
-\end{table}
+\includegraphics[width=\columnwidth]{fig_probe.pdf}
+\caption{Task Predictions from OpenVLA-OFT's Hidden States Before the First Action. Task predictions from linear probes of OpenVLA-OFT's hidden states at the positions used by the action head. The horizontal axis identifies the language-model layer. The vertical axis shows the percentage of episodes assigned to the indicated task within each outcome group. For successful episodes and correct-object failures (C), we report predictions of the instructed task. For wrong-task failures (A), we report predictions of both the instructed task and the task eventually completed. All hidden states are collected before the first policy action.}
+\label{fig:probe}
+\end{figure}
 
-\subsection{RQ3: a training-free lookup recovers part of the loss}
-The encoder maps 3,533 of the 4,092 paraphrases (86.3\%) to the right training instruction. In closed loop, success rises from 65.1\% to 81.9\% for OpenVLA-OFT and from 73.1\% to 83.0\% for $\pi_{0.5}$, paired gains of 16.8 ([13.8, 19.7]) and 9.9 ([7.4, 12.5]) points. Table~\ref{tab:lookup} splits the result by retrieval. With the right instruction, success is 95.6\% and 96.9\%, at the level of the training instruction. With a wrong one, the robot almost never succeeds and instead completes the retrieved task in 172 of 184 and 177 of 185 failures. The lookup helps under both explanations, so it is a baseline that new methods should beat, not evidence for one of them.
+\subsection{The Far-GT Class Does Not Separate the Failure Types}
+Table~\ref{tab:traj} compares trajectory classes with behavior labels. For OpenVLA-OFT, 442 of 449 failures are Far-GT, including 87 of the 88 correct-object failures. For $\pi_{0.5}$, 267 of 347 failures are Far-GT and 79 are Cross-NearGT; 77 of the Cross-NearGT failures receive behavior label A. Far-GT therefore includes both failure types and cannot alone establish that a paraphrase disrupted task identification. As a check added last, we cut every failed path at step 90, near the median success step. Then 145 of 264 and 210 of 287 wrong-task failures are Cross-NearGT, compared with 2 other failures per model.
 
-\begin{table}[t]
-\centering
-\caption{Nearest-instruction lookup on the 1,288 paraphrase episodes, split by whether the retrieved instruction is the right one.}
-\label{tab:lookup}
-\resizebox{\columnwidth}{!}{\input{tables/lookup.tex}}
-\end{table}
+\subsection{Nearest-Instruction Lookup Recovers Part of the Lost Success}
+The encoder maps 3,533 of the 4,092 paraphrases (86.3\%) to the correct training instruction. In closed-loop evaluation, unweighted success increases from 65.1\% to 81.9\% for OpenVLA-OFT and from 73.1\% to 83.0\% for $\pi_{0.5}$. The paired gains are 16.8 percentage points [13.8, 19.7] and 9.9 points [7.4, 12.5], respectively. Table~\ref{tab:lookup} separates episodes by retrieval correctness. When retrieval is correct, success is 95.6\% for OpenVLA-OFT and 96.9\% for $\pi_{0.5}$, comparable to success under the training instructions. When retrieval is incorrect, success is 1 and 0 of 185 episodes, compared with 74 and 81 under the original paraphrases. Instead, the robot completes the retrieved task in 172 of 184 OpenVLA-OFT failures and 177 of 185 $\pi_{0.5}$ failures. Lookup could help under either proposed explanation of paraphrase failure. Its effectiveness therefore does not distinguish between those explanations. It provides a baseline against which to evaluate new methods.
 
-\subsection{RQ4: the success check holds up}
-Table~\ref{tab:audit} shows the audit. The human label matched LIBERO's outcome on all 200 clips, and the second pass gave the same label on all 50 relabeled clips (Cohen's $\kappa = 1.0$). The upper ends of the two-sided 95\% Wilson intervals of the error rate are 11.4\% on task 1 and 5.2\% on the other tasks, per stratum. In 7 of the 100 audited successes the goal no longer held 20 steps after success, and all 7 were still labeled as successes.
+\subsection{The Checker and Human Labels Agree on All Audited Clips}
+Table~\ref{tab:audit} reports the audit results. The human label agrees with LIBERO's outcome on all 200 clips. The second labeling pass agrees with the first on all 50 relabeled clips, giving Cohen's $\kappa = 1.0$. Within each checker-outcome stratum, the upper endpoint of the two-sided 95\% Wilson interval for the disagreement rate is 11.4\% for task 1 and 5.2\% for the other tasks. These bounds reflect the limited number of audited clips. In 7 of the 100 audited successes, the goal predicate no longer holds 20 steps after success is first recorded. The human still labels all 7 as successful.
 
-\begin{table}[t]
-\centering
-\caption{Audit of LIBERO's success check against blind human labels (OpenVLA-OFT episodes).}
-\label{tab:audit}
-\resizebox{\columnwidth}{!}{\input{tables/audit.tex}}
-\end{table}
+\subsection{Paraphrase Training Reduces Wrong-Task Failures, with Smaller Gains on Task-File Instructions}
+Table~\ref{tab:step6} compares the trained arms with the released checkpoints. For OpenVLA-OFT, paraphrase augmentation increases pilot-set success from 63.5\% for the control to 86.0\%. The paired gain is 22.6 percentage points, with a key-bootstrap interval of [17.9, 27.0] and Holm-adjusted $p = 5.9 \times 10^{-19}$. On the extension set, success increases from 60.8\% to 84.4\%, a gain of 23.5 points [19.1, 28.2]. The control's differences from the released checkpoint are 0.5 points on the pilot set and $-$2.3 points on the extension set, with Holm-adjusted $p = 0.86$ and $0.74$. Thus, the matched control supports attributing the improvement to instruction variation rather than additional training alone. With the training instructions, the augmentation and control arms achieve 96.0\% and 97.2\%, respectively, a difference of $-$1.2 points [$-$3.0, 0.6]. Table~\ref{tab:step6paired} lists all nine comparisons.
 
-\subsection{Training on paraphrases removes most wrong-task failures}
-Table~\ref{tab:step6} compares the two arms with the released checkpoint. Training on paraphrases raises success on the held-out pilot paraphrases from 63.5\% for the control to 86.0\%, a paired gain of 22.6 points (key bootstrap [17.9, 27.0], Holm $p = 5.9\times10^{-19}$), and on the fourth paraphrase per stratum from 60.8\% to 84.4\% (23.5 points, [19.1, 28.2]). The control does not differ from the released checkpoint on either set (0.5 and $-2.3$ points, Holm $p = 0.86$ and $0.74$), so the gain comes from the varied instructions and not from the extra training. With the training instruction, the two arms reach 96.0\% and 97.2\% (difference $-1.2$ points, [$-3.0$, $0.6$]). Table~\ref{tab:step6paired} in the appendix lists all nine comparisons.
+Most of the improvement comes from fewer wrong-task failures. On the pilot set, A failures fall from 93 under the control and 96 under the released checkpoint to 17 under augmentation. Correct-object failures remain at 27 under augmentation and control, compared with 29 under the released checkpoint. Among the 96 episodes in which the released checkpoint completes another task, 73 become successes after paraphrase training, 12 still complete another task, and 9 contact the correct object without finishing. After augmentation, correct-object failures form the largest failure group, accounting for 27 of 60 failures. This resembles the training-instruction condition, where 16 of the released checkpoint's 26 failures involve the correct object. For OpenVLA-OFT, transfer to task-file instructions is limited. The augmentation arm achieves 74.8\%, compared with 68.4\% for the control. The gain is 6.4 points [2.4, 10.8], with Holm-adjusted $p = 0.0498$ across the three added comparisons. Wrong-task failures (33 versus 37 for the control) fall from 30 to 13 on one instruction but rise from 6 to 20 on another. Adding LIBERO-PRO rewordings does not improve this transfer. The mixed-source arm (Appendix~\ref{app:method}) achieves 72.4\% on task-file instructions, compared with 74.8\% for the augmentation arm, a difference of $-$2.4 points [$-$6.0, 1.2]. On the pilot set, it achieves 82.3\% versus 86.0\%, a difference of $-$3.7 points [$-$7.2, $-$0.2], with exact $p = 0.052$ and Holm-adjusted $p = 0.26$. It achieves 95.6\% with the training instructions. On task-file instructions, A failures fall from 33 under augmentation to 20 under mixed-source training, but B failures rise from 17 to 32. The additional wording source changes the failure pattern without improving overall success in this experiment.
 
-The gain comes mostly from the wrong-task failures. On the pilot, failures that complete another task fall from 93 under the control (96 under the released checkpoint) to 17, while right-object failures stay at 27 (29). Of the 96 pilot episodes in which the released checkpoint completed another task, 73 succeed after training on paraphrases, 12 still complete another task and 9 reach the right object without finishing. After training, right-object failures are the largest group (27 of 60), as they are under the training instruction (16 of 26 for the released checkpoint).
-
-The fix carries over only in part to another kind of rewording. On the task-file wording, the arm trained on paraphrases reaches 74.8\% against 68.4\% for the control, a gain of 6.4 points ([2.4, 10.8], Holm $p = 0.0498$ over the three added comparisons), and the failures that complete another task barely change (33 against 37).
-
-\begin{table*}[t]
-\centering
-\caption{Training OpenVLA-OFT on paraphrases. Success in percent with 95\% intervals; A to D count the failures on the 430 pilot episodes. All three models run the same episodes, and no test paraphrase is in the training pool. The task-file wording was added after the other results.}
-\label{tab:step6}
-\resizebox{\textwidth}{!}{\input{tables/step6.tex}}
-\end{table*}
+Paraphrase training also improves $\pi_{0.5}$ (Appendix~\ref{app:method}). On the pilot set, the augmentation arm achieves 87.9\%, compared with 71.2\% for the control. The paired gain is 16.7 points [12.6, 20.7], with Holm-adjusted $p = 5.5 \times 10^{-14}$. A failures fall from 102 to 41. Of the 93 pilot episodes in which the released checkpoint completes another task, 60 become successes after augmentation and 33 still complete another task. Wrong-task failures remain the largest failure group, accounting for 41 of 52 failures. On task-file instructions, success rises from 81.6\% for the control to 92.4\% under augmentation, a gain of 10.8 points [6.0, 15.6], with Holm-adjusted $p = 0.0002$. A failures fall from 21 to 4, mostly on one instruction (17 to 1). Part of $\pi_{0.5}$'s augmentation-control difference reflects a decline in the control. Relative to the released checkpoint, the control loses 3.0 points on the pilot set and 5.2 points on task-file instructions, with Holm-adjusted $p = 0.047$ and $0.038$. Compared directly with the released checkpoint, augmentation gains 13.7 points [10.0, 17.4] on the pilot set and 5.6 points [1.2, 10.0] on task-file instructions. The released checkpoint already achieves 86.8\% on the latter condition.
 
 \section{Discussion and Limitations}
-The labels separate two cases that trajectory distance merges. For both models, a paraphrase failure is usually a clean execution of another task, and the language input decides the task in this scene. This supports a fix on the language side, and the lookup gives such a fix without any training. Training on paraphrases points the same way for OpenVLA-OFT. Varying only the instructions during training removes most wrong-task failures, while the same training on the training instructions leaves paraphrase success unchanged. The much smaller gain on the task-file wording suggests that the fix covers rewordings like those it was trained on, not rewording in general. The evidence is behavioral, so it does not show where inside the model the instruction is lost, and it does not contradict an internal probe that finds the task identity in the representation~\cite{yin2026gsr}. Jiang \emph{et al.} report such a split for target substitutions on LIBERO-Object and a real robot, where linear probes recover the instructed target while the policies mostly grasp the original one~\cite{jiang2026encoded}. Kurihara and Sunamoto see the other pattern for GR00T N1.7 on two LIBERO-Spatial tasks, where landmark synonyms reach the named bowl and fall short at completion~\cite{kurihara2026landmark}, so the answer can depend on the model, the suite and the kind of rewording.
+Behavior labels distinguish failure types that the Far-GT class groups together. For both models, most paraphrase failures satisfy another task's goal predicate. Replacing the instruction with another task's instruction also usually changes the task completed. These observations support testing interventions on the language side, and nearest-instruction lookup provides one such intervention without additional training. The training results provide further support for instruction variation. For both models, varying only the instructions during training substantially reduces wrong-task failures on held-out LIBERO-Para paraphrases. The matched control leaves paraphrase success approximately unchanged for OpenVLA-OFT and slightly reduces it for $\pi_{0.5}$. Transfer beyond that wording source is less consistent. For OpenVLA-OFT, the smaller gain on task-file instructions suggests that the augmentation mainly helps with rewordings similar to those seen during training. Adding LIBERO-PRO rewordings that retain object names does not improve this transfer. For $\pi_{0.5}$, augmentation also reduces wrong-task failures on task-file instructions, but its gain over the released checkpoint is similar to OpenVLA-OFT's (5.6 and 6.4 points). Whether additional training rewordings that change object names would help remains an open question.
 
-Our results have clear limits. We use one benchmark with one scene, two models and simulation only, and all paraphrases come from LIBERO-Para. Each paraphrase runs from one initial state, and $\pi_{0.5}$ samples noise at every call, so its episodes do not repeat exactly. The first-sustained-contact rule can label a failed grasp of the instructed object as B when the gripper then touches another object. The audit has one rater and covers OpenVLA-OFT only. Its second pass came four days after the first instead of the planned week, so memory may raise the agreement, and its clips start before any motion when the episode is short, which only successful episodes are. OpenVLA-OFT stays 3.1 points under its published success with the training instruction. The training test uses one model, one recipe and one seed, and its training and test paraphrases come from the same generator. On the one other kind of rewording we tested, the gain is much smaller.
+The probe provides a complementary view of OpenVLA-OFT. At the final layer, it identifies a completed task in 131 of 264 wrong-task failures and the instructed task in 73 of 88 correct-object failures. The first count is above chance but below a constant guess, so it is only weak support for the wrong-task interpretation. It does not rule out GSR's explanation~\cite{yin2026gsr}: at the final layer, the probe still identifies the instructed task in about a third of wrong-task failures. More generally, a linear probe reveals information that can be decoded, not necessarily information the policy uses to select actions. Related studies also find differences between decodable information and behavior. Under target substitutions on LIBERO-Object and a real robot, Jiang \emph{et al.}\ decode the instructed target while the policies usually grasp the original target~\cite{jiang2026encoded}. Jin \emph{et al.}\ report that OpenVLA's actions respond to fewer than 8\% of target-name and relation substitutions in LIBERO-style scenes, although the target remains decodable from its representations~\cite{jin2026stage}. The dominant failure mechanism may therefore vary across models, task suites, and kinds of rewording.
+
+Our evaluation has several limitations. It covers two models, one benchmark scene, and simulation only. The main paraphrase evaluations use LIBERO-Para; the only other source is five task-file instructions, each run 50 times. Each sampled paraphrase is evaluated from one initial state. $\pi_{0.5}$ also samples noise at every policy call, so repeated episodes need not match exactly. The behavior labels have limits. The first-sustained-contact rule can assign B after an unsuccessful grasp of the instructed object if the gripper subsequently makes sustained contact with another object. The probe covers only OpenVLA-OFT and only the first policy step. It is linear and correlational. The audit uses one rater and covers only OpenVLA-OFT. The second pass occurs four days after the first rather than after the planned week, so memory may increase agreement. For short episodes, clips begin before the first motion; only successful episodes are short, creating a possible visual cue to outcome. OpenVLA-OFT's training-instruction success remains 3.1 percentage points below its published result. The training experiments use one recipe per model and one run per arm. The $\pi_{0.5}$ training arms are added after the other results. The LIBERO-Para training and held-out paraphrases come from the same generator, and OpenVLA-OFT's gain is much smaller on the one additional wording source we evaluate.
 
 \section{Conclusion}
-In this work, we labeled what the robot does when a paraphrase makes a VLA fail. For OpenVLA-OFT and $\pi_{0.5}$ on LIBERO-Goal, most paraphrase failures complete another task, as the robot does without a usable instruction, while trajectory distance cannot tell these failures from fumbles of the right object. A frozen nearest-instruction lookup recovers part of the loss and reaches the training-instruction level whenever its retrieval is right. Per-step behavior logs are cheap to record, and we suggest reporting them alongside success in robustness benchmarks. Training on paraphrases removes most of these wrong-task failures for OpenVLA-OFT on held-out LIBERO-Para paraphrases, but helps much less on another kind of rewording. Future work should test such fixes on rewordings from other sources and on more models and suites, and report how the behavior labels change along with success.
-
-\section*{Disclosures}
-I am working alone, with no collaborators inside or outside the class. This project is not used for any other class and is not part of my ongoing research.
+We classify what robots do when reworded instructions cause VLA failures. On LIBERO-Goal, most paraphrase failures of OpenVLA-OFT and $\pi_{0.5}$ complete another task, which is also common under prompts without a usable instruction. The Far-GT class does not separate these outcomes from failures that contact the correct object. For OpenVLA-OFT, a linear probe applied before the first policy action identifies a completed task in approximately half of wrong-task failures, which is above chance but below always guessing the most common outcome. Nearest-instruction lookup recovers part of the success lost to paraphrases and achieves performance comparable to the training-instruction condition when retrieval is correct. These results support reporting per-step goal and contact logs alongside success rates in robustness evaluations. Paraphrase training removes most wrong-task failures on held-out LIBERO-Para paraphrases for OpenVLA-OFT and more than half for $\pi_{0.5}$. On the five task-file instructions, the gains over the released checkpoints are smaller and similar for both models (6.4 and 5.6 points), and a second training wording source does not improve OpenVLA-OFT's result. Future work should evaluate language interventions across more wording sources, models, and task suites, reporting changes in behavior categories as well as overall success.
 
 \begin{thebibliography}{99}
 
@@ -173,6 +233,9 @@ M.~Jang, J.-W.~Choi, Y.~Yoon, and D.~Kim, ``VLA policies do not know when not to
 \bibitem{li2026consensus}
 H.~Li, S.~Tan, T.~Ashizawa, B.~Yen, and K.~Nakadai, ``Paraphrase consensus is not self-consistency: Instruction reliance and robustness in VLA policies,'' \emph{arXiv preprint arXiv:2610.19438}, 2026.
 
+\bibitem{zhou2025liberopro}
+X.~Zhou, Y.~Xu, G.~Tie, Y.~Chen, G.~Zhang, D.~Chu, P.~Zhou, and L.~Sun, ``LIBERO-PRO: Towards robust and fair evaluation of vision-language-action models beyond memorization,'' \emph{arXiv preprint arXiv:2510.03827}, 2025.
+
 \bibitem{chen2026retrieve}
 H.-J.~Chen \emph{et al.}, ``When instructions retrieve trajectories: Diagnosing and mitigating generalization failures in VLA models,'' \emph{arXiv preprint arXiv:2609.39971}, 2026.
 
@@ -189,7 +252,7 @@ S.~Srivastava and F.~Aqlan, ``Localizing and editing the goal representation of 
 P.~Xie and A.~Alanwar, ``Where should language sit in a multimodal model? Lessons from what language does to human perception and cognition,'' \emph{arXiv preprint arXiv:2609.07474}, 2026.
 
 \bibitem{kwon2026sentence}
-O.~Kwon, P.~Ortega-Kral, A.~Bucker, and J.~Oh, ``What can one sentence fix? A failure taxonomy and a minimal language correction for frozen VLA policies,'' \emph{arXiv preprint arXiv:2608.29967}, 2026.
+O.~Kwon, P.~Ortega-Kral, A.~Bucker, and J.~Oh, ``What can one sentence fix? A failure taxonomy and a minimal language correction for frozen VLA policies,'' in \emph{CoRL 2026 Workshop on Learning from Corrections and Interventions}, 2026, arXiv:2608.29967.
 
 \bibitem{watts2026rephrase}
 M.~Watts and Y.~Cui, ``Rephrase before you act: Characterizing and mitigating language sensitivity in vision-language-action models,'' \emph{arXiv preprint arXiv:2610.10526}, 2026.
@@ -218,36 +281,289 @@ Y.~Wan \emph{et al.}, ``No free checker: A survey of verifiers for robot policie
 \bibitem{jiang2026encoded}
 S.~Jiang \emph{et al.}, ``Encoded but not in control: Revealing the grounding gap in vision-language robot policies,'' \emph{arXiv preprint arXiv:2610.06235}, 2026.
 
+\bibitem{jin2026stage}
+B.~Jin, Y.~Liang, and H.~Shen, ``STAGE: Diagnosing semantic transfer at grounded execution in embodied agents,'' in \emph{Findings of ACL: EMNLP}, 2026, arXiv:2609.13458.
+
 \end{thebibliography}
 
-\appendix
-\section{Additional tables}
-\begin{table}[h]
+\appendices
+\section{Disclosures}
+\paragraph{Team and Collaborators} I worked alone, with no collaborators inside or outside the class.
+
+\paragraph{Other Classes and Research} I am not using this project for another class, and it is not part of my ongoing research.
+
+\paragraph{Use of LLMs} I used Claude Opus 5.5 through Claude Code throughout the project. It wrote most of the code, ran experiments on USC CARC, generated plots and tables, and executed the analysis code. I conducted most of the related-work search with help from Perplexity. Claude Code later searched for additional papers, some of which are cited in this report.
+
+Claude Code also drafted the report and presentation from the project results and notes, and revised the presentation through several rounds of my feedback. I selected the research question and experimental design, made the project decisions, labeled all audit clips, and checked the results and text. I also used ChatGPT to revise the report's wording for clarity.
+
+After I completed my audit labels, three other models, ChatGPT 6.1 Astra, Gemini 4 Neon, and Claude Sonnet 5.5, labeled still frames from the same 200 clips as an additional check. They also reviewed a summary of the results and identified possible problems, leading to further checks. None of their labels is used in this report. Before submission, ChatGPT, Gemini, and a new Claude session also reviewed the report for errors, and Claude Code checked their comments against the data and suggested corrections.
+
+\section{Additional Method Details}\label{app:method}
+\paragraph{Training with Paraphrases} We then train a third, \textbf{mixed-source arm} by adding LIBERO-PRO's LIBERO-Goal rewordings~\cite{zhou2025liberopro} to the LIBERO-Para pool. Of its 30 sentences, we retain 25 and exclude the 5 that match sentences in our evaluation plans. We repeat the retained sentences so that they make up approximately half of each task's instruction list. All 25 retain the object names while changing the verb, preposition, or word order. The mixed-source arm trains on a V100; the control and augmentation arms train on an L40S. We evaluate the mixed-source arm on the pilot set, the training instructions, and the task-file instructions.
+
+Finally, we train control and augmentation arms for $\pi_{0.5}$ from its released checkpoint. We use openpi's LoRA setup, with rank 16 in the language model and rank 32 in the action expert, a peak learning rate of $5 \times 10^{-5}$ with cosine decay, a batch size of 8, and 2,000 steps. This gives the same number of training samples as the OpenVLA-OFT arms. Both $\pi_{0.5}$ arms use the same demonstrations and paraphrase pool, train on a V100, and are evaluated on the pilot set and the task-file instructions. One pilot paraphrase differs from a training paraphrase only by a comma; leaving it out changes no pilot rate by more than 0.2 points.
+
+\paragraph{Probing Hidden States Before the First Action} For every episode in the training-instruction, main paraphrase, and empty-prompt conditions, we reconstruct the first observation from the saved scene and run the released checkpoint once with that episode's instruction. The resulting first action chunk exactly matches the recorded chunk in 2,050 of 2,288 episodes. In the remaining episodes, the difference is at most 0.0142.
+
+\paragraph{Probing the Task Completed by OpenVLA-OFT Before Its First Action} At the final layer, the probe identifies the instructed task in 811 of 839 successful paraphrase episodes and in 73 of 88 correct-object failures. Among the 264 wrong-task failures, it identifies the instructed task in 84 episodes and the completed task in 131. A separate probe applied to the prompt's mean token embedding, before contextual processing, identifies the instructed task in 162 of these failures and the completed task in 38. Thus, the probe's predictions change as the network processes the prompt. A nearest-centroid classifier, which does not fit a logistic-regression probe, gives a similar pattern. Under empty prompts, the hidden-state predictions identify turning on the stove in 375 of 500 episodes. This is also the task the robot completes most often in that condition.
+
+\paragraph{Trajectory Classes of Successful Episodes} As a check added after the main results, we also apply the rule to successful paraphrase episodes. It classifies 92.4\% of OpenVLA-OFT successes and 96.3\% of $\pi_{0.5}$ successes as Near-GT.
+
+\clearpage
+\section{Additional Tables}
+Table~\ref{tab:pertask} reports success by task. Lookup lowers success on tasks 4 and 7 for both models and on task 5 for $\pi_{0.5}$, because retrieval is often incorrect for these tasks.
+
+\begin{table}[!tb]
 \centering
-\caption{Paraphrase episodes by LIBERO-Para type: success in percent with 95\% Wilson intervals, and the number of A among the failures.}
-\label{tab:axis}
-\resizebox{\columnwidth}{!}{\input{tables/axis.tex}}
+\caption{Trajectory Classes and Behavior Labels for Failed Paraphrase Episodes}
+\label{tab:traj}
+\tabnote{\columnwidth}{Entries are episode counts. Behavior labels A, B, C, D, and U are defined in Section~\ref{sec:labels}.}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{llrrrrrr}
+\toprule
+Model & Trajectory class & A & B & C & D & U & Total failures \\
+\midrule
+OpenVLA-OFT & Near-GT & 0 & 0 & 0 & 0 & 0 & 0 \\
+ & Cross-NearGT & 6 & 0 & 1 & 0 & 0 & 7 \\
+ & Far-GT & 258 & 65 & 87 & 30 & 2 & 442 \\
+\midrule
+$\pi_{0.5}$ & Near-GT & 0 & 0 & 1 & 0 & 0 & 1 \\
+ & Cross-NearGT & 77 & 2 & 0 & 0 & 0 & 79 \\
+ & Far-GT & 210 & 32 & 25 & 0 & 0 & 267 \\
+\bottomrule
+\end{tabular}%
+}
 \end{table}
 
-\begin{table}[h]
+\begin{table}[!tb]
 \centering
-\caption{Behavior labels per condition. Failures for conditions with an instructed task, all episodes for the prompts without one.}
-\label{tab:labelcounts}
-\resizebox{\columnwidth}{!}{\input{tables/labels.tex}}
+\caption{Lookup Performance by Retrieval Correctness}
+\label{tab:lookup}
+\tabnote{\columnwidth}{The 1,288 main-set paraphrase episodes are divided by whether lookup retrieves the correct training instruction. Success is measured against the task originally specified by the paraphrase and is reported as a percentage with a 95\% Wilson interval. A-D count failed episodes. The final column reports how many failures complete the task selected by an incorrect retrieval.}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{llrlrrrrr}
+\toprule
+ & & & & & & & & Retrieved task completed \\
+Model & Retrieval & Episodes & Success (\%) & A & B & C & D & among failures \\
+\midrule
+OpenVLA-OFT & Correct & 1103 & 95.6 [94.2, 96.6] & 4 & 14 & 26 & 5 &  \\
+ & Incorrect & 185 & 0.5 [0.1, 3.0] & 172 & 3 & 2 & 7 & 172 of 184 \\
+\midrule
+$\pi_{0.5}$ & Correct & 1103 & 96.9 [95.7, 97.8] & 1 & 16 & 17 & 0 &  \\
+ & Incorrect & 185 & 0.0 [0.0, 2.0] & 177 & 7 & 1 & 0 & 177 of 185 \\
+\bottomrule
+\end{tabular}%
+}
 \end{table}
 
-\begin{table*}[h]
+\begin{table}[!tb]
 \centering
-\caption{Paired comparisons on the same initial-state keys: exact McNemar test with Holm correction per model, and the success difference in points with a bootstrap over keys within tasks.}
-\label{tab:paired}
-\input{tables/paired.tex}
+\caption{Blind Human Audit of LIBERO's Success Checker}
+\label{tab:audit}
+\tabnote{\columnwidth}{The audit uses OpenVLA-OFT episodes. Eligible episodes are the available episodes in each sampling stratum; audited clips are the sampled episodes labeled by the author. The final column is the upper endpoint of the two-sided 95\% Wilson interval for the checker-human disagreement rate in that stratum.}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lrrrrr}
+\toprule
+ & Eligible & Audited & Human success & & Upper 95\% bound on \\
+Sampling stratum & episodes & clips & labels & Disagreements & disagreement rate (\%) \\
+\midrule
+Checker success: task 1 & 100 & 30 & 30 & 0 & 11.4 \\
+Checker success: other tasks & 1213 & 70 & 70 & 0 & 5.2 \\
+Checker failure: task 1 & 79 & 30 & 0 & 0 & 11.4 \\
+Checker failure: other tasks & 396 & 70 & 0 & 0 & 5.2 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{table*}[!tb]
+\centering
+\caption{Effects of Paraphrase Training on Success and Failure Behavior}
+\label{tab:step6}
+\tabnote{\textwidth}{Success rates are percentages with 95\% confidence intervals. All arms evaluated on a given set use the same episodes, and all evaluation paraphrases are excluded from the training pool. The pilot set contains 430 episodes; the extension set contains 429. Task-file evaluations contain 250 episodes, and training-instruction evaluations contain 500. Weighted rates use the LIBERO-Para stratum weights. The task-file evaluation is added after the initial OpenVLA-OFT results. The mixed-source arm is added afterward and is not evaluated on the extension set. The $\pi_{0.5}$ training experiments are added last and evaluate only the pilot set and task-file instructions. A-D and U below count pilot-set failures by behavior category.}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lllrrrrrrlll}
+\toprule
+ & Training instructions & \multicolumn{7}{c}{Pilot} & \multicolumn{2}{c}{Extension} & Task-file instructions \\
+\cmidrule(lr){3-9}\cmidrule(lr){10-11}
+Model and training arm & Success (\%) & Success (\%) & Weighted success (\%) & A & B & C & D & U & Success (\%) & Weighted success (\%) & Success (\%) \\
+\midrule
+\multicolumn{12}{l}{OpenVLA-OFT} \\
+Released checkpoint & 94.8 [92.5, 96.4] & 63.0 [58.4, 67.5] & 62.5 [58.2, 66.9] & 96 & 24 & 29 & 9 & 1 & 63.2 [58.5, 67.6] & 62.9 [58.5, 67.3] & 68.4 [62.4, 73.8] \\
+Control, trained on training instructions & 97.2 [95.4, 98.3] & 63.5 [58.8, 67.9] & 63.1 [58.9, 67.6] & 93 & 24 & 27 & 10 & 3 & 60.8 [56.1, 65.3] & 60.4 [56.0, 64.7] & 68.4 [62.4, 73.8] \\
+Paraphrase augmentation & 96.0 [93.9, 97.4] & 86.0 [82.5, 89.0] & 85.9 [82.4, 88.9] & 17 & 16 & 27 & 0 & 0 & 84.4 [80.6, 87.5] & 84.1 [80.5, 87.5] & 74.8 [69.1, 79.8] \\
+Mixed-source augmentation, adding LIBERO-PRO & 95.6 [93.4, 97.1] & 82.3 [78.4, 85.6] & 82.2 [78.5, 85.5] & 32 & 18 & 21 & 5 & 0 & Not run & Not run & 72.4 [66.6, 77.6] \\
+\midrule
+\multicolumn{12}{l}{$\pi_{0.5}$} \\
+Released checkpoint & 97.6 [95.9, 98.6] & 74.2 [69.8, 78.1] & 73.7 [69.6, 77.6] & 93 & 9 & 9 & 0 & 0 & 74.6 [70.3, 78.5] & 74.6 [70.5, 78.4] & 86.8 [82.0, 90.4] \\
+Control, trained on training instructions & Not run & 71.2 [66.7, 75.2] & 70.8 [66.8, 75.1] & 102 & 16 & 6 & 0 & 0 & Not run & Not run & 81.6 [76.3, 85.9] \\
+Paraphrase augmentation & Not run & 87.9 [84.5, 90.7] & 87.9 [85.0, 90.8] & 41 & 4 & 7 & 0 & 0 & Not run & Not run & 92.4 [88.4, 95.1] \\
+\bottomrule
+\end{tabular}%
+}
 \end{table*}
 
-\begin{table*}[h]
+\begin{table*}[!tb]
 \centering
-\caption{Paired comparisons of the training test (OpenVLA-OFT): exact McNemar test with Holm correction over the nine comparisons, and the success difference in points with a bootstrap over keys within tasks.}
+\caption{Success and Wrong-Task Failures by LIBERO-Para Rewording Type}
+\label{tab:axis}
+\tabnote{\textwidth}{Success rates are percentages with 95\% Wilson confidence intervals. The wrong-task column reports A failures as a count out of all failures in that row. The first three rows distinguish changes to action words, object words, or both. The remaining rows report the object- and action-transformation categories used by LIBERO-Para.}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrllll}
+\toprule
+ & & \multicolumn{2}{c}{OpenVLA-OFT} & \multicolumn{2}{c}{$\pi_{0.5}$} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}
+Rewording type & Episodes & Success (\%) & A failures / all failures & Success (\%) & A failures / all failures \\
+\midrule
+Action words only & 298 & 93.3 [89.9, 95.6] & 6 of 20 & 93.6 [90.3, 95.9] & 15 of 19 \\
+Object words only & 90 & 74.4 [64.6, 82.3] & 13 of 23 & 78.9 [69.4, 86.0] & 11 of 19 \\
+Both action and object words & 900 & 54.9 [51.6, 58.1] & 245 of 406 & 65.7 [62.5, 68.7] & 261 of 309 \\
+\midrule
+Object wording: words added or deleted & 330 & 90.0 [86.3, 92.8] & 8 of 33 & 89.4 [85.6, 92.3] & 21 of 35 \\
+Object wording: contextual synonym & 330 & 42.1 [36.9, 47.5] & 118 of 191 & 52.7 [47.3, 58.1] & 130 of 156 \\
+Object wording: habitual synonym & 330 & 37.9 [32.8, 43.2] & 132 of 205 & 58.5 [53.1, 63.7] & 121 of 137 \\
+Action wording: lexical & 360 & 68.3 [63.4, 72.9] & 77 of 114 & 79.4 [75.0, 83.3] & 60 of 74 \\
+Action wording: pragmatic & 600 & 62.8 [58.9, 66.6] & 140 of 223 & 68.2 [64.3, 71.8] & 165 of 191 \\
+Action wording: structural & 238 & 62.6 [56.3, 68.5] & 34 of 89 & 73.5 [67.6, 78.7] & 51 of 63 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}
+
+\begin{table*}[!tb]
+\centering
+\caption{Behavior Labels by Evaluation Condition}
+\label{tab:labelcounts}
+\tabnote{\textwidth}{For conditions with an instructed task, the denominator includes only failed episodes. For empty and nonsense prompts, it includes all episodes. Each entry is a count followed by the percentage in parentheses. For prompts without a task, the combined columns use G and T rather than A and C. Blank cells are not applicable.}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llrrrrrr}
+\toprule
+ & & & A or G: & B: wrong & C or T: contact & D: no & U: tied \\
+Model & Condition and denominator & Episodes & task completed & object or drawer & without completion & sustained contact & first contact \\
+\midrule
+OpenVLA-OFT & Training instruction: failed episodes & 26 & 3 (11.5) & 6 (23.1) & 16 (61.5) & 1 (3.8) & 0 (0.0) \\
+ & Paraphrase, main set: failed episodes & 449 & 264 (58.8) & 65 (14.5) & 88 (19.6) & 30 (6.7) & 2 (0.4) \\
+ & Paraphrase, extension set: failed episodes & 158 & 88 (55.7) & 26 (16.5) & 34 (21.5) & 10 (6.3) & 0 (0.0) \\
+ & Nearest-instruction lookup: failed episodes & 233 & 176 (75.5) & 17 (7.3) & 28 (12.0) & 12 (5.2) & 0 (0.0) \\
+ & Empty prompt: all episodes & 500 & 411 (82.2) &  & 89 (17.8) & 0 (0.0) &  \\
+ & Nonsense prompt: all episodes & 500 & 423 (84.6) &  & 75 (15.0) & 2 (0.4) &  \\
+\midrule
+$\pi_{0.5}$ & Training instruction: failed episodes & 12 & 1 (8.3) & 3 (25.0) & 8 (66.7) & 0 (0.0) & 0 (0.0) \\
+ & Paraphrase, main set: failed episodes & 347 & 287 (82.7) & 34 (9.8) & 26 (7.5) & 0 (0.0) & 0 (0.0) \\
+ & Paraphrase, extension set: failed episodes & 109 & 94 (86.2) & 9 (8.3) & 6 (5.5) & 0 (0.0) & 0 (0.0) \\
+ & Nearest-instruction lookup: failed episodes & 219 & 178 (81.3) & 23 (10.5) & 18 (8.2) & 0 (0.0) & 0 (0.0) \\
+ & Empty prompt: all episodes & 500 & 464 (92.8) &  & 36 (7.2) & 0 (0.0) &  \\
+ & Nonsense prompt: all episodes & 500 & 434 (86.8) &  & 66 (13.2) & 0 (0.0) &  \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}
+
+\begin{table*}[!tb]
+\centering
+\caption{Paired Success Comparisons Across Evaluation Conditions}
+\label{tab:paired}
+\tabnote{\textwidth}{Episodes are paired using the same initial-state keys. Differences are the first condition's success rate minus the second condition's, in percentage points. Confidence intervals use a bootstrap over keys within tasks. The discordant-pair column gives successes under the first condition only, followed by successes under the second condition only. Exact McNemar p-values are Holm-adjusted within each model's comparison family. For the initial-state-0 condition, there is only one key per task, and no key-bootstrap interval is reported.}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llrrrll}
+\toprule
+ & & Episode & Distinct & Success in first & Difference in & Holm- \\
+Model & Comparison: first vs second & pairs & keys & only / second only & percentage points [95\% CI] & adjusted $p$ \\
+\midrule
+OpenVLA-OFT & Training instruction vs paraphrase & 1288 & 497 & 408 / 27 & 29.6 [26.7, 32.5] & 1e-87 \\
+ & Training instruction vs nearest-instruction lookup & 1288 & 497 & 173 / 8 & 12.8 [11.1, 14.7] & 8.3e-41 \\
+ & Nearest-instruction lookup vs paraphrase & 1288 & 497 & 312 / 96 & 16.8 [13.8, 19.7] & 1.9e-27 \\
+ & Training instruction vs task-file instructions & 250 & 250 & 67 / 10 & 22.8 [17.6, 28.0] & 1.7e-11 \\
+ & Training instruction vs initial-state-0 paraphrase & 430 & 10 & 136 / 9 & 29.5; one key per task & 8.7e-30 \\
+ & Training instruction vs extension paraphrase & 429 & 429 & 139 / 6 & 31.0 [26.8, 35.7] & 2.2e-33 \\
+\midrule
+$\pi_{0.5}$ & Training instruction vs paraphrase & 1288 & 497 & 333 / 18 & 24.5 [21.8, 27.2] & 2.1e-75 \\
+ & Training instruction vs nearest-instruction lookup & 1288 & 497 & 210 / 23 & 14.5 [12.4, 16.7] & 3.5e-38 \\
+ & Nearest-instruction lookup vs paraphrase & 1288 & 497 & 230 / 102 & 9.9 [7.4, 12.5] & 5.1e-12 \\
+ & Training instruction vs first-letter-capitalized instruction & 500 & 500 & 10 / 7 & 0.6 [-1.0, 2.2] & 0.63 \\
+ & Training instruction vs task-file instructions & 250 & 250 & 29 / 7 & 8.8 [4.8, 12.8] & 0.00063 \\
+ & Training instruction vs initial-state-0 paraphrase & 430 & 10 & 125 / 0 & 29.1; one key per task & 2.4e-37 \\
+ & Training instruction vs extension paraphrase & 429 & 429 & 106 / 9 & 22.6 [18.4, 27.0] & 1.5e-21 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}
+
+\begin{table*}[!tb]
+\centering
+\caption{Paired Comparisons of Training Arms and Released Checkpoints}
 \label{tab:step6paired}
-\input{tables/step6_paired.tex}
+\tabnote{\textwidth}{Each comparison uses episodes with the same initial-state keys. Differences are the first arm's success rate minus the second arm's, in percentage points, with 95\% confidence intervals from a bootstrap over keys within tasks. Discordant pairs are episodes successful under the first arm only or the second arm only. Exact McNemar p-values are Holm-adjusted within the families identified below. ``Released'' denotes the released checkpoint, ``augmentation'' denotes paraphrase augmentation, and ``mixed-source'' denotes augmentation with LIBERO-PRO added.}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrlll}
+\toprule
+ & Episode & Distinct & Success in first & Difference in & Holm- \\
+Evaluation set and comparison: first vs second & pairs & keys & only / second only & percentage points [95\% CI] & adjusted $p$ \\
+\midrule
+\multicolumn{6}{l}{OpenVLA-OFT: nine comparisons specified after the main results but before these runs; one Holm correction across all nine.} \\
+Pilot paraphrases: augmentation vs control & 430 & 430 & 111 / 14 & 22.6 [17.9, 27.0] & 5.9e-19 \\
+Pilot paraphrases: augmentation vs released & 430 & 430 & 116 / 17 & 23.0 [18.4, 27.4] & 2.1e-18 \\
+Pilot paraphrases: control vs released & 430 & 430 & 16 / 14 & 0.5 [-1.9, 3.0] & 0.86 \\
+Extension paraphrases: augmentation vs control & 429 & 429 & 120 / 19 & 23.5 [19.1, 28.2] & 2.8e-18 \\
+Extension paraphrases: augmentation vs released & 429 & 429 & 113 / 22 & 21.2 [16.8, 25.9] & 3.7e-15 \\
+Extension paraphrases: control vs released & 429 & 429 & 18 / 28 & -2.3 [-5.6, 0.7] & 0.74 \\
+Training instructions: augmentation vs control & 500 & 500 & 7 / 13 & -1.2 [-3.0, 0.6] & 0.79 \\
+Training instructions: augmentation vs released & 500 & 500 & 20 / 14 & 1.2 [-1.0, 3.4] & 0.79 \\
+Training instructions: control vs released & 500 & 500 & 21 / 9 & 2.4 [0.4, 4.6] & 0.21 \\
+\midrule
+\multicolumn{6}{l}{OpenVLA-OFT: task-file comparisons added after the results above; a separate Holm correction across these three comparisons.} \\
+Task-file instructions: augmentation vs control & 250 & 250 & 28 / 12 & 6.4 [2.4, 10.8] & 0.05 \\
+Task-file instructions: augmentation vs released & 250 & 250 & 29 / 13 & 6.4 [2.0, 10.8] & 0.05 \\
+Task-file instructions: control vs released & 250 & 250 & 8 / 8 & 0.0 [-3.2, 2.8] & 1 \\
+\midrule
+\multicolumn{6}{l}{OpenVLA-OFT: mixed-source comparisons added afterward; separate Holm corrections for families of eight and four tests, six of them shown.} \\
+Pilot paraphrases: mixed-source vs augmentation & 430 & 430 & 22 / 38 & -3.7 [-7.2, -0.2] & 0.26 \\
+Pilot paraphrases: mixed-source vs released & 430 & 430 & 102 / 19 & 19.3 [14.9, 23.5] & 4.5e-14 \\
+Training instructions: mixed-source vs augmentation & 500 & 500 & 15 / 17 & -0.4 [-2.6, 1.8] & 1 \\
+Training instructions: mixed-source vs released & 500 & 500 & 19 / 15 & 0.8 [-1.6, 3.0] & 1 \\
+Task-file instructions: mixed-source vs augmentation & 250 & 250 & 8 / 14 & -2.4 [-6.0, 1.2] & 0.57 \\
+Task-file instructions: mixed-source vs released & 250 & 250 & 23 / 13 & 4.0 [-0.4, 8.0] & 0.4 \\
+\midrule
+\multicolumn{6}{l}{$\pi_{0.5}$: comparisons added after all OpenVLA-OFT results; a separate Holm correction across the three comparisons within each evaluation set.} \\
+Pilot paraphrases: augmentation vs control & 430 & 430 & 84 / 12 & 16.7 [12.6, 20.7] & 5.5e-14 \\
+Pilot paraphrases: augmentation vs released & 430 & 430 & 72 / 13 & 13.7 [10.0, 17.4] & 9.3e-11 \\
+Pilot paraphrases: control vs released & 430 & 430 & 12 / 25 & -3.0 [-5.8, -0.2] & 0.047 \\
+Task-file instructions: augmentation vs control & 250 & 250 & 36 / 9 & 10.8 [6.0, 15.6] & 0.0002 \\
+Task-file instructions: augmentation vs released & 250 & 250 & 27 / 13 & 5.6 [1.2, 10.0] & 0.038 \\
+Task-file instructions: control vs released & 250 & 250 & 7 / 20 & -5.2 [-9.2, -1.2] & 0.038 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}
+
+
+\begin{table*}[!tb]
+\centering
+\caption{Success by Task for the Released Checkpoints}
+\label{tab:pertask}
+\tabnote{\textwidth}{Entries are percentages. The training-instruction columns use 50 episodes per task. The paraphrase and lookup columns use the main set, with 129 episodes per task and 127 for task 3. Correct retrieval is the percentage of these paraphrases that the lookup maps to the correct training instruction.}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{rlrrrrrrr}
+\toprule
+ & & & \multicolumn{3}{c}{OpenVLA-OFT} & \multicolumn{3}{c}{$\pi_{0.5}$} \\
+\cmidrule(lr){4-6} \cmidrule(lr){7-9}
+Task & Training instruction & Correct retrieval & Training & Paraphrase & Lookup & Training & Paraphrase & Lookup \\
+\midrule
+0 & open the middle drawer of the cabinet & 100.0 & 94.0 & 89.1 & 96.1 & 98.0 & 85.3 & 97.7 \\
+1 & open the top drawer and put the bowl inside & 80.6 & 78.0 & 47.3 & 66.7 & 90.0 & 62.8 & 74.4 \\
+2 & push the plate to the front of the stove & 99.2 & 100.0 & 60.5 & 99.2 & 100.0 & 40.3 & 98.4 \\
+3 & put the bowl on the plate & 89.8 & 100.0 & 49.6 & 89.8 & 100.0 & 65.4 & 89.0 \\
+4 & put the bowl on the stove & 60.5 & 92.0 & 79.1 & 56.6 & 100.0 & 76.0 & 60.5 \\
+5 & put the bowl on top of the cabinet & 73.6 & 100.0 & 65.9 & 73.6 & 100.0 & 82.9 & 72.1 \\
+6 & put the cream cheese in the bowl & 98.4 & 100.0 & 62.0 & 98.4 & 98.0 & 85.3 & 98.4 \\
+7 & put the wine bottle on the rack & 62.0 & 100.0 & 65.9 & 62.0 & 98.0 & 69.0 & 60.5 \\
+8 & put the wine bottle on top of the cabinet & 99.2 & 84.0 & 48.1 & 82.9 & 92.0 & 80.6 & 86.0 \\
+9 & turn on the stove & 93.0 & 100.0 & 83.7 & 93.8 & 100.0 & 82.9 & 93.0 \\
+\midrule
+ & Average over tasks & 85.6 & 94.8 & 65.1 & 81.9 & 97.6 & 73.0 & 83.0 \\
+\bottomrule
+\end{tabular}%
+}
 \end{table*}
 
 \end{document}
